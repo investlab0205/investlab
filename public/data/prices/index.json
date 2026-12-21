@@ -1,0 +1,155 @@
+{
+  "lastUpdated": "2026-12-21",
+  "tickers": [
+    {
+      "symbol": "SPY",
+      "name": "SPDR S&P 500 ETF",
+      "market": "US",
+      "currency": "USD",
+      "file": "SPY.json",
+      "lastDate": "2026-12-18",
+      "lastClose": 727.39,
+      "count": 2514
+    },
+    {
+      "symbol": "QQQ",
+      "name": "Invesco QQQ Trust",
+      "market": "US",
+      "currency": "USD",
+      "file": "QQQ.json",
+      "lastDate": "2026-12-18",
+      "lastClose": 677.9,
+      "count": 2514
+    },
+    {
+      "symbol": "NVDA",
+      "name": "NVIDIA Corp.",
+      "market": "US",
+      "currency": "USD",
+      "file": "NVDA.json",
+      "lastDate": "2026-12-18",
+      "lastClose": 141.22,
+      "count": 2514
+    },
+    {
+      "symbol": "AAPL",
+      "name": "Apple Inc.",
+      "market": "US",
+      "currency": "USD",
+      "file": "AAPL.json",
+      "lastDate": "2026-12-18",
+      "lastClose": 337.76,
+      "count": 2514
+    },
+    {
+      "symbol": "MSFT",
+      "name": "Microsoft Corp.",
+      "market": "US",
+      "currency": "USD",
+      "file": "MSFT.json",
+      "lastDate": "2026-12-18",
+      "lastClose": 452.15,
+      "count": 2514
+    },
+    {
+      "symbol": "TSLA",
+      "name": "Tesla Inc.",
+      "market": "US",
+      "currency": "USD",
+      "file": "TSLA.json",
+      "lastDate": "2026-12-18",
+      "lastClose": 393.33,
+      "count": 2514
+    },
+    {
+      "symbol": "AMZN",
+      "name": "Amazon.com Inc.",
+      "market": "US",
+      "currency": "USD",
+      "file": "AMZN.json",
+      "lastDate": "2026-12-18",
+      "lastClose": 264.38,
+      "count": 2514
+    },
+    {
+      "symbol": "META",
+      "name": "Meta Platforms",
+      "market": "US",
+      "currency": "USD",
+      "file": "META.json",
+      "lastDate": "2026-12-18",
+      "lastClose": 712.46,
+      "count": 2514
+    },
+    {
+      "symbol": "GOOGL",
+      "name": "Alphabet Inc.",
+      "market": "US",
+      "currency": "USD",
+      "file": "GOOGL.json",
+      "lastDate": "2026-12-18",
+      "lastClose": 282.49,
+      "count": 2514
+    },
+    {
+      "symbol": "TSM",
+      "name": "TSMC (ADR)",
+      "market": "US",
+      "currency": "USD",
+      "file": "TSM.json",
+      "lastDate": "2026-12-18",
+      "lastClose": 355.06,
+      "count": 2514
+    },
+    {
+      "symbol": "AMD",
+      "name": "Advanced Micro Devices",
+      "market": "US",
+      "currency": "USD",
+      "file": "AMD.json",
+      "lastDate": "2026-12-18",
+      "lastClose": 512.84,
+      "count": 2514
+    },
+    {
+      "symbol": "2800.HK",
+      "name": "盈富基金 Tracker Fund",
+      "market": "HK",
+      "currency": "HKD",
+      "file": "2800.HK.json",
+      "lastDate": "2026-12-21",
+      "lastClose": 22.38,
+      "count": 2460
+    },
+    {
+      "symbol": "0700.HK",
+      "name": "騰訊控股 Tencent",
+      "market": "HK",
+      "currency": "HKD",
+      "file": "0700.HK.json",
+      "lastDate": "2026-12-21",
+      "lastClose": 349,
+      "count": 2461
+    },
+    {
+      "symbol": "9988.HK",
+      "name": "阿里巴巴 Alibaba",
+      "market": "HK",
+      "currency": "HKD",
+      "file": "9988.HK.json",
+      "lastDate": "2026-12-21",
+      "lastClose": 84.4,
+      "count": 1740
+    },
+    {
+      "symbol": "0005.HK",
+      "name": "匯豐控股 HSBC",
+      "market": "HK",
+      "currency": "HKD",
+      "file": "0005.HK.json",
+      "lastDate": "2026-12-21",
+      "lastClose": 120.4,
+      "count": 2461
+    }
+  ]
+}

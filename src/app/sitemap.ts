@@ -1,0 +1,52 @@
+import type { MetadataRoute } from "next";
+import { siteConfig, toolsRoadmap } from "@/config/site";
+import { seoLandingPages } from "@/data/seoPages";
+
+export const dynamic = "force-static";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
+  const entries: MetadataRoute.Sitemap = [];
+
+  for (const locale of siteConfig.locales) {
+    // Homepage
+    entries.push({
+      url: `${siteConfig.url}/${locale}/`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 1.0,
+    });
+
+    // Live Tools
+    for (const tool of toolsRoadmap.filter((t) => t.status === "live")) {
+      entries.push({
+        url: `${siteConfig.url}/${locale}/tools/${tool.slug}/`,
+        lastModified: now,
+        changeFrequency: "daily",
+        priority: 0.9,
+      });
+    }
+
+    // Programmatic SEO Comparison & Strategy Pages
+    for (const page of seoLandingPages) {
+      entries.push({
+        url: `${siteConfig.url}/${locale}/compare/${page.slug}/`,
+        lastModified: now,
+        changeFrequency: "weekly",
+        priority: 0.85,
+      });
+    }
+
+    // Legal pages
+    for (const legalSlug of ["disclaimer", "privacy"]) {
+      entries.push({
+        url: `${siteConfig.url}/${locale}/${legalSlug}/`,
+        lastModified: now,
+        changeFrequency: "monthly",
+        priority: 0.3,
+      });
+    }
+  }
+
+  return entries;
+}

@@ -1,0 +1,37 @@
+name: Auto-Update Market Data & Rates
+
+on:
+  schedule:
+    # Run Mon-Fri at 21:30 UTC (after US market close, 05:30 HKT)
+    - cron: "30 21 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Fetch 10-year HK/US prices & rates
+        run: node scripts/fetch-prices.mjs
+
+      - name: Commit and push updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/data/prices src/data/rates.json
+          if git diff --staged --quiet; then
+            echo "No market data changes to commit."
+          else
+            git commit -m "chore(data): auto-update 10Y prices, FX & T-Bill rate"
+            git push
+          fi
