@@ -7,9 +7,9 @@
       "market": "US",
       "currency": "USD",
       "file": "SPY.json",
-      "lastDate": "2026-12-18",
-      "lastClose": 727.39,
-      "count": 2514
+      "lastDate": "2026-12-21",
+      "lastClose": 732.92,
+      "count": 2513
     },
     {
       "symbol": "QQQ",
@@ -17,9 +17,9 @@
       "market": "US",
       "currency": "USD",
       "file": "QQQ.json",
-      "lastDate": "2026-12-18",
-      "lastClose": 677.9,
-      "count": 2514
+      "lastDate": "2026-12-21",
+      "lastClose": 677.17,
+      "count": 2513
     },
     {
       "symbol": "NVDA",
@@ -27,9 +27,9 @@
       "market": "US",
       "currency": "USD",
       "file": "NVDA.json",
-      "lastDate": "2026-12-18",
-      "lastClose": 141.22,
-      "count": 2514
+      "lastDate": "2026-12-21",
+      "lastClose": 142.87,
+      "count": 2513
     },
     {
       "symbol": "AAPL",
@@ -37,9 +37,9 @@
       "market": "US",
       "currency": "USD",
       "file": "AAPL.json",
-      "lastDate": "2026-12-18",
-      "lastClose": 337.76,
-      "count": 2514
+      "lastDate": "2026-12-21",
+      "lastClose": 341.66,
+      "count": 2513
     },
     {
       "symbol": "MSFT",
@@ -47,9 +47,9 @@
       "market": "US",
       "currency": "USD",
       "file": "MSFT.json",
-      "lastDate": "2026-12-18",
-      "lastClose": 452.15,
-      "count": 2514
+      "lastDate": "2026-12-21",
+      "lastClose": 465.34,
+      "count": 2513
     },
     {
       "symbol": "TSLA",
@@ -57,9 +57,9 @@
       "market": "US",
       "currency": "USD",
       "file": "TSLA.json",
-      "lastDate": "2026-12-18",
-      "lastClose": 393.33,
-      "count": 2514
+      "lastDate": "2026-12-21",
+      "lastClose": 396.1,
+      "count": 2513
     },
     {
       "symbol": "AMZN",
@@ -67,9 +67,9 @@
       "market": "US",
       "currency": "USD",
       "file": "AMZN.json",
-      "lastDate": "2026-12-18",
-      "lastClose": 264.38,
-      "count": 2514
+      "lastDate": "2026-12-21",
+      "lastClose": 268.48,
+      "count": 2513
     },
     {
       "symbol": "META",
@@ -77,9 +77,9 @@
       "market": "US",
       "currency": "USD",
       "file": "META.json",
-      "lastDate": "2026-12-18",
-      "lastClose": 712.46,
-      "count": 2514
+      "lastDate": "2026-12-21",
+      "lastClose": 728.72,
+      "count": 2513
     },
     {
       "symbol": "GOOGL",
@@ -87,9 +87,9 @@
       "market": "US",
       "currency": "USD",
       "file": "GOOGL.json",
-      "lastDate": "2026-12-18",
-      "lastClose": 282.49,
-      "count": 2514
+      "lastDate": "2026-12-21",
+      "lastClose": 296.36,
+      "count": 2513
     },
     {
       "symbol": "TSM",
@@ -97,9 +97,9 @@
       "market": "US",
       "currency": "USD",
       "file": "TSM.json",
-      "lastDate": "2026-12-18",
-      "lastClose": 355.06,
-      "count": 2514
+      "lastDate": "2026-12-21",
+      "lastClose": 356.39,
+      "count": 2513
     },
     {
       "symbol": "AMD",
@@ -107,9 +107,9 @@
       "market": "US",
       "currency": "USD",
       "file": "AMD.json",
-      "lastDate": "2026-12-18",
-      "lastClose": 512.84,
-      "count": 2514
+      "lastDate": "2026-12-21",
+      "lastClose": 501.25,
+      "count": 2513
     },
     {
       "symbol": "2800.HK",
@@ -128,7 +128,7 @@
       "currency": "HKD",
       "file": "0700.HK.json",
       "lastDate": "2026-12-21",
-      "lastClose": 349,
+      "lastClose": 349.4,
       "count": 2461
     },
     {
@@ -138,7 +138,7 @@
       "currency": "HKD",
       "file": "9988.HK.json",
       "lastDate": "2026-12-21",
-      "lastClose": 84.4,
+      "lastClose": 84.45,
       "count": 1740
     },
     {
@@ -148,7 +148,7 @@
       "currency": "HKD",
       "file": "0005.HK.json",
       "lastDate": "2026-12-21",
-      "lastClose": 120.4,
+      "lastClose": 119.6,
       "count": 2461
     }
   ]
