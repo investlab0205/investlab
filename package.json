@@ -12,7 +12,8 @@
     "test:dividend": "node --experimental-strip-types src/lib/dividendCalculator.test.ts",
     "test:regression": "node --experimental-strip-types src/lib/regressionChannel.test.ts",
     "test:position": "node --experimental-strip-types src/lib/positionCalculator.test.ts",
-    "fetch:prices": "node scripts/fetch-prices.mjs"
+    "fetch:prices": "node scripts/fetch-prices.mjs",
+    "sync:trahk": "node scripts/sync-trahk-csv.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.475.0",

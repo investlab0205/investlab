@@ -1,0 +1,38 @@
+name: Quarterly HSI Constituent Review Reminder
+
+on:
+  schedule:
+    # 2nd Monday of March, June, September, December at 02:00 UTC (10:00 HKT)
+    - cron: "0 2 8-14 3,6,9,12 1"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open quarterly HSI review reminder issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const now = new Date();
+            const ym = now.toISOString().slice(0, 7);
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `【季度提醒】恒生指數成份股季檢更新檢查 (${ym})`,
+              body: [
+                "恒生指數每季（3、6、9、12 月第一個週一）會進行成份股調整。",
+                "",
+                "### 官方同步步驟（約 1 分鐘）",
+                "1. 前往盈富基金官方網站下載最新 **Daily CSV** 持倉檔案：https://www.trahk.com.hk/",
+                "2. 在本地專案執行：",
+                "   ```bash",
+                "   npm run sync:trahk -- <CSV檔案路徑>",
+                "   npm run fetch:prices",
+                "   ```",
+                "3. 推送到 GitHub (`git push`)，Cloudflare 將自動重新編譯並更新全部回歸通道與每日偏離排行榜！",
+              ].join("\n"),
+            });
