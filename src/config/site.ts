@@ -80,9 +80,25 @@ export const toolsRoadmap: ToolItem[] = [
     },
     description: {
       "zh-hk":
-        "內建 15 隻港美股 10 年真實歷史數據（支援自訂 CSV），即時計算對數回歸通道（±1σ / ±2σ）、當前 Z-Score、R² 趨勢穩定度與歷史觸軌回歸統計。",
-      en: "Analyze 10-year daily history for 15 HK & US tickers (or upload any CSV) with Log/Linear regression channels (±1σ / ±2σ), Z-Score, R², and historical reversion stats.",
+        "內建 30 隻港美股 10 年真實歷史數據（支援自訂 CSV），即時計算對數回歸通道（每 10% 機率分位）、當前 Z-Score、R² 趨勢穩定度與歷史觸軌回歸統計。",
+      en: "Analyze 10-year daily history for 30 HK & US tickers (or upload any CSV) with Log/Linear regression channels (10% deciles), Z-Score, R², and historical reversion stats.",
     },
     monetizationTag: { "zh-hk": "均值回歸 / 量化", en: "Mean Reversion / Quant" },
+  },
+  {
+    id: "position-sizing",
+    slug: "position-sizing-calculator",
+    status: "live",
+    badge: { "zh-hk": "已上線", en: "Live" },
+    title: {
+      "zh-hk": "股票溝貨攤平與倉位管理計算機",
+      en: "Average Down & Position Sizing Calculator",
+    },
+    description: {
+      "zh-hk":
+        "三合一風控與加碼工具：計算多批次溝貨平均買入價、反推目標均價所需股數、2% 止蝕倉位上限與凱利公式（Kelly Criterion）最佳注碼。",
+      en: "3-in-1 risk & sizing toolkit: multi-tranche stock average down calculator, target cost solver, stop-loss position sizing, and Kelly Criterion.",
+    },
+    monetizationTag: { "zh-hk": "溝貨 / 倉位風控", en: "Avg Down / Risk" },
   },
 ];

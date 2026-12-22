@@ -64,6 +64,14 @@ export function Footer({ locale }: { locale: Locale }) {
               </li>
               <li>
                 <Link
+                  href={`/${locale}/tools/position-sizing-calculator/`}
+                  className="hover:text-blue-600 dark:hover:text-blue-400"
+                >
+                  {dict.nav.positionTool}
+                </Link>
+              </li>
+              <li>
+                <Link
                   href={`/${locale}/#roadmap`}
                   className="hover:text-blue-600 dark:hover:text-blue-400"
                 >

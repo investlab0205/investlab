@@ -1,6 +1,6 @@
 export interface SeoLandingPage {
   slug: string;
-  toolType: "options" | "regression" | "dividend" | "greeks";
+  toolType: "options" | "regression" | "dividend" | "greeks" | "position_avg" | "position_sizing";
   title: { "zh-hk": string; en: string };
   description: { "zh-hk": string; en: string };
   h1: { "zh-hk": string; en: string };
@@ -380,6 +380,74 @@ export const seoLandingPages: SeoLandingPage[] = [
         "Includes editable risk-free rate and dividend yield inputs critical for 1–2 year LEAPS pricing.",
         "Displays both Delta and risk-neutral Prob. ITM side by side.",
         "Shows per-share and 100-share contract theoretical values in USD $ and HK$.",
+      ],
+    },
+  },
+  {
+    slug: "stock-average-down-calculator",
+    toolType: "position_avg",
+    title: {
+      "zh-hk": "股票溝貨計算機｜平均買入價試算與反推目標均價所需股數",
+      en: "Stock Average Down Calculator | Cost Basis & Target Price Solver",
+    },
+    description: {
+      "zh-hk":
+        "免費港美股溝貨攤平計算機：支援無限新增買入批次、即時計算新平均價與回本所需升幅，並內建反推目標均價需要補買幾多股。",
+      en: "Free stock average down calculator: compute multi-tranche average cost basis, breakeven gain %, and exact shares needed to hit a target average price.",
+    },
+    h1: {
+      "zh-hk": "股票溝貨與平均買入價計算機（支援反推目標均價）",
+      en: "Stock Average Down & Target Cost Basis Calculator",
+    },
+    intro: {
+      "zh-hk":
+        "買入港股或美股後股價回調，想分批溝貨拉低平均成本？在下方輸入每批買入股數與價位，系統即時算出新均價、回本所需升幅，還可以直接反推拉低至目標均價需要補買幾多股與資金。",
+      en: "Planning to average down on a pullback? Enter your existing tranches below to calculate your blended cost basis, breakeven %, and the exact shares needed to reach any target average price.",
+    },
+    keyTakeaways: {
+      "zh-hk": [
+        "支援 USD（自動換算 ≈ HK$）與 HKD 雙幣切換，港股美股同樣適用。",
+        "內建「反推目標均價」功能，輸入想達到的平均價即自動算出應補買股數。",
+        "純瀏覽器即時運算，免登入、不收集任何持倉資料。",
+      ],
+      en: [
+        "Supports both USD (with live HKD equivalent) and HKD.",
+        "Built-in Reverse Solver tells you the exact additional shares and capital required.",
+        "100% browser-local and login-free.",
+      ],
+    },
+  },
+  {
+    slug: "position-size-kelly-calculator",
+    toolType: "position_sizing",
+    title: {
+      "zh-hk": "止蝕倉位管理計算機（2% 風控法則）與凱利公式 (Kelly Criterion)",
+      en: "Stock Position Size Calculator (2% Rule) & Kelly Criterion",
+    },
+    description: {
+      "zh-hk":
+        "輸入總資金、單筆最大風險 %（如 2%）、買入價與止蝕價，精算最多可買股數與風險回報比（R:R），另內建凱利公式 Half-Kelly 注碼計算。",
+      en: "Calculate exact share count using the 1%–2% stop-loss risk rule, risk-to-reward ratio, and Full/Half/Quarter Kelly Criterion sizing.",
+    },
+    h1: {
+      "zh-hk": "股票止蝕倉位管理（Position Sizing）與凱利公式計算機",
+      en: "Position Sizing (2% Risk Rule) & Kelly Criterion Calculator",
+    },
+    intro: {
+      "zh-hk":
+        "穩定獲利的關鍵不只看買什麼，更在於「每一單買幾大」。輸入你的總資金、單筆願意承擔的風險百分比與止蝕價，立即算出最精準的買入股數上限與風險回報比。",
+      en: "Consistent risk management starts with sizing every trade objectively. Enter your account equity, max risk %, entry, and stop-loss below to compute exact max shares and R:R.",
+    },
+    keyTakeaways: {
+      "zh-hk": [
+        "以「單筆最大虧損金額 ÷ 每股止蝕距離」精算建議股數，杜絕情緒重倉。",
+        "同步算出目標止賺價的潛在利潤與風險回報比（Risk-to-Reward Ratio）。",
+        "切換至凱利公式分頁可依歷史勝率與盈虧比計算 Half-Kelly 實戰倉位。",
+      ],
+      en: [
+        "Computes exact max shares from your account risk budget and stop-loss distance.",
+        "Shows portfolio allocation %, max dollar loss, and Risk-to-Reward ratio.",
+        "Includes a dedicated Kelly Criterion tab with Full, Half, and Quarter Kelly outputs.",
       ],
     },
   },

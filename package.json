@@ -11,6 +11,7 @@
     "test:bs": "node --experimental-strip-types src/lib/blackScholes.test.ts",
     "test:dividend": "node --experimental-strip-types src/lib/dividendCalculator.test.ts",
     "test:regression": "node --experimental-strip-types src/lib/regressionChannel.test.ts",
+    "test:position": "node --experimental-strip-types src/lib/positionCalculator.test.ts",
     "fetch:prices": "node scripts/fetch-prices.mjs"
   },
   "dependencies": {

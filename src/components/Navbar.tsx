@@ -62,6 +62,12 @@ export function Navbar({ locale }: { locale: Locale }) {
               {dict.nav.regressionTool}
             </Link>
             <Link
+              href={`/${locale}/tools/position-sizing-calculator/`}
+              className="transition hover:text-blue-600 dark:hover:text-blue-400"
+            >
+              {dict.nav.positionTool}
+            </Link>
+            <Link
               href={`/${locale}/disclaimer/`}
               className="transition hover:text-blue-600 dark:hover:text-blue-400"
             >

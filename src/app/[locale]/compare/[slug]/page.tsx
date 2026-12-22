@@ -4,6 +4,7 @@ import { CheckCircle2 } from "lucide-react";
 import { BlackScholesCalculator } from "@/components/BlackScholesCalculator";
 import { DividendFireCalculator } from "@/components/DividendFireCalculator";
 import { OptionsProfitCalculator } from "@/components/OptionsProfitCalculator";
+import { PositionSizingCalculator } from "@/components/PositionSizingCalculator";
 import { RegressionChannelAnalyzer } from "@/components/RegressionChannelAnalyzer";
 import { Locale, siteConfig } from "@/config/site";
 import { seoLandingPages } from "@/data/seoPages";
@@ -79,6 +80,12 @@ export default async function SeoCompareLandingPage({
       {page.toolType === "options" && <OptionsProfitCalculator locale={typedLocale} />}
       {page.toolType === "dividend" && <DividendFireCalculator locale={typedLocale} />}
       {page.toolType === "greeks" && <BlackScholesCalculator locale={typedLocale} />}
+      {page.toolType === "position_avg" && (
+        <PositionSizingCalculator locale={typedLocale} initialTab="average" />
+      )}
+      {page.toolType === "position_sizing" && (
+        <PositionSizingCalculator locale={typedLocale} initialTab="sizing" />
+      )}
       {page.toolType === "regression" && (
         <RegressionChannelAnalyzer locale={typedLocale} />
       )}
