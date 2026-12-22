@@ -64,6 +64,14 @@ export function Footer({ locale }: { locale: Locale }) {
               </li>
               <li>
                 <Link
+                  href={`/${locale}/screener/`}
+                  className="hover:text-blue-600 dark:hover:text-blue-400"
+                >
+                  {dict.nav.screenerTool}
+                </Link>
+              </li>
+              <li>
+                <Link
                   href={`/${locale}/tools/position-sizing-calculator/`}
                   className="hover:text-blue-600 dark:hover:text-blue-400"
                 >

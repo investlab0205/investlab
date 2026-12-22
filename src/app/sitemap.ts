@@ -14,8 +14,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entries.push({
       url: `${siteConfig.url}/${locale}/`,
       lastModified: now,
-      changeFrequency: "weekly",
+      changeFrequency: "daily",
       priority: 1.0,
+    });
+
+    // Daily Z-Score Market Screener
+    entries.push({
+      url: `${siteConfig.url}/${locale}/screener/`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.95,
     });
 
     // Live Tools

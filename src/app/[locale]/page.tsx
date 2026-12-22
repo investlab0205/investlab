@@ -1,10 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, CheckCircle2, Clock, ShieldCheck, Zap } from "lucide-react";
+import { TopMoversWidget } from "@/components/MarketScreenerWidget";
 import { Locale, siteConfig, toolsRoadmap } from "@/config/site";
 import { regressionTickers } from "@/data/regressionTickers";
 import { seoLandingPages } from "@/data/seoPages";
 import { getDict } from "@/lib/i18n";
+import { getMarketScreenerSnapshot } from "@/lib/marketScreener";
 
 export async function generateMetadata({
   params,
@@ -14,6 +16,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const typedLocale = locale as Locale;
   const dict = getDict(typedLocale);
+  const screener = getMarketScreenerSnapshot(504);
   return {
     title: `${siteConfig.name} | ${dict.home.heroTitle}`,
     description: dict.home.heroSubtitle,
@@ -35,6 +38,7 @@ export default async function LocaleHomePage({
   const { locale } = await params;
   const typedLocale = locale as Locale;
   const dict = getDict(typedLocale);
+  const screener = getMarketScreenerSnapshot(504);
 
   return (
     <div>
@@ -182,6 +186,16 @@ export default async function LocaleHomePage({
               <div key={tool.id}>{cardInner}</div>
             );
           })}
+        </div>
+
+        {/* Daily Auto-Updated 30-Ticker Z-Score Leaderboard */}
+        <div className="mt-14">
+          <TopMoversWidget
+            locale={typedLocale}
+            latestDate={screener.latestDate}
+            lowestTop5={screener.lowestTop5}
+            highestTop5={screener.highestTop5}
+          />
         </div>
 
         {/* 15 Stock & ETF Regression Channel Quick Links */}
