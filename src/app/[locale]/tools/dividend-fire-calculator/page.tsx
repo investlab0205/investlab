@@ -14,6 +14,20 @@ export async function generateMetadata({
   return {
     title: `${dict.dividendCalc.title} | ${siteConfig.name}`,
     description: dict.dividendCalc.subtitle,
+    alternates: {
+      canonical: `${siteConfig.url}/${typedLocale}/tools/dividend-fire-calculator/`,
+      languages: {
+        "zh-HK": `${siteConfig.url}/zh-hk/tools/dividend-fire-calculator/`,
+        en: `${siteConfig.url}/en/tools/dividend-fire-calculator/`,
+      },
+    },
+    openGraph: {
+      title: `${dict.dividendCalc.title} | ${siteConfig.name}`,
+      description: dict.dividendCalc.subtitle,
+      url: `${siteConfig.url}/${typedLocale}/tools/dividend-fire-calculator/`,
+      siteName: siteConfig.name,
+      type: "website",
+    },
   };
 }
 

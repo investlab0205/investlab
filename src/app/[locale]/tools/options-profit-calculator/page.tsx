@@ -14,6 +14,20 @@ export async function generateMetadata({
   return {
     title: `${dict.optionsCalc.title} | ${siteConfig.name}`,
     description: dict.optionsCalc.subtitle,
+    alternates: {
+      canonical: `${siteConfig.url}/${typedLocale}/tools/options-profit-calculator/`,
+      languages: {
+        "zh-HK": `${siteConfig.url}/zh-hk/tools/options-profit-calculator/`,
+        en: `${siteConfig.url}/en/tools/options-profit-calculator/`,
+      },
+    },
+    openGraph: {
+      title: `${dict.optionsCalc.title} | ${siteConfig.name}`,
+      description: dict.optionsCalc.subtitle,
+      url: `${siteConfig.url}/${typedLocale}/tools/options-profit-calculator/`,
+      siteName: siteConfig.name,
+      type: "website",
+    },
   };
 }
 

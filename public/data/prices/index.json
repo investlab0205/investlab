@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-21",
+  "lastUpdated": "2026-12-22",
   "tickers": [
     {
       "symbol": "SPY",
@@ -19,6 +19,46 @@
       "file": "QQQ.json",
       "lastDate": "2026-12-21",
       "lastClose": 677.99,
+      "count": 2512
+    },
+    {
+      "symbol": "VOO",
+      "name": "Vanguard S&P 500 ETF",
+      "market": "US",
+      "currency": "USD",
+      "file": "VOO.json",
+      "lastDate": "2026-12-21",
+      "lastClose": 672.5,
+      "count": 2512
+    },
+    {
+      "symbol": "IWM",
+      "name": "iShares Russell 2000 ETF",
+      "market": "US",
+      "currency": "USD",
+      "file": "IWM.json",
+      "lastDate": "2026-12-21",
+      "lastClose": 267.59,
+      "count": 2512
+    },
+    {
+      "symbol": "GLD",
+      "name": "SPDR Gold Shares",
+      "market": "US",
+      "currency": "USD",
+      "file": "GLD.json",
+      "lastDate": "2026-12-21",
+      "lastClose": 331.29,
+      "count": 2512
+    },
+    {
+      "symbol": "TLT",
+      "name": "iShares 20+ Yr Treasury ETF",
+      "market": "US",
+      "currency": "USD",
+      "file": "TLT.json",
+      "lastDate": "2026-12-21",
+      "lastClose": 79.98,
       "count": 2512
     },
     {
@@ -112,13 +152,73 @@
       "count": 2512
     },
     {
+      "symbol": "PLTR",
+      "name": "Palantir Technologies",
+      "market": "US",
+      "currency": "USD",
+      "file": "PLTR.json",
+      "lastDate": "2026-12-21",
+      "lastClose": 207.04,
+      "count": 1564
+    },
+    {
+      "symbol": "AVGO",
+      "name": "Broadcom Inc.",
+      "market": "US",
+      "currency": "USD",
+      "file": "AVGO.json",
+      "lastDate": "2026-12-21",
+      "lastClose": 399.79,
+      "count": 2512
+    },
+    {
+      "symbol": "NFLX",
+      "name": "Netflix Inc.",
+      "market": "US",
+      "currency": "USD",
+      "file": "NFLX.json",
+      "lastDate": "2026-12-21",
+      "lastClose": 63.07,
+      "count": 2512
+    },
+    {
+      "symbol": "COST",
+      "name": "Costco Wholesale",
+      "market": "US",
+      "currency": "USD",
+      "file": "COST.json",
+      "lastDate": "2026-12-21",
+      "lastClose": 1030.56,
+      "count": 2512
+    },
+    {
+      "symbol": "BRK-B",
+      "name": "Berkshire Hathaway B",
+      "market": "US",
+      "currency": "USD",
+      "file": "BRK-B.json",
+      "lastDate": "2026-12-21",
+      "lastClose": 577.74,
+      "count": 2512
+    },
+    {
+      "symbol": "COIN",
+      "name": "Coinbase Global",
+      "market": "US",
+      "currency": "USD",
+      "file": "COIN.json",
+      "lastDate": "2026-12-21",
+      "lastClose": 96.83,
+      "count": 1430
+    },
+    {
       "symbol": "2800.HK",
       "name": "盈富基金 Tracker Fund",
       "market": "HK",
       "currency": "HKD",
       "file": "2800.HK.json",
-      "lastDate": "2026-12-18",
-      "lastClose": 22.19,
+      "lastDate": "2026-12-22",
+      "lastClose": 22.44,
       "count": 2459
     },
     {
@@ -127,8 +227,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0700.HK.json",
-      "lastDate": "2026-12-21",
-      "lastClose": 349.4,
+      "lastDate": "2026-12-22",
+      "lastClose": 344.6,
       "count": 2461
     },
     {
@@ -137,9 +237,9 @@
       "market": "HK",
       "currency": "HKD",
       "file": "9988.HK.json",
-      "lastDate": "2026-12-21",
-      "lastClose": 84.45,
-      "count": 1740
+      "lastDate": "2026-12-22",
+      "lastClose": 81.5,
+      "count": 1741
     },
     {
       "symbol": "0005.HK",
@@ -147,8 +247,58 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0005.HK.json",
-      "lastDate": "2026-12-21",
-      "lastClose": 119.6,
+      "lastDate": "2026-12-22",
+      "lastClose": 120.9,
+      "count": 2461
+    },
+    {
+      "symbol": "3690.HK",
+      "name": "美團 Meituan",
+      "market": "HK",
+      "currency": "HKD",
+      "file": "3690.HK.json",
+      "lastDate": "2026-12-22",
+      "lastClose": 68.35,
+      "count": 2031
+    },
+    {
+      "symbol": "1810.HK",
+      "name": "小米集團 Xiaomi",
+      "market": "HK",
+      "currency": "HKD",
+      "file": "1810.HK.json",
+      "lastDate": "2026-12-22",
+      "lastClose": 24.46,
+      "count": 2084
+    },
+    {
+      "symbol": "1211.HK",
+      "name": "比亞迪股份 BYD",
+      "market": "HK",
+      "currency": "HKD",
+      "file": "1211.HK.json",
+      "lastDate": "2026-12-22",
+      "lastClose": 56.15,
+      "count": 2461
+    },
+    {
+      "symbol": "0941.HK",
+      "name": "中國移動 China Mobile",
+      "market": "HK",
+      "currency": "HKD",
+      "file": "0941.HK.json",
+      "lastDate": "2026-12-22",
+      "lastClose": 78.1,
+      "count": 2461
+    },
+    {
+      "symbol": "0388.HK",
+      "name": "香港交易所 HKEX",
+      "market": "HK",
+      "currency": "HKD",
+      "file": "0388.HK.json",
+      "lastDate": "2026-12-22",
+      "lastClose": 353.4,
       "count": 2461
     }
   ]

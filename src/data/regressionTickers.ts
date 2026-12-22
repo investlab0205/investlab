@@ -157,6 +157,156 @@ export const regressionTickers: RegressionTickerMeta[] = [
       en: "Iconic Hong Kong blue-chip bank—inspect its 2Y–5Y regression channel, R² trend fit, and probability deciles.",
     },
   },
+  {
+    slug: "voo",
+    symbol: "VOO",
+    market: "US",
+    name: { "zh-hk": "Vanguard 標普 500 ETF (VOO)", en: "Vanguard S&P 500 ETF (VOO)" },
+    blurb: {
+      "zh-hk": "全球長線定投族最常持有的超低費率 S&P 500 ETF，適合用 5–10 年對數回歸通道評估加碼位置。",
+      en: "Low-cost S&P 500 index ETF favored by long-term DCA investors—track 5Y–10Y log-linear percentile bands.",
+    },
+  },
+  {
+    slug: "iwm",
+    symbol: "IWM",
+    market: "US",
+    name: { "zh-hk": "羅素 2000 小型股 ETF (IWM)", en: "iShares Russell 2000 ETF (IWM)" },
+    blurb: {
+      "zh-hk": "追蹤美國小型股表現，週期性波動與均值回歸特性明顯，常被用來觀察大市風險胃納。",
+      en: "US small-cap benchmark with pronounced cyclical mean-reversion swings and broad volatility bands.",
+    },
+  },
+  {
+    slug: "gld",
+    symbol: "GLD",
+    market: "US",
+    name: { "zh-hk": "黃金 ETF (GLD)", en: "SPDR Gold Shares (GLD)" },
+    blurb: {
+      "zh-hk": "追蹤現貨金價走勢的避險資產 ETF，適合以多年對數回歸通道檢視金價是否處於統計極端高位或回調區。",
+      en: "Physical gold ETF—evaluate whether gold sits near statistical upper or lower probability deciles.",
+    },
+  },
+  {
+    slug: "tlt",
+    symbol: "TLT",
+    market: "US",
+    name: { "zh-hk": "美國 20 年期長債 ETF (TLT)", en: "iShares 20+ Year Treasury ETF (TLT)" },
+    blurb: {
+      "zh-hk": "香港與美股散戶博減息週期最常用的長債 ETF，對利率週期高度敏感，適合配合自訂起始日分析均值回歸。",
+      en: "Long-duration US Treasury ETF sensitive to rate cycles—ideal for anchored regression channel analysis.",
+    },
+  },
+  {
+    slug: "pltr",
+    symbol: "PLTR",
+    market: "US",
+    name: { "zh-hk": "Palantir (PLTR)", en: "Palantir Technologies (PLTR)" },
+    blurb: {
+      "zh-hk": "高動能企業 AI 軟體熱門股，建議使用對數回歸與自訂起點檢視強趨勢中的短期偏離度。",
+      en: "High-momentum enterprise AI leader—use Log-Linear mode and custom start dates to gauge trend stretch.",
+    },
+  },
+  {
+    slug: "avgo",
+    symbol: "AVGO",
+    market: "US",
+    name: { "zh-hk": "博通 (AVGO)", en: "Broadcom Inc. (AVGO)" },
+    blurb: {
+      "zh-hk": "AI 客製化晶片與網路基礎設施龍頭，長期複合斜率穩健，適合觀察每 10% 機率帶位置。",
+      en: "AI custom silicon and networking powerhouse with strong multi-year compounding along its channel.",
+    },
+  },
+  {
+    slug: "nflx",
+    symbol: "NFLX",
+    market: "US",
+    name: { "zh-hk": "Netflix (NFLX)", en: "Netflix Inc. (NFLX)" },
+    blurb: {
+      "zh-hk": "全球串流媒體龍頭，歷史曾出現多次深度回調後重回趨勢中軸的經典均值回歸走勢。",
+      en: "Global streaming leader with clear historical trend channels and multi-year recovery phases.",
+    },
+  },
+  {
+    slug: "cost",
+    symbol: "COST",
+    market: "US",
+    name: { "zh-hk": "好市多 (COST)", en: "Costco Wholesale (COST)" },
+    blurb: {
+      "zh-hk": "美股最具紀律的長線慢牛代表之一，10 年對數回歸 R² 極高，非常適合均值回歸區間追蹤。",
+      en: "One of the most disciplined long-term compounders in US equities with exceptionally high 10Y R².",
+    },
+  },
+  {
+    slug: "brk-b",
+    symbol: "BRK-B",
+    market: "US",
+    name: { "zh-hk": "巴郡 B 股 (BRK-B)", en: "Berkshire Hathaway B (BRK-B)" },
+    blurb: {
+      "zh-hk": "巴菲特旗下核心防禦型藍籌，波動低、趨勢線極為平穩，適合以 3–10 年回歸通道檢視合理估值帶。",
+      en: "Defensive blue-chip conglomerate with low volatility and a remarkably steady multi-year regression slope.",
+    },
+  },
+  {
+    slug: "coin",
+    symbol: "COIN",
+    market: "US",
+    name: { "zh-hk": "Coinbase (COIN)", en: "Coinbase Global (COIN)" },
+    blurb: {
+      "zh-hk": "加密資產週期代表股，極端波動幅度大，適合透過 Z-Score 與每 10% 機率分位量化超買超賣區。",
+      en: "Crypto-cycle proxy with wide volatility swings—quantify extreme Z-Score excursions objectively.",
+    },
+  },
+  {
+    slug: "3690-hk",
+    symbol: "3690.HK",
+    market: "HK",
+    name: { "zh-hk": "美團 (3690.HK)", en: "Meituan (3690.HK)" },
+    blurb: {
+      "zh-hk": "香港散戶交投極活躍的科網股，可搭配 1–3 年窗口與自訂起始日觀察波段回歸中軸空間。",
+      en: "Actively traded Hong Kong tech giant—evaluate medium-term regression bands and Z-Score positioning.",
+    },
+  },
+  {
+    slug: "1810-hk",
+    symbol: "1810.HK",
+    market: "HK",
+    name: { "zh-hk": "小米集團 (1810.HK)", en: "Xiaomi Corp. (1810.HK)" },
+    blurb: {
+      "zh-hk": "智能手機、IoT 與電動車熱門港股，適合透過對數回歸通道與歷史觸軌統計分析波段節奏。",
+      en: "Smartphones, IoT, and EV leader in Hong Kong—track its multi-year trend channel and reversion stats.",
+    },
+  },
+  {
+    slug: "1211-hk",
+    symbol: "1211.HK",
+    market: "HK",
+    name: { "zh-hk": "比亞迪股份 (1211.HK)", en: "BYD Company (1211.HK)" },
+    blurb: {
+      "zh-hk": "全球新能源車龍頭港股代表，支援 60 日至 10 年區間切換，量化現價所處的統計百分位。",
+      en: "Global EV leader listed in Hong Kong—inspect 60D to 10Y probability deciles and trend slope.",
+    },
+  },
+  {
+    slug: "0941-hk",
+    symbol: "0941.HK",
+    market: "HK",
+    name: { "zh-hk": "中國移動 (0941.HK)", en: "China Mobile (0941.HK)" },
+    blurb: {
+      "zh-hk": "香港收息族核心高息電訊股，走勢穩健，適合用 2–5 年回歸通道檢視回調吸納區間的統計位置。",
+      en: "High-yield Hong Kong telecom favorite with a disciplined multi-year upward channel.",
+    },
+  },
+  {
+    slug: "0388-hk",
+    symbol: "0388.HK",
+    market: "HK",
+    name: { "zh-hk": "香港交易所 (0388.HK)", en: "HKEX (0388.HK)" },
+    blurb: {
+      "zh-hk": "與港股大市成交高度連動的旗艦藍籌，適合透過 3–10 年回歸通道與每 10% 機率帶觀察週期位置。",
+      en: "Hong Kong's exchange operator closely tied to market turnover—analyze its long-term cyclical channel.",
+    },
+  },
 ];
 
 export function getTickerBySlug(slug: string) {

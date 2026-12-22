@@ -4,6 +4,10 @@ import path from "node:path";
 const TICKERS = [
   { symbol: "SPY", name: "SPDR S&P 500 ETF", market: "US", currency: "USD" },
   { symbol: "QQQ", name: "Invesco QQQ Trust", market: "US", currency: "USD" },
+  { symbol: "VOO", name: "Vanguard S&P 500 ETF", market: "US", currency: "USD" },
+  { symbol: "IWM", name: "iShares Russell 2000 ETF", market: "US", currency: "USD" },
+  { symbol: "GLD", name: "SPDR Gold Shares", market: "US", currency: "USD" },
+  { symbol: "TLT", name: "iShares 20+ Yr Treasury ETF", market: "US", currency: "USD" },
   { symbol: "NVDA", name: "NVIDIA Corp.", market: "US", currency: "USD" },
   { symbol: "AAPL", name: "Apple Inc.", market: "US", currency: "USD" },
   { symbol: "MSFT", name: "Microsoft Corp.", market: "US", currency: "USD" },
@@ -13,10 +17,21 @@ const TICKERS = [
   { symbol: "GOOGL", name: "Alphabet Inc.", market: "US", currency: "USD" },
   { symbol: "TSM", name: "TSMC (ADR)", market: "US", currency: "USD" },
   { symbol: "AMD", name: "Advanced Micro Devices", market: "US", currency: "USD" },
+  { symbol: "PLTR", name: "Palantir Technologies", market: "US", currency: "USD" },
+  { symbol: "AVGO", name: "Broadcom Inc.", market: "US", currency: "USD" },
+  { symbol: "NFLX", name: "Netflix Inc.", market: "US", currency: "USD" },
+  { symbol: "COST", name: "Costco Wholesale", market: "US", currency: "USD" },
+  { symbol: "BRK-B", name: "Berkshire Hathaway B", market: "US", currency: "USD" },
+  { symbol: "COIN", name: "Coinbase Global", market: "US", currency: "USD" },
   { symbol: "2800.HK", name: "盈富基金 Tracker Fund", market: "HK", currency: "HKD" },
   { symbol: "0700.HK", name: "騰訊控股 Tencent", market: "HK", currency: "HKD" },
   { symbol: "9988.HK", name: "阿里巴巴 Alibaba", market: "HK", currency: "HKD" },
   { symbol: "0005.HK", name: "匯豐控股 HSBC", market: "HK", currency: "HKD" },
+  { symbol: "3690.HK", name: "美團 Meituan", market: "HK", currency: "HKD" },
+  { symbol: "1810.HK", name: "小米集團 Xiaomi", market: "HK", currency: "HKD" },
+  { symbol: "1211.HK", name: "比亞迪股份 BYD", market: "HK", currency: "HKD" },
+  { symbol: "0941.HK", name: "中國移動 China Mobile", market: "HK", currency: "HKD" },
+  { symbol: "0388.HK", name: "香港交易所 HKEX", market: "HK", currency: "HKD" },
 ];
 
 const OUT_DIR = path.join(process.cwd(), "public", "data", "prices");

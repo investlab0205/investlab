@@ -14,6 +14,20 @@ export async function generateMetadata({
   return {
     title: `${dict.regressionCalc.title} | ${siteConfig.name}`,
     description: dict.regressionCalc.subtitle,
+    alternates: {
+      canonical: `${siteConfig.url}/${typedLocale}/tools/regression-channel/`,
+      languages: {
+        "zh-HK": `${siteConfig.url}/zh-hk/tools/regression-channel/`,
+        en: `${siteConfig.url}/en/tools/regression-channel/`,
+      },
+    },
+    openGraph: {
+      title: `${dict.regressionCalc.title} | ${siteConfig.name}`,
+      description: dict.regressionCalc.subtitle,
+      url: `${siteConfig.url}/${typedLocale}/tools/regression-channel/`,
+      siteName: siteConfig.name,
+      type: "website",
+    },
   };
 }
 

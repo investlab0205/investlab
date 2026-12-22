@@ -14,6 +14,20 @@ export async function generateMetadata({
   return {
     title: `${dict.greeksCalc.title} | ${siteConfig.name}`,
     description: dict.greeksCalc.subtitle,
+    alternates: {
+      canonical: `${siteConfig.url}/${typedLocale}/tools/black-scholes-greeks/`,
+      languages: {
+        "zh-HK": `${siteConfig.url}/zh-hk/tools/black-scholes-greeks/`,
+        en: `${siteConfig.url}/en/tools/black-scholes-greeks/`,
+      },
+    },
+    openGraph: {
+      title: `${dict.greeksCalc.title} | ${siteConfig.name}`,
+      description: dict.greeksCalc.subtitle,
+      url: `${siteConfig.url}/${typedLocale}/tools/black-scholes-greeks/`,
+      siteName: siteConfig.name,
+      type: "website",
+    },
   };
 }
 
