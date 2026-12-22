@@ -5,8 +5,10 @@ import Link from "next/link";
 import {
   Activity,
   ArrowRight,
+  Check,
   HelpCircle,
   Info,
+  Share2,
   Upload,
 } from "lucide-react";
 import {
@@ -19,8 +21,9 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { Locale } from "@/config/site";
+import { Locale, siteConfig } from "@/config/site";
 import ratesData from "@/data/rates.json";
+import { getTickerBySymbol } from "@/data/regressionTickers";
 import { getDict } from "@/lib/i18n";
 import {
   computeRegressionChannel,
@@ -82,14 +85,21 @@ function zoneStyles(zone: StatisticalZone) {
   }
 }
 
-export function RegressionChannelAnalyzer({ locale }: { locale: Locale }) {
+export function RegressionChannelAnalyzer({
+  locale,
+  initialSymbol = "SPY",
+}: {
+  locale: Locale;
+  initialSymbol?: string;
+}) {
   const dict = getDict(locale);
   const t = dict.regressionCalc;
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [manifest, setManifest] = useState<TickerManifestItem[]>([]);
-  const [selectedSymbol, setSelectedSymbol] = useState<string>("SPY");
+  const [selectedSymbol, setSelectedSymbol] = useState<string>(initialSymbol);
   const [customTitle, setCustomTitle] = useState<string | null>(null);
+  const [copied, setCopied] = useState<boolean>(false);
   const [currency, setCurrency] = useState<"USD" | "HKD">("USD");
   const [bars, setBars] = useState<PriceBar[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -202,6 +212,19 @@ export function RegressionChannelAnalyzer({ locale }: { locale: Locale }) {
     manifest.find((m) => m.symbol === selectedSymbol)?.name ??
     selectedSymbol;
 
+  const handleCopyShareLink = () => {
+    const meta = getTickerBySymbol(selectedSymbol);
+    const shareUrl = meta
+      ? `${siteConfig.url}/${locale}/regression/${meta.slug}/`
+      : `${siteConfig.url}/${locale}/tools/regression-channel/`;
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      });
+    }
+  };
+
   return (
     <div className="space-y-8">
       <script
@@ -215,7 +238,24 @@ export function RegressionChannelAnalyzer({ locale }: { locale: Locale }) {
           <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
             {t.tickerLabel}
           </span>
-          <div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleCopyShareLink}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50/70 px-3 py-1.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-100 dark:border-blue-800 dark:bg-blue-950/50 dark:text-blue-300"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                  {locale === "zh-hk" ? "已複製連結" : "Link Copied"}
+                </>
+              ) : (
+                <>
+                  <Share2 className="h-3.5 w-3.5" />
+                  {locale === "zh-hk" ? "複製分享連結" : "Share Link"}
+                </>
+              )}
+            </button>
             <input
               ref={fileInputRef}
               type="file"
@@ -237,7 +277,20 @@ export function RegressionChannelAnalyzer({ locale }: { locale: Locale }) {
         <div className="mt-3 flex flex-wrap gap-2">
           {manifest.map((item) => {
             const active = !customTitle && selectedSymbol === item.symbol;
-            return (
+            const handleCopyShareLink = () => {
+    const meta = getTickerBySymbol(selectedSymbol);
+    const shareUrl = meta
+      ? `${siteConfig.url}/${locale}/regression/${meta.slug}/`
+      : `${siteConfig.url}/${locale}/tools/regression-channel/`;
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      });
+    }
+  };
+
+  return (
               <button
                 key={item.symbol}
                 type="button"
@@ -276,7 +329,20 @@ export function RegressionChannelAnalyzer({ locale }: { locale: Locale }) {
             </span>
             {LOOKBACK_OPTIONS.map((opt) => {
               const active = !customStartDate && lookbackDays === opt.days;
-              return (
+              const handleCopyShareLink = () => {
+    const meta = getTickerBySymbol(selectedSymbol);
+    const shareUrl = meta
+      ? `${siteConfig.url}/${locale}/regression/${meta.slug}/`
+      : `${siteConfig.url}/${locale}/tools/regression-channel/`;
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      });
+    }
+  };
+
+  return (
                 <button
                   key={opt.days}
                   type="button"

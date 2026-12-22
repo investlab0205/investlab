@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, CheckCircle2, Clock, ShieldCheck, Zap } from "lucide-react";
 import { Locale, siteConfig, toolsRoadmap } from "@/config/site";
+import { regressionTickers } from "@/data/regressionTickers";
 import { seoLandingPages } from "@/data/seoPages";
 import { getDict } from "@/lib/i18n";
 
@@ -181,6 +182,29 @@ export default async function LocaleHomePage({
               <div key={tool.id}>{cardInner}</div>
             );
           })}
+        </div>
+
+        {/* 15 Stock & ETF Regression Channel Quick Links */}
+        <div className="mt-14 border-t border-slate-200 pt-10 dark:border-slate-800">
+          <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+            {typedLocale === "zh-hk"
+              ? "熱門港美股 10 年回歸通道直達"
+              : "10-Year Regression Channels by Ticker"}
+          </h2>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {regressionTickers.map((t) => (
+              <Link
+                key={t.slug}
+                href={`/${typedLocale}/regression/${t.slug}/`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-blue-500"
+              >
+                <span>{t.symbol}</span>
+                <span className="text-[11px] font-normal text-slate-400">
+                  {t.name[typedLocale].replace(` (${t.symbol})`, "")}
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
 
         {/* Popular SEO Comparisons & Guides */}

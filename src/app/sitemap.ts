@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig, toolsRoadmap } from "@/config/site";
+import { regressionTickers } from "@/data/regressionTickers";
 import { seoLandingPages } from "@/data/seoPages";
 
 export const dynamic = "force-static";
@@ -33,6 +34,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
         url: `${siteConfig.url}/${locale}/compare/${page.slug}/`,
         lastModified: now,
         changeFrequency: "weekly",
+        priority: 0.85,
+      });
+    }
+
+    // 15 Dedicated Stock & ETF Regression Channel SEO Pages (30 bilingual URLs)
+    for (const ticker of regressionTickers) {
+      entries.push({
+        url: `${siteConfig.url}/${locale}/regression/${ticker.slug}/`,
+        lastModified: now,
+        changeFrequency: "daily",
         priority: 0.85,
       });
     }
