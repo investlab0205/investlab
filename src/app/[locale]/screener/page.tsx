@@ -15,11 +15,11 @@ export async function generateMetadata({
   const typedLocale = locale as Locale;
   const isZh = typedLocale === "zh-hk";
   const title = isZh
-    ? `每日 30 隻港美股 Z-Score 均值回歸排行榜 | ${siteConfig.name}`
-    : `Daily 30-Ticker HK & US Regression Z-Score Screener | ${siteConfig.name}`;
+    ? `每日港美股 Z-Score 均值回歸排行榜（全部恒指成份股及美股）| ${siteConfig.name}`
+    : `Daily Hang Seng Index & US Regression Z-Score Screener | ${siteConfig.name}`;
   const description = isZh
-    ? "每個交易日收市後自動更新：掃描 30 隻熱門美股、ETF 與港股的 2 年對數線性回歸通道 Z-Score、常態分佈百分位、R² 趨勢穩定度與回歸中軸空間。"
-    : "Updated daily after market close: scan 30 major US & Hong Kong stocks and ETFs by 2-year log-linear regression Z-Score, normal percentile, R², and distance to mean.";
+    ? "每個交易日收市後自動更新：掃描全部恒生指數成份股、盈富基金與熱門美股／ETF 的 2 年對數線性回歸通道 Z-Score、常態分佈百分位與 R² 趨勢穩定度。"
+    : "Updated daily after market close: scan all Hang Seng Index (HSI) constituents and major US stocks/ETFs by 2-year log-linear regression Z-Score, percentile, and R².";
 
   return {
     title,
@@ -66,8 +66,8 @@ export default async function MarketScreenerPage({
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
           {isZh
-            ? "統一以 2 年（504 個交易日）對數線性回歸通道掃描 30 隻港美股熱門標的，即時排序當前常態分佈百分位、Z-Score 偏離倍數、趨勢擬合度 R² 與距離回歸中軸的潛在空間。"
-            : "Scans 30 flagship US & Hong Kong stocks and ETFs on a uniform 2-year (504-day) log-linear regression channel—ranked by normal percentile, Z-Score, R² trend fit, and distance to mean."}
+            ? `統一以 2 年（504 個交易日）對數線性回歸通道掃描全部恒生指數成份股與熱門美股（共 ${snapshot.rows.length} 隻），即時排序常態分佈百分位、Z-Score 偏離倍數與距離回歸中軸的潛在空間。`
+            : `Scans all Hang Seng Index (HSI) constituents and flagship US stocks/ETFs (${snapshot.rows.length} tickers) on a uniform 2-year log-linear regression channel—ranked by percentile, Z-Score, and R².`}
         </p>
       </div>
 
@@ -75,6 +75,7 @@ export default async function MarketScreenerPage({
         <TopMoversWidget
           locale={typedLocale}
           latestDate={snapshot.latestDate}
+          totalCount={snapshot.rows.length}
           lowestTop5={snapshot.lowestTop5}
           highestTop5={snapshot.highestTop5}
         />

@@ -1,38 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const TICKERS = [
-  { symbol: "SPY", name: "SPDR S&P 500 ETF", market: "US", currency: "USD" },
-  { symbol: "QQQ", name: "Invesco QQQ Trust", market: "US", currency: "USD" },
-  { symbol: "VOO", name: "Vanguard S&P 500 ETF", market: "US", currency: "USD" },
-  { symbol: "IWM", name: "iShares Russell 2000 ETF", market: "US", currency: "USD" },
-  { symbol: "GLD", name: "SPDR Gold Shares", market: "US", currency: "USD" },
-  { symbol: "TLT", name: "iShares 20+ Yr Treasury ETF", market: "US", currency: "USD" },
-  { symbol: "NVDA", name: "NVIDIA Corp.", market: "US", currency: "USD" },
-  { symbol: "AAPL", name: "Apple Inc.", market: "US", currency: "USD" },
-  { symbol: "MSFT", name: "Microsoft Corp.", market: "US", currency: "USD" },
-  { symbol: "TSLA", name: "Tesla Inc.", market: "US", currency: "USD" },
-  { symbol: "AMZN", name: "Amazon.com Inc.", market: "US", currency: "USD" },
-  { symbol: "META", name: "Meta Platforms", market: "US", currency: "USD" },
-  { symbol: "GOOGL", name: "Alphabet Inc.", market: "US", currency: "USD" },
-  { symbol: "TSM", name: "TSMC (ADR)", market: "US", currency: "USD" },
-  { symbol: "AMD", name: "Advanced Micro Devices", market: "US", currency: "USD" },
-  { symbol: "PLTR", name: "Palantir Technologies", market: "US", currency: "USD" },
-  { symbol: "AVGO", name: "Broadcom Inc.", market: "US", currency: "USD" },
-  { symbol: "NFLX", name: "Netflix Inc.", market: "US", currency: "USD" },
-  { symbol: "COST", name: "Costco Wholesale", market: "US", currency: "USD" },
-  { symbol: "BRK-B", name: "Berkshire Hathaway B", market: "US", currency: "USD" },
-  { symbol: "COIN", name: "Coinbase Global", market: "US", currency: "USD" },
-  { symbol: "2800.HK", name: "盈富基金 Tracker Fund", market: "HK", currency: "HKD" },
-  { symbol: "0700.HK", name: "騰訊控股 Tencent", market: "HK", currency: "HKD" },
-  { symbol: "9988.HK", name: "阿里巴巴 Alibaba", market: "HK", currency: "HKD" },
-  { symbol: "0005.HK", name: "匯豐控股 HSBC", market: "HK", currency: "HKD" },
-  { symbol: "3690.HK", name: "美團 Meituan", market: "HK", currency: "HKD" },
-  { symbol: "1810.HK", name: "小米集團 Xiaomi", market: "HK", currency: "HKD" },
-  { symbol: "1211.HK", name: "比亞迪股份 BYD", market: "HK", currency: "HKD" },
-  { symbol: "0941.HK", name: "中國移動 China Mobile", market: "HK", currency: "HKD" },
-  { symbol: "0388.HK", name: "香港交易所 HKEX", market: "HK", currency: "HKD" },
-];
+const TICKERS_PATH = path.join(process.cwd(), "src", "data", "tickers.json");
+const TICKERS = JSON.parse(fs.readFileSync(TICKERS_PATH, "utf-8"));
 
 const OUT_DIR = path.join(process.cwd(), "public", "data", "prices");
 fs.mkdirSync(OUT_DIR, { recursive: true });
@@ -43,7 +13,8 @@ async function fetchYahooChart(symbol, range = "10y") {
   )}?range=${range}&interval=1d&events=history`;
   const res = await fetch(url, {
     headers: {
-      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      "User-Agent":
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
     },
   });
   if (!res.ok) {
@@ -73,7 +44,8 @@ async function updateRates() {
   try {
     const fxSeries = await fetchYahooChart("HKD=X", "5d");
     const irxSeries = await fetchYahooChart("^IRX", "5d");
-    const usdToHkd = fxSeries.length > 0 ? fxSeries[fxSeries.length - 1][1] : 7.78;
+    const usdToHkd =
+      fxSeries.length > 0 ? fxSeries[fxSeries.length - 1][1] : 7.8;
     const usRiskFreeRatePct =
       irxSeries.length > 0 ? irxSeries[irxSeries.length - 1][1] : 4.25;
 
@@ -92,50 +64,66 @@ async function updateRates() {
         2
       ) + "\n"
     );
-    console.log(`Updated rates.json: USD/HKD=${usdToHkd}, US T-Bill=${usRiskFreeRatePct}%`);
+    console.log(
+      `Updated rates.json: USD/HKD=${usdToHkd}, US T-Bill=${usRiskFreeRatePct}%`
+    );
   } catch (err) {
     console.warn("Skipped rates.json update:", err.message);
   }
 }
 
+async function fetchOne(item) {
+  const series = await fetchYahooChart(item.symbol, "10y");
+  if (series.length < 30) {
+    throw new Error(`Too few points: ${series.length}`);
+  }
+  const fileName = `${item.symbol.replace(/[^A-Za-z0-9.-]/g, "_")}.json`;
+  const displayName =
+    item.market === "HK" ? `${item.zh} ${item.en}` : item.en;
+  const payload = {
+    symbol: item.symbol,
+    name: displayName,
+    zh: item.zh,
+    en: item.en,
+    market: item.market,
+    currency: item.currency,
+    lastUpdated: series[series.length - 1][0],
+    count: series.length,
+    series,
+  };
+  fs.writeFileSync(path.join(OUT_DIR, fileName), JSON.stringify(payload));
+  return {
+    symbol: item.symbol,
+    name: displayName,
+    zh: item.zh,
+    en: item.en,
+    market: item.market,
+    currency: item.currency,
+    file: fileName,
+    lastDate: series[series.length - 1][0],
+    lastClose: series[series.length - 1][1],
+    count: series.length,
+  };
+}
+
 async function main() {
   const manifest = [];
   const today = new Date().toISOString().slice(0, 10);
+  const BATCH_SIZE = 5;
 
-  for (const item of TICKERS) {
-    try {
-      const series = await fetchYahooChart(item.symbol, "10y");
-      if (series.length < 30) {
-        console.warn(`Too few points for ${item.symbol}: ${series.length}`);
-        continue;
+  for (let i = 0; i < TICKERS.length; i += BATCH_SIZE) {
+    const batch = TICKERS.slice(i, i + BATCH_SIZE);
+    const settled = await Promise.allSettled(batch.map((item) => fetchOne(item)));
+    for (let j = 0; j < settled.length; j++) {
+      const r = settled[j];
+      const item = batch[j];
+      if (r.status === "fulfilled") {
+        manifest.push(r.value);
+      } else {
+        console.error(`Failed ${item.symbol}:`, r.reason?.message || r.reason);
       }
-      const fileName = `${item.symbol.replace(/[^A-Za-z0-9.-]/g, "_")}.json`;
-      const payload = {
-        symbol: item.symbol,
-        name: item.name,
-        market: item.market,
-        currency: item.currency,
-        lastUpdated: series[series.length - 1][0],
-        count: series.length,
-        series,
-      };
-      fs.writeFileSync(path.join(OUT_DIR, fileName), JSON.stringify(payload));
-      manifest.push({
-        symbol: item.symbol,
-        name: item.name,
-        market: item.market,
-        currency: item.currency,
-        file: fileName,
-        lastDate: series[series.length - 1][0],
-        lastClose: series[series.length - 1][1],
-        count: series.length,
-      });
-      console.log(`Fetched ${item.symbol}: ${series.length} days (latest ${series[series.length - 1][0]})`);
-    } catch (err) {
-      console.error(`Failed ${item.symbol}:`, err.message);
     }
-    // Gentle delay to avoid rate limits
-    await new Promise((r) => setTimeout(r, 250));
+    await new Promise((r) => setTimeout(r, 150));
   }
 
   fs.writeFileSync(
@@ -143,7 +131,7 @@ async function main() {
     JSON.stringify({ lastUpdated: today, tickers: manifest }, null, 2) + "\n"
   );
   await updateRates();
-  console.log(`Done! Saved ${manifest.length} tickers to public/data/prices/`);
+  console.log(`Done! Saved ${manifest.length}/${TICKERS.length} tickers to public/data/prices/`);
 }
 
 main();

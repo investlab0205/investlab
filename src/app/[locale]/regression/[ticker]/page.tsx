@@ -83,15 +83,26 @@ export default async function TickerRegressionPage({
         initialSymbol={item.symbol}
       />
 
-      {/* Internal links to all 15 ticker pages for seamless crawling & discovery */}
+      {/* Internal links to peer ticker pages + full HSI/US screener */}
       <section className="mt-12 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <h2 className="text-base font-bold text-slate-900 dark:text-white">
-          {isZh
-            ? "瀏覽其他熱門港美股 10 年回歸通道"
-            : "Explore Other 10-Year Stock & ETF Regression Channels"}
-        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-base font-bold text-slate-900 dark:text-white">
+            {isZh
+              ? "瀏覽其他恒指成份股與美股 10 年回歸通道"
+              : "Explore Other HSI & US 10-Year Regression Channels"}
+          </h2>
+          <Link
+            href={`/${typedLocale}/screener/`}
+            className="text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400"
+          >
+            {isZh ? "查看全部每日偏離排行榜 →" : "View Full Daily Screener →"}
+          </Link>
+        </div>
         <div className="mt-4 flex flex-wrap gap-2">
-          {regressionTickers.map((t) => {
+          {regressionTickers
+            .filter((t) => t.market === item.market)
+            .slice(0, 24)
+            .map((t) => {
             const active = t.slug === item.slug;
             return (
               <Link

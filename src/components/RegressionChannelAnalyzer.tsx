@@ -8,6 +8,7 @@ import {
   Check,
   HelpCircle,
   Info,
+  Search,
   Share2,
   Upload,
 } from "lucide-react";
@@ -36,6 +37,8 @@ import {
 interface TickerManifestItem {
   symbol: string;
   name: string;
+  zh?: string;
+  en?: string;
   market: "US" | "HK";
   currency: "USD" | "HKD";
   file: string;
@@ -100,6 +103,8 @@ export function RegressionChannelAnalyzer({
   const [selectedSymbol, setSelectedSymbol] = useState<string>(initialSymbol);
   const [customTitle, setCustomTitle] = useState<string | null>(null);
   const [copied, setCopied] = useState<boolean>(false);
+  const [marketFilter, setMarketFilter] = useState<"ALL" | "US" | "HK">("ALL");
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const [currency, setCurrency] = useState<"USD" | "HKD">("USD");
   const [bars, setBars] = useState<PriceBar[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -207,6 +212,20 @@ export function RegressionChannelAnalyzer({
     })),
   };
 
+  const filteredManifest = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return manifest.filter((item) => {
+      if (marketFilter !== "ALL" && item.market !== marketFilter) return false;
+      if (!q) return true;
+      return (
+        item.symbol.toLowerCase().includes(q) ||
+        item.name.toLowerCase().includes(q) ||
+        (item.zh && item.zh.toLowerCase().includes(q)) ||
+        (item.en && item.en.toLowerCase().includes(q))
+      );
+    });
+  }, [manifest, marketFilter, searchQuery]);
+
   const activeName =
     customTitle ??
     manifest.find((m) => m.symbol === selectedSymbol)?.name ??
@@ -274,23 +293,51 @@ export function RegressionChannelAnalyzer({
           </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap gap-2">
-          {manifest.map((item) => {
-            const active = !customTitle && selectedSymbol === item.symbol;
-            const handleCopyShareLink = () => {
-    const meta = getTickerBySymbol(selectedSymbol);
-    const shareUrl = meta
-      ? `${siteConfig.url}/${locale}/regression/${meta.slug}/`
-      : `${siteConfig.url}/${locale}/tools/regression-channel/`;
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(shareUrl).then(() => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      });
-    }
-  };
+        {/* Market Filter + Search Bar for 100+ Tickers */}
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <div className="inline-flex rounded-lg bg-slate-100 p-0.5 dark:bg-slate-800">
+            {(
+              [
+                ["ALL", locale === "zh-hk" ? `全部 (${manifest.length})` : `All (${manifest.length})`],
+                ["HK", locale === "zh-hk" ? "恒指 / 港股" : "HSI / HK"],
+                ["US", locale === "zh-hk" ? "美股 / ETF" : "US"],
+              ] as const
+            ).map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setMarketFilter(key)}
+                className={`rounded-md px-2.5 py-1 text-xs font-bold transition ${
+                  marketFilter === key
+                    ? "bg-white text-blue-700 shadow-xs dark:bg-slate-950 dark:text-blue-400"
+                    : "text-slate-600 dark:text-slate-400"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
 
-  return (
+          <div className="flex min-w-[200px] flex-1 items-center rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 focus-within:border-blue-500 dark:border-slate-700 dark:bg-slate-800">
+            <Search className="mr-1.5 h-3.5 w-3.5 text-slate-400" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={
+                locale === "zh-hk"
+                  ? "搜尋代號或名稱（例如 0823、領展、1299、NVDA）..."
+                  : "Search ticker or name (e.g. 0700, HSBC, NVDA)..."
+              }
+              className="w-full bg-transparent text-xs text-slate-900 outline-none placeholder:text-slate-400 dark:text-white"
+            />
+          </div>
+        </div>
+
+        <div className="mt-3 flex max-h-36 flex-wrap gap-1.5 overflow-y-auto pr-1">
+          {filteredManifest.map((item) => {
+            const active = !customTitle && selectedSymbol === item.symbol;
+            return (
               <button
                 key={item.symbol}
                 type="button"
@@ -298,24 +345,22 @@ export function RegressionChannelAnalyzer({
                   setCustomTitle(null);
                   setSelectedSymbol(item.symbol);
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition ${
                   active
                     ? "border-blue-600 bg-blue-600 text-white shadow-xs"
                     : "border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300"
                 }`}
               >
                 <span>{item.symbol}</span>
-                <span
-                  className={`rounded px-1 text-[10px] ${
-                    active
-                      ? "bg-white/20 text-white"
-                      : item.market === "HK"
-                      ? "bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300"
-                      : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
-                  }`}
-                >
-                  {item.market}
-                </span>
+                {item.zh && locale === "zh-hk" && (
+                  <span
+                    className={`text-[11px] font-normal ${
+                      active ? "text-blue-100" : "text-slate-500 dark:text-slate-400"
+                    }`}
+                  >
+                    {item.zh}
+                  </span>
+                )}
               </button>
             );
           })}

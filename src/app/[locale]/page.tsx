@@ -188,25 +188,36 @@ export default async function LocaleHomePage({
           })}
         </div>
 
-        {/* Daily Auto-Updated 30-Ticker Z-Score Leaderboard */}
+        {/* Daily Auto-Updated Z-Score Leaderboard */}
         <div className="mt-14">
           <TopMoversWidget
             locale={typedLocale}
             latestDate={screener.latestDate}
+            totalCount={screener.rows.length}
             lowestTop5={screener.lowestTop5}
             highestTop5={screener.highestTop5}
           />
         </div>
 
-        {/* 15 Stock & ETF Regression Channel Quick Links */}
+        {/* Popular Stock & ETF Regression Channel Quick Links */}
         <div className="mt-14 border-t border-slate-200 pt-10 dark:border-slate-800">
-          <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-            {typedLocale === "zh-hk"
-              ? "熱門港美股 10 年回歸通道直達"
-              : "10-Year Regression Channels by Ticker"}
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+              {typedLocale === "zh-hk"
+                ? "熱門港美股與恒指藍籌 10 年回歸通道直達"
+                : "10-Year Regression Channels by Ticker"}
+            </h2>
+            <Link
+              href={`/${typedLocale}/screener/`}
+              className="text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400"
+            >
+              {typedLocale === "zh-hk"
+                ? `瀏覽全部 ${screener.rows.length} 隻恒指成份股及美股 →`
+                : `Browse all ${screener.rows.length} HSI & US tickers →`}
+            </Link>
+          </div>
           <div className="mt-4 flex flex-wrap gap-2">
-            {regressionTickers.map((t) => (
+            {regressionTickers.slice(0, 30).map((t) => (
               <Link
                 key={t.slug}
                 href={`/${typedLocale}/regression/${t.slug}/`}

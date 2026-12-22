@@ -80,8 +80,8 @@ export const toolsRoadmap: ToolItem[] = [
     },
     description: {
       "zh-hk":
-        "內建 30 隻港美股 10 年真實歷史數據（支援自訂 CSV），即時計算對數回歸通道（每 10% 機率分位）、當前 Z-Score、R² 趨勢穩定度與歷史觸軌回歸統計。",
-      en: "Analyze 10-year daily history for 30 HK & US tickers (or upload any CSV) with Log/Linear regression channels (10% deciles), Z-Score, R², and historical reversion stats.",
+        "內建全部恒生指數成份股及熱門美股（共 104 隻）10 年真實日線數據，即時計算對數回歸通道（每 10% 機率分位）、Z-Score、R² 與歷史觸軌統計。",
+      en: "Analyze 10-year daily history for all Hang Seng Index constituents & major US stocks (104 tickers) with Log/Linear regression channels (10% deciles), Z-Score, and R².",
     },
     monetizationTag: { "zh-hk": "均值回歸 / 量化", en: "Mean Reversion / Quant" },
   },

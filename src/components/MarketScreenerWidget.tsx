@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpDown, TrendingDown, TrendingUp } from "lucide-react";
+import { ArrowRight, ArrowUpDown, Search, TrendingDown, TrendingUp } from "lucide-react";
 import { Locale } from "@/config/site";
 import { ScreenerRow } from "@/lib/marketScreener";
 
@@ -17,11 +17,13 @@ function fmtPrice(val: number, currency: "USD" | "HKD") {
 export function TopMoversWidget({
   locale,
   latestDate,
+  totalCount,
   lowestTop5,
   highestTop5,
 }: {
   locale: Locale;
   latestDate: string;
+  totalCount: number;
   lowestTop5: ScreenerRow[];
   highestTop5: ScreenerRow[];
 }) {
@@ -38,15 +40,17 @@ export function TopMoversWidget({
           </span>
           <h2 className="mt-1 text-xl font-bold tracking-tight text-slate-900 dark:text-white">
             {isZh
-              ? "今日 30 隻港美股回歸偏離榜（2 年對數通道）"
-              : "Daily 30-Ticker Regression Z-Score Leaders (2Y Log Channel)"}
+              ? `今日港美股回歸偏離榜（涵蓋全部恒指成份股及美股共 ${totalCount} 隻）`
+              : `Daily Regression Z-Score Leaders (${totalCount} HSI & US Stocks)`}
           </h2>
         </div>
         <Link
           href={`/${locale}/screener/`}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400"
         >
-          {isZh ? "查看全部 30 隻完整掃描表" : "View Full 30-Ticker Screener"}
+          {isZh
+            ? `查看全部 ${totalCount} 隻完整掃描表`
+            : `View Full ${totalCount}-Ticker Screener`}
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>
@@ -145,42 +149,62 @@ export function FullMarketScreenerTable({
 }) {
   const isZh = locale === "zh-hk";
   const [marketFilter, setMarketFilter] = useState<"ALL" | "US" | "HK">("ALL");
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const [sortAsc, setSortAsc] = useState<boolean>(true);
 
   const filtered = useMemo(() => {
-    const base =
-      marketFilter === "ALL"
-        ? rows
-        : rows.filter((r) => r.market === marketFilter);
+    const q = searchQuery.trim().toLowerCase();
+    const base = rows.filter((r) => {
+      if (marketFilter !== "ALL" && r.market !== marketFilter) return false;
+      if (!q) return true;
+      return (
+        r.symbol.toLowerCase().includes(q) ||
+        r.name["zh-hk"].toLowerCase().includes(q) ||
+        r.name.en.toLowerCase().includes(q)
+      );
+    });
     return [...base].sort((a, b) =>
       sortAsc ? a.zScore - b.zScore : b.zScore - a.zScore
     );
-  }, [rows, marketFilter, sortAsc]);
+  }, [rows, marketFilter, searchQuery, sortAsc]);
 
   return (
     <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-6 py-4 dark:border-slate-800">
-        <div className="inline-flex rounded-lg bg-slate-100 p-0.5 dark:bg-slate-800">
-          {(
-            [
-              ["ALL", isZh ? `全部 (${rows.length})` : `All (${rows.length})`],
-              ["US", isZh ? "美股 (US)" : "US Stocks & ETFs"],
-              ["HK", isZh ? "港股 (HK)" : "HK Stocks"],
-            ] as const
-          ).map(([key, label]) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => setMarketFilter(key)}
-              className={`rounded-md px-3 py-1.5 text-xs font-bold transition ${
-                marketFilter === key
-                  ? "bg-white text-blue-700 shadow-xs dark:bg-slate-950 dark:text-blue-400"
-                  : "text-slate-600 dark:text-slate-400"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="inline-flex rounded-lg bg-slate-100 p-0.5 dark:bg-slate-800">
+            {(
+              [
+                ["ALL", isZh ? `全部 (${rows.length})` : `All (${rows.length})`],
+                ["HK", isZh ? "恒指 / 港股" : "HSI / HK"],
+                ["US", isZh ? "美股 (US)" : "US"],
+              ] as const
+            ).map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setMarketFilter(key)}
+                className={`rounded-md px-3 py-1.5 text-xs font-bold transition ${
+                  marketFilter === key
+                    ? "bg-white text-blue-700 shadow-xs dark:bg-slate-950 dark:text-blue-400"
+                    : "text-slate-600 dark:text-slate-400"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 focus-within:border-blue-500 dark:border-slate-700 dark:bg-slate-800">
+            <Search className="mr-1.5 h-3.5 w-3.5 text-slate-400" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={isZh ? "搜尋股票代號或名稱..." : "Search ticker or name..."}
+              className="w-44 bg-transparent text-xs text-slate-900 outline-none placeholder:text-slate-400 dark:text-white"
+            />
+          </div>
         </div>
 
         <button
