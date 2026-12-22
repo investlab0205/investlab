@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
+import { BlackScholesCalculator } from "@/components/BlackScholesCalculator";
+import { DividendFireCalculator } from "@/components/DividendFireCalculator";
 import { OptionsProfitCalculator } from "@/components/OptionsProfitCalculator";
 import { RegressionChannelAnalyzer } from "@/components/RegressionChannelAnalyzer";
 import { Locale, siteConfig } from "@/config/site";
@@ -75,6 +77,8 @@ export default async function SeoCompareLandingPage({
       </div>
 
       {page.toolType === "options" && <OptionsProfitCalculator locale={typedLocale} />}
+      {page.toolType === "dividend" && <DividendFireCalculator locale={typedLocale} />}
+      {page.toolType === "greeks" && <BlackScholesCalculator locale={typedLocale} />}
       {page.toolType === "regression" && (
         <RegressionChannelAnalyzer locale={typedLocale} />
       )}
