@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig, toolsRoadmap } from "@/config/site";
+import { quantGuides } from "@/data/guides";
 import { regressionTickers } from "@/data/regressionTickers";
 import { seoLandingPages } from "@/data/seoPages";
 
@@ -53,6 +54,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: now,
         changeFrequency: "daily",
         priority: 0.85,
+      });
+    }
+
+    // Guides Hub & Bilingual Topic Cluster Articles
+    entries.push({
+      url: `${siteConfig.url}/${locale}/guides/`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    });
+    for (const guide of quantGuides) {
+      entries.push({
+        url: `${siteConfig.url}/${locale}/guides/${guide.slug}/`,
+        lastModified: now,
+        changeFrequency: "monthly",
+        priority: 0.8,
       });
     }
 

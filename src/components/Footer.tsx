@@ -80,6 +80,14 @@ export function Footer({ locale }: { locale: Locale }) {
               </li>
               <li>
                 <Link
+                  href={`/${locale}/guides/`}
+                  className="hover:text-blue-600 dark:hover:text-blue-400"
+                >
+                  {dict.nav.guidesTool}
+                </Link>
+              </li>
+              <li>
+                <Link
                   href={`/${locale}/#roadmap`}
                   className="hover:text-blue-600 dark:hover:text-blue-400"
                 >

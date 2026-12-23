@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DividendFireCalculator } from "@/components/DividendFireCalculator";
+import { WebAppSchema } from "@/components/WebAppSchema";
 import { Locale, siteConfig } from "@/config/site";
 import { getDict } from "@/lib/i18n";
 
@@ -42,6 +43,12 @@ export default async function DividendFireCalculatorPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+      <WebAppSchema
+        name={dict.dividendCalc.title}
+        description={dict.dividendCalc.subtitle}
+        url={`${siteConfig.url}/${typedLocale}/tools/dividend-fire-calculator/`}
+        inLanguage={typedLocale === "zh-hk" ? "zh-HK" : "en"}
+      />
       <div className="mb-8 max-w-3xl">
         <span className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
           {dict.dividendCalc.eyebrow}

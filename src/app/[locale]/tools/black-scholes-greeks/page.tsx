@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BlackScholesCalculator } from "@/components/BlackScholesCalculator";
+import { WebAppSchema } from "@/components/WebAppSchema";
 import { Locale, siteConfig } from "@/config/site";
 import { getDict } from "@/lib/i18n";
 
@@ -42,6 +43,12 @@ export default async function BlackScholesGreeksPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+      <WebAppSchema
+        name={dict.greeksCalc.title}
+        description={dict.greeksCalc.subtitle}
+        url={`${siteConfig.url}/${typedLocale}/tools/black-scholes-greeks/`}
+        inLanguage={typedLocale === "zh-hk" ? "zh-HK" : "en"}
+      />
       <div className="mb-8 max-w-3xl">
         <span className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
           {dict.greeksCalc.eyebrow}

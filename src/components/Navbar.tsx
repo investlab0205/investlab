@@ -74,6 +74,12 @@ export function Navbar({ locale }: { locale: Locale }) {
               {dict.nav.positionTool}
             </Link>
             <Link
+              href={`/${locale}/guides/`}
+              className="transition hover:text-blue-600 dark:hover:text-blue-400"
+            >
+              {dict.nav.guidesTool}
+            </Link>
+            <Link
               href={`/${locale}/disclaimer/`}
               className="transition hover:text-blue-600 dark:hover:text-blue-400"
             >
