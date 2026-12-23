@@ -70,6 +70,10 @@ export function Navbar({ locale }: { locale: Locale }) {
       href: `/${locale}/tools/compound-interest-calculator/`,
       label: dict.nav.compoundTool,
     },
+    {
+      href: `/${locale}/tools/expected-move-calculator/`,
+      label: dict.nav.expectedMoveTool,
+    },
   ];
 
   const primaryItems: NavItem[] = [

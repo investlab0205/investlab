@@ -110,7 +110,7 @@ export function solveTargetAveragePrice(
   // x = existingShares * (existingAvg - targetAvg) / (targetAvg - buyPrice)
   const rawShares =
     (existingShares * (existingAvg - targetAvg)) / (targetAvg - buyPrice);
-  const additionalSharesNeeded = Math.ceil(rawShares);
+  const additionalSharesNeeded = Math.ceil(rawShares - 1e-9);
   const additionalCapitalNeeded = round2(additionalSharesNeeded * buyPrice);
 
   return {
@@ -143,7 +143,7 @@ export function calculatePositionSize(input: PositionSizeInput): PositionSizeRes
   }
 
   const riskAmount = round2(account * (riskPct / 100));
-  const rawSharesByRisk = Math.floor(riskAmount / riskPerShare);
+  const rawSharesByRisk = Math.floor(riskAmount / riskPerShare + 1e-9);
   const maxAffordableShares = Math.floor(account / entry);
   const recommendedShares = Math.max(0, Math.min(rawSharesByRisk, maxAffordableShares));
 
@@ -174,8 +174,16 @@ export function calculateKellyCriterion(
   winRatePct: number,
   winLossRatio: number
 ): KellyResult {
+  if (!Number.isFinite(winRatePct) || !Number.isFinite(winLossRatio) || winLossRatio <= 0) {
+    return {
+      fullKellyPct: 0,
+      halfKellyPct: 0,
+      quarterKellyPct: 0,
+      positiveExpectancy: false,
+    };
+  }
   const W = Math.min(1, Math.max(0, winRatePct / 100));
-  const R = Math.max(0.01, winLossRatio);
+  const R = winLossRatio;
 
   // f* = W - (1 - W) / R
   const full = (W - (1 - W) / R) * 100;

@@ -189,8 +189,9 @@ export function analyzeOptionStrategy(input: OptionInput): OptionSummary {
   let annualizedYieldPct: number | null = null;
 
   if (maxProfit !== null && capitalRequired > 0) {
-    maxRocPct = round2((maxProfit / capitalRequired) * 100);
-    annualizedYieldPct = round2(maxRocPct * (365 / dte));
+    const rawRoc = (maxProfit / capitalRequired) * 100;
+    maxRocPct = round2(rawRoc);
+    annualizedYieldPct = round2(rawRoc * (365 / dte));
   }
 
   // Generate smooth payoff curve around reference prices
@@ -220,7 +221,7 @@ export function analyzeOptionStrategy(input: OptionInput): OptionSummary {
     pnl: calculatePnlAtPrice(input, price),
   }));
 
-  const iv = Math.max(1, input.impliedVolatilityPct || 30);
+  const iv = Math.max(1, input.impliedVolatilityPct ?? 30);
   const rfRate = Math.max(0, input.riskFreeRatePct ?? ratesData.usRiskFreeRatePct) / 100;
   const isPutStrategy =
     input.strategy === "long_put" || input.strategy === "cash_secured_put";

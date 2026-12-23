@@ -117,4 +117,20 @@ export const toolsRoadmap: ToolItem[] = [
     },
     monetizationTag: { "zh-hk": "複利 / 定投 DCA", en: "Compound / DCA" },
   },
+  {
+    id: "expected-move",
+    slug: "expected-move-calculator",
+    status: "live",
+    badge: { "zh-hk": "已上線", en: "Live" },
+    title: {
+      "zh-hk": "期權預期波動區間計算機",
+      en: "Options Expected Move & IV Range Calculator",
+    },
+    description: {
+      "zh-hk":
+        "根據引伸波幅（IV）與到期日數計算 1σ（68.3%）與 2σ（95.4%）股價區間，支援對比 ATM 跨式期權 0.85× 造市商法則。",
+      en: "Calculate 1σ (68.3%) and 2σ (95.4%) implied price ranges from IV & DTE, plus 0.85× ATM Straddle cross-checks.",
+    },
+    monetizationTag: { "zh-hk": "波幅 / 業績期權", en: "Volatility / Earnings" },
+  },
 ];

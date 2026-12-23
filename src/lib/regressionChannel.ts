@@ -133,7 +133,7 @@ export function computeRegressionChannel(
     ssRes += res * res;
   }
 
-  const stdDev = Math.sqrt(ssRes / Math.max(1, n - 1));
+  const stdDev = n > 2 ? Math.sqrt(ssRes / (n - 2)) : 0;
   const rSquared = ssYY > 0 ? Math.max(0, Math.min(1, 1 - ssRes / ssYY)) : 0;
 
   const toPrice = (v: number) =>
@@ -209,7 +209,7 @@ export function computeRegressionChannel(
   const annualizedSlopePct =
     mode === "log"
       ? round2((Math.exp(slope * 252) - 1) * 100)
-      : last.mean > 0
+      : fullPoints[0].mean > 0
       ? round2(((slope * 252) / fullPoints[0].mean) * 100)
       : 0;
 

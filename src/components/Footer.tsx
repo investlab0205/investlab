@@ -32,6 +32,10 @@ export function Footer({ locale }: { locale: Locale }) {
       href: `/${locale}/tools/compound-interest-calculator/`,
       label: dict.nav.compoundTool,
     },
+    {
+      href: `/${locale}/tools/expected-move-calculator/`,
+      label: dict.nav.expectedMoveTool,
+    },
     { href: `/${locale}/guides/`, label: dict.nav.guidesTool },
     { href: `/${locale}/#roadmap`, label: dict.home.toolsSectionTitle },
   ];

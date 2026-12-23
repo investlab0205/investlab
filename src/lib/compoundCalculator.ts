@@ -34,7 +34,7 @@ export function calculateCompoundInterest(input: CompoundInput): CompoundSummary
   const years = Math.min(50, Math.max(1, Math.round(input.years)));
   const initial = Math.max(0, input.initialPrincipal);
   const contrib = Math.max(0, input.contributionAmount);
-  const r = input.annualReturnPct / 100;
+  const r = Math.max(-99.99, input.annualReturnPct) / 100;
   const inf = Math.max(0, input.inflationPct) / 100;
 
   // Convert nominal annual rate & compounding frequency into exact effective monthly growth rate

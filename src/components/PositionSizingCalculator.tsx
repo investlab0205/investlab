@@ -530,7 +530,7 @@ export function PositionSizingCalculator({
               )}
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="rounded-2xl border border-rose-200/80 bg-rose-50/50 p-4 dark:border-rose-900/50 dark:bg-rose-950/30">
                 <div className="text-xs font-semibold text-rose-700 dark:text-rose-300">
                   {t.sizing.maxRisk}

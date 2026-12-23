@@ -36,8 +36,8 @@ export function calculateDividendFire(input: DividendInput): DividendSummary {
   const initial = Math.max(0, input.initialPrincipalUsd);
   const monthly = Math.max(0, input.monthlyContributionUsd);
   const startYield = Math.max(0, input.startingYieldPct) / 100;
-  const divGrowth = input.annualDividendGrowthPct / 100;
-  const priceGrowth = input.annualPriceGrowthPct / 100;
+  const divGrowth = Math.max(-99, input.annualDividendGrowthPct) / 100;
+  const priceGrowth = Math.max(-99, input.annualPriceGrowthPct) / 100;
   const taxRate = Math.min(1, Math.max(0, input.withholdingTaxPct) / 100);
 
   // Model using normalized share price starting at $100 so dividend-per-share & price growth track cleanly

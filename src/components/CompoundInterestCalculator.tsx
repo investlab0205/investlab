@@ -347,7 +347,7 @@ export function CompoundInterestCalculator({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
               <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                 {t.kpis.totalContributed}
