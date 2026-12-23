@@ -104,6 +104,22 @@ export function Footer({ locale }: { locale: Locale }) {
             <ul className="mt-3 space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
               <li>
                 <Link
+                  href={`/${locale}/about/`}
+                  className="hover:text-blue-600 dark:hover:text-blue-400"
+                >
+                  {dict.nav.about}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={`/${locale}/contact/`}
+                  className="hover:text-blue-600 dark:hover:text-blue-400"
+                >
+                  {dict.nav.contact}
+                </Link>
+              </li>
+              <li>
+                <Link
                   href={`/${locale}/disclaimer/`}
                   className="hover:text-blue-600 dark:hover:text-blue-400"
                 >

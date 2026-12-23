@@ -27,8 +27,17 @@ export default async function PrivacyPage({
               我們僅使用瀏覽器 <code>localStorage</code> 記住你的淺色／深色模式偏好。
             </p>
             <p>
-              <strong>網站流量分析與第三方連結：</strong>
-              本站可能使用隱私友善的匿名流量統計工具以改善內容品質。當你點擊外部券商連結離開本站時，請參閱該外部網站之隱私權政策。
+              <strong>網站流量分析、廣告 Cookie 與第三方連結：</strong>
+              本站使用隱私友善的匿名流量統計工具以改善內容品質，並可能使用第三方廣告服務（包括 Google AdSense）於網站內顯示廣告。Google 等第三方供應商可能會使用 Cookie 根據你過往造訪本站或其他網站的紀錄放送廣告；你可隨時前往{" "}
+              <a
+                href="https://adssettings.google.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 underline dark:text-blue-400"
+              >
+                Google 廣告設定
+              </a>{" "}
+              選擇停用個人化廣告。當你點擊外部連結離開本站時，請參閱該外部網站之隱私權政策。
             </p>
           </>
         ) : (
@@ -40,7 +49,16 @@ export default async function PrivacyPage({
               <strong>Local Preferences:</strong> We use browser <code>localStorage</code> solely to remember your light/dark theme preference.
             </p>
             <p>
-              <strong>Analytics & External Links:</strong> We may use privacy-friendly aggregated analytics to improve site performance. When you click external broker links, their respective privacy policies apply.
+              <strong>Analytics, Advertising Cookies &amp; External Links:</strong> We use privacy-friendly aggregated analytics to improve site performance and may display advertisements served by third-party ad networks, including Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this website or other websites. You may opt out of personalized advertising at any time via{" "}
+              <a
+                href="https://adssettings.google.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 underline dark:text-blue-400"
+              >
+                Google Ads Settings
+              </a>
+              . When you leave our site via external links, their respective privacy policies apply.
             </p>
           </>
         )}

@@ -73,8 +73,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       });
     }
 
-    // Legal pages
-    for (const legalSlug of ["disclaimer", "privacy"]) {
+    // Legal & Info pages
+    for (const legalSlug of ["about", "contact", "disclaimer", "privacy"]) {
       entries.push({
         url: `${siteConfig.url}/${locale}/${legalSlug}/`,
         lastModified: now,
