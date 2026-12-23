@@ -80,6 +80,14 @@ export function Footer({ locale }: { locale: Locale }) {
               </li>
               <li>
                 <Link
+                  href={`/${locale}/tools/compound-interest-calculator/`}
+                  className="hover:text-blue-600 dark:hover:text-blue-400"
+                >
+                  {dict.nav.compoundTool}
+                </Link>
+              </li>
+              <li>
+                <Link
                   href={`/${locale}/guides/`}
                   className="hover:text-blue-600 dark:hover:text-blue-400"
                 >

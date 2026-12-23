@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { BlackScholesCalculator } from "@/components/BlackScholesCalculator";
+import { CompoundInterestCalculator } from "@/components/CompoundInterestCalculator";
 import { DividendFireCalculator } from "@/components/DividendFireCalculator";
 import { OptionsProfitCalculator } from "@/components/OptionsProfitCalculator";
 import { PositionSizingCalculator } from "@/components/PositionSizingCalculator";
@@ -85,6 +86,9 @@ export default async function SeoCompareLandingPage({
       )}
       {page.toolType === "position_sizing" && (
         <PositionSizingCalculator locale={typedLocale} initialTab="sizing" />
+      )}
+      {page.toolType === "compound" && (
+        <CompoundInterestCalculator locale={typedLocale} />
       )}
       {page.toolType === "regression" && (
         <RegressionChannelAnalyzer locale={typedLocale} />

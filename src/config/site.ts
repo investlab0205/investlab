@@ -101,4 +101,20 @@ export const toolsRoadmap: ToolItem[] = [
     },
     monetizationTag: { "zh-hk": "溝貨 / 倉位風控", en: "Avg Down / Risk" },
   },
+  {
+    id: "compound-interest",
+    slug: "compound-interest-calculator",
+    status: "live",
+    badge: { "zh-hk": "已上線", en: "Live" },
+    title: {
+      "zh-hk": "複利定投與通脹購買力計算機",
+      en: "Compound Interest & DCA Calculator",
+    },
+    description: {
+      "zh-hk":
+        "模擬單筆本金＋定期定額（每月／每週／每年）長線複利雪球，同步計算扣除通脹後的真實購買力（今日幣值），視覺化 10–50 年資產增長。",
+      en: "Project long-term lump-sum and DCA compounding across 1–50 years with inflation-adjusted real purchasing power in today's dollars.",
+    },
+    monetizationTag: { "zh-hk": "複利 / 定投 DCA", en: "Compound / DCA" },
+  },
 ];
