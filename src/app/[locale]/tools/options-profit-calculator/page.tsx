@@ -11,21 +11,29 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const typedLocale = locale as Locale;
-  const dict = getDict(typedLocale);
+  const isZh = typedLocale === "zh-hk";
+  const title = isZh
+    ? `美股期權損益計算機 (2026 免費)｜盈虧曲線、打和點與價內機率 | ${siteConfig.name}`
+    : `Options Profit Calculator (Free, No Login) | Payoff, Breakeven & Prob. ITM | ${siteConfig.name}`;
+  const description = isZh
+    ? "免登入免費美股期權計算機：支援 Long Call/Put、Covered Call、CSP 及 Bull Call Spread 5 大策略，即時繪製到期盈虧圖、打和價與 Black-Scholes N(d2) 價內機率（USD & HKD）。"
+    : "Free US options profit calculator (no login): model Long Call/Put, Covered Call, Cash-Secured Put & Bull Call Spread with payoff charts, breakeven & N(d2) Prob. ITM in USD & HKD.";
+  const canonicalUrl = `${siteConfig.url}/${typedLocale}/tools/options-profit-calculator/`;
+
   return {
-    title: `${dict.optionsCalc.title} | ${siteConfig.name}`,
-    description: dict.optionsCalc.subtitle,
+    title,
+    description,
     alternates: {
-      canonical: `${siteConfig.url}/${typedLocale}/tools/options-profit-calculator/`,
+      canonical: canonicalUrl,
       languages: {
         "zh-HK": `${siteConfig.url}/zh-hk/tools/options-profit-calculator/`,
         en: `${siteConfig.url}/en/tools/options-profit-calculator/`,
       },
     },
     openGraph: {
-      title: `${dict.optionsCalc.title} | ${siteConfig.name}`,
-      description: dict.optionsCalc.subtitle,
-      url: `${siteConfig.url}/${typedLocale}/tools/options-profit-calculator/`,
+      title,
+      description,
+      url: canonicalUrl,
       siteName: siteConfig.name,
       type: "website",
     },

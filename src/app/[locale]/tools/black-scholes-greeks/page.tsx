@@ -11,21 +11,29 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const typedLocale = locale as Locale;
-  const dict = getDict(typedLocale);
+  const isZh = typedLocale === "zh-hk";
+  const title = isZh
+    ? `Black-Scholes 期權定價與希臘字母計算機 (免費)｜Delta、Theta 衰減曲線 | ${siteConfig.name}`
+    : `Black-Scholes Option Pricing & Greeks Calculator (Free) | Delta & Theta Curve | ${siteConfig.name}`;
+  const description = isZh
+    ? "免費免登入 Black-Scholes 期權計算機：即時算出 Call/Put 理論價格、Delta/Gamma/Theta/Vega/Rho 希臘字母，內建最新美債無風險利率與每日 Theta 時間值衰減圖。"
+    : "Free Black-Scholes Greeks calculator (no login): compute Call/Put fair value, Delta, Gamma, Theta, Vega & Rho with live US T-Bill rate and daily Theta decay curve.";
+  const canonicalUrl = `${siteConfig.url}/${typedLocale}/tools/black-scholes-greeks/`;
+
   return {
-    title: `${dict.greeksCalc.title} | ${siteConfig.name}`,
-    description: dict.greeksCalc.subtitle,
+    title,
+    description,
     alternates: {
-      canonical: `${siteConfig.url}/${typedLocale}/tools/black-scholes-greeks/`,
+      canonical: canonicalUrl,
       languages: {
         "zh-HK": `${siteConfig.url}/zh-hk/tools/black-scholes-greeks/`,
         en: `${siteConfig.url}/en/tools/black-scholes-greeks/`,
       },
     },
     openGraph: {
-      title: `${dict.greeksCalc.title} | ${siteConfig.name}`,
-      description: dict.greeksCalc.subtitle,
-      url: `${siteConfig.url}/${typedLocale}/tools/black-scholes-greeks/`,
+      title,
+      description,
+      url: canonicalUrl,
       siteName: siteConfig.name,
       type: "website",
     },

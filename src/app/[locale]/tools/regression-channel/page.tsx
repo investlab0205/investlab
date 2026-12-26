@@ -11,21 +11,29 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const typedLocale = locale as Locale;
-  const dict = getDict(typedLocale);
+  const isZh = typedLocale === "zh-hk";
+  const title = isZh
+    ? `10年線性回歸通道與均值回歸分析 (每日更新)｜144隻港美股 Z-Score | ${siteConfig.name}`
+    : `10-Year Linear Regression Channel & Z-Score Analyzer (Free, Daily) | ${siteConfig.name}`;
+  const description = isZh
+    ? "每日收市自動更新 144 隻恒指成份股及熱門美股 10 年真實日線對數回歸通道：每 10% 常態機率分位帶、Z-Score、R²、自訂起始日錨定與免費 CSV 上傳。"
+    : "Updated daily: free 10-year OLS log-linear regression channel for 144 HK HSI & US stocks with 10% probability deciles, live Z-Score, R², custom start date & CSV upload.";
+  const canonicalUrl = `${siteConfig.url}/${typedLocale}/tools/regression-channel/`;
+
   return {
-    title: `${dict.regressionCalc.title} | ${siteConfig.name}`,
-    description: dict.regressionCalc.subtitle,
+    title,
+    description,
     alternates: {
-      canonical: `${siteConfig.url}/${typedLocale}/tools/regression-channel/`,
+      canonical: canonicalUrl,
       languages: {
         "zh-HK": `${siteConfig.url}/zh-hk/tools/regression-channel/`,
         en: `${siteConfig.url}/en/tools/regression-channel/`,
       },
     },
     openGraph: {
-      title: `${dict.regressionCalc.title} | ${siteConfig.name}`,
-      description: dict.regressionCalc.subtitle,
-      url: `${siteConfig.url}/${typedLocale}/tools/regression-channel/`,
+      title,
+      description,
+      url: canonicalUrl,
       siteName: siteConfig.name,
       type: "website",
     },

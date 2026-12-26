@@ -25,22 +25,29 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const typedLocale = locale as Locale;
-  const t = pageCopy[typedLocale] ?? pageCopy["zh-hk"];
+  const isZh = typedLocale === "zh-hk";
+  const title = isZh
+    ? `美股期權預期波幅計算機 (2026 免費)｜業績前 IV 1σ/2σ 與 ATM 跨式對比 | ${siteConfig.name}`
+    : `Options Expected Move Calculator (Free, 2026) | Earnings IV 1σ/2σ & Straddle | ${siteConfig.name}`;
+  const description = isZh
+    ? "免登入免費期權預期波幅計算機：輸入 IV 與到期日數即時算出 1σ (68.3%) 與 2σ (95.4%) 股價區間，對比 0.85× ATM 跨式期權法則與打和價，業績前部署必備。"
+    : "Free options expected move calculator (no login): compute 1σ (68.3%) and 2σ (95.4%) implied price ranges and cross-check the 0.85× ATM Straddle rule for earnings & weeklys.";
+  const canonicalUrl = `${siteConfig.url}/${typedLocale}/tools/expected-move-calculator/`;
 
   return {
-    title: `${t.title} | ${siteConfig.name}`,
-    description: t.subtitle,
+    title,
+    description,
     alternates: {
-      canonical: `${siteConfig.url}/${typedLocale}/tools/expected-move-calculator/`,
+      canonical: canonicalUrl,
       languages: {
         "zh-HK": `${siteConfig.url}/zh-hk/tools/expected-move-calculator/`,
         en: `${siteConfig.url}/en/tools/expected-move-calculator/`,
       },
     },
     openGraph: {
-      title: `${t.title} | ${siteConfig.name}`,
-      description: t.subtitle,
-      url: `${siteConfig.url}/${typedLocale}/tools/expected-move-calculator/`,
+      title,
+      description,
+      url: canonicalUrl,
       siteName: siteConfig.name,
       type: "website",
     },

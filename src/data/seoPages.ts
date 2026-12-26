@@ -13,13 +13,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "covered-call-calculator",
     toolType: "options",
     title: {
-      "zh-hk": "Covered Call 備兌認購計算機｜美股持股收租年化回報與價內機會率試算",
-      en: "Covered Call Calculator | Annualized Yield, Payoff & Prob. ITM",
+      "zh-hk": "Covered Call 計算機 (2026 免費)｜美股收租年化回報、打和點與被 Call 走機率",
+      en: "Covered Call Calculator (Free, 2026) | Yield, Payoff & Prob. ITM",
     },
     description: {
       "zh-hk":
-        "免費互動 Covered Call（備兌認購）計算機：即時畫出到期盈虧曲線、打和股價、年化收益率與被 Call 走（價內）機會率。",
-      en: "Free interactive Covered Call calculator with expiration payoff chart, breakeven price, annualized yield, and Black-Scholes assignment probability.",
+        "免登入免費 Covered Call 計算機：輸入持股成本、行使價與 IV，即時畫出到期盈虧圖、打和價、年化收益率及 Black-Scholes 價內被行權機率（支援 USD & HKD）。",
+      en: "Free Covered Call calculator (no login): plot instant expiration payoff, breakeven price, annualized return, and Black-Scholes assignment probability in USD & HKD.",
     },
     h1: {
       "zh-hk": "Covered Call（備兌認購）美股收租計算機與策略模擬",
@@ -34,12 +34,12 @@ export const seoLandingPages: SeoLandingPage[] = [
       "zh-hk": [
         "打和股價 ＝ 持股成本 − 收取的每股權利金，權利金提供緩衝保護。",
         "配合「價內機會率（Prob. ITM）」可客觀評估到期時正股被行權買走的機率。",
-        "可同時檢視香港主流期權券商（Webull / IBKR / 富途）執行單筆期權的實際手續費。",
+        "支援 USD $ 與參考港幣（≈ HK$）雙幣顯示，所有運算於本地瀏覽器即時完成，免登入。",
       ],
       en: [
         "Breakeven = Stock Entry Price minus Option Premium received.",
         "Use Black-Scholes Prob. ITM to quantify the likelihood your shares get called away at expiration.",
-        "Check live Hong Kong US-options broker fee estimates right beneath the payoff chart.",
+        "Displays exact profit/loss in both USD $ and approximate HK$ equivalents—100% free and login-free.",
       ],
     },
   },
@@ -47,13 +47,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "wheel-strategy-calculator",
     toolType: "options",
     title: {
-      "zh-hk": "美股期權 Wheel 策略（Cash-Secured Put）年化回報計算機",
-      en: "Wheel Strategy & Cash-Secured Put (CSP) Return Calculator",
+      "zh-hk": "Wheel 策略 / Cash-Secured Put 計算機 (免費)｜折讓接貨價與年化回報",
+      en: "Wheel Strategy & Cash-Secured Put Calculator (Free) | CSP Yield",
     },
     description: {
       "zh-hk":
-        "精算 Cash-Secured Put（現金擔保認沽）的所需擔保資金、折讓接貨打和價、年化收益率與到期接貨機會率（Prob. ITM）。",
-      en: "Calculate Cash-Secured Put (CSP) capital required, discounted assignment breakeven, annualized yield, and ITM probability for the Options Wheel Strategy.",
+        "免費免登入 Cash-Secured Put（現金擔保認沽）計算機：一鍵算出所需擔保資金、折讓接貨打和價、年化收益率與到期接貨機率（Prob. ITM）。",
+      en: "Free Cash-Secured Put (CSP) & Wheel Strategy calculator: compute exact collateral, discounted breakeven, annualized yield, and ITM assignment odds instantly.",
     },
     h1: {
       "zh-hk": "Wheel 策略（Cash-Secured Put）年化收益與接貨機率模擬器",
@@ -81,13 +81,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "spy-qqq-regression-channel",
     toolType: "regression",
     title: {
-      "zh-hk": "SPY / QQQ 美股大盤線性回歸通道與均值回歸分析（10年日線）",
-      en: "SPY & QQQ Linear Regression Channel & Mean Reversion Z-Score (10-Yr)",
+      "zh-hk": "SPY / QQQ 10年線性回歸通道 (每日更新)｜即時 Z-Score 與機率分位",
+      en: "SPY & QQQ 10-Year Regression Channel (Daily) | Live Z-Score",
     },
     description: {
       "zh-hk":
-        "免費查看 SPY、QQQ、NVDA、AAPL 與盈富基金 2800.HK 的 10 年對數線性回歸通道、每 10% 機率分位與歷史均值回歸統計。",
-      en: "Analyze 10-year Log-Linear Regression Channels, 10% probability decile bands, Z-Score, and historical mean-reversion stats for SPY, QQQ, and HK/US leaders.",
+        "每日自動更新 SPY、QQQ、NVDA、AAPL 與 2800.HK 10 年真實日線對數回歸通道：查看每 10% 常態分位、Z-Score、R² 及歷史觸軌回歸統計，免費免登入。",
+      en: "Updated daily: interactive 10-year log-linear regression channel for SPY, QQQ, NVDA & 144 HK/US stocks with 10% probability bands, live Z-Score & R². Free, no login.",
     },
     h1: {
       "zh-hk": "SPY / QQQ 與熱門港美股：10 年對數回歸通道與均值回歸分析",
@@ -115,13 +115,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "us-dividend-withholding-tax-calculator",
     toolType: "dividend",
     title: {
-      "zh-hk": "美股股息預扣稅 30% vs 愛爾蘭 ETF 15% 計算機｜香港投資者長線收息試算",
-      en: "US Dividend Withholding Tax Calculator (30% vs 15% Irish UCITS)",
+      "zh-hk": "美股 30% 股息預扣稅 vs 愛爾蘭 ETF 15% 計算機 (2026 免費)｜實收股息對比",
+      en: "US Dividend Withholding Tax Calculator (30% vs 15% UCITS) | Free",
     },
     description: {
       "zh-hk":
-        "免費試算香港投資者持有美股（30% 股息稅）與愛爾蘭註冊 UCITS ETF（15% 股息稅）在 10–30 年複利滾存下的稅後被動收入與累計稅務差距。",
-      en: "Model 10–30 year after-tax dividend compounding for non-US investors comparing 30% US withholding tax vs. 15% Irish UCITS ETFs.",
+        "香港人買美股扣 30% 稅好蝕？免費試算美股 ETF（30% 稅）vs 愛爾蘭 UCITS ETF（15% 稅）10–30 年實收股息與累計少交稅款，支援 DRIP 複利與 HKD 換算。",
+      en: "Compare 30% US dividend withholding tax vs 15% Irish UCITS ETFs (CSPX/VWRA) over 10–30 years. Free calculator with DRIP compounding, net income & tax drag.",
     },
     h1: {
       "zh-hk": "美股股息預扣稅（30% vs 15%）長線收息與複利計算機",
@@ -149,13 +149,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "hk-dividend-passive-income-calculator",
     toolType: "dividend",
     title: {
-      "zh-hk": "港股收息股與每月被動收入計算機｜0% 股息稅 vs H 股 10% 稅試算",
-      en: "Hong Kong Dividend & Monthly Passive Income Calculator (0% vs 10% Tax)",
+      "zh-hk": "港股收息股每月被動收入計算機 (免費)｜0% 股息稅 vs H股 10% 試算",
+      en: "HK Dividend & Passive Income Calculator (0% vs 10% Tax) | Free",
     },
     description: {
       "zh-hk":
-        "專為香港收息族設計：試算港股藍籌（0% 股息稅）與中資銀行 H 股（10% 股息稅）在每月定投與股息再投資下的未來每月現金流。",
-      en: "Calculate monthly after-tax passive income from Hong Kong blue-chip dividend stocks (0% tax) and China H-shares (10% tax) with DRIP.",
+        "專為香港收息族設計：免費試算港股藍籌（0% 稅）與內銀 H 股（10% 稅）月供＋股息再投資（DRIP）需要幾多年達致每月收息目標，免登入即用。",
+      en: "Free Hong Kong dividend FIRE calculator: compare 0% tax HK blue chips vs 10% tax China H-shares with monthly DCA, DRIP reinvestment & Yield on Cost.",
     },
     h1: {
       "zh-hk": "港股收息股與每月被動收入（FIRE）計算機",
@@ -183,13 +183,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "drip-dividend-compounding-calculator",
     toolType: "dividend",
     title: {
-      "zh-hk": "股息再投資 (DRIP) 複利滾雪球計算機｜20 年成本殖利率試算",
-      en: "DRIP Dividend Reinvestment Calculator | Snowball & Yield on Cost",
+      "zh-hk": "DRIP 股息再投資複利計算機 (免費)｜一鍵對比滾雪球與成本殖利率",
+      en: "DRIP Dividend Reinvestment Calculator (Free) | Snowball & YoC",
     },
     description: {
       "zh-hk":
-        "比較開啟與關閉股息再投資（DRIP）在 10–40 年後的總資產與每月被動股息差距，並計算成本殖利率（Yield on Cost）。",
-      en: "Visualize the compounding power of Dividend Reinvestment (DRIP) over 10–40 years and calculate your long-term Yield on Cost.",
+        "一鍵開關 DRIP（股息再投資），即時對比 10–40 年總資產與每月被動股息差距，同步計出成本殖利率（Yield on Cost）與預扣稅影響，免登入。",
+      en: "Free DRIP calculator (no login): toggle Dividend Reinvestment ON/OFF to compare 10–40 year dividend snowball, monthly passive income, tax drag & Yield on Cost.",
     },
     h1: {
       "zh-hk": "股息再投資（DRIP）複利滾雪球與 Yield on Cost 計算機",
@@ -217,13 +217,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "long-call-put-profit-calculator",
     toolType: "options",
     title: {
-      "zh-hk": "買入認購 / 認沽期權 (Long Call & Put) 損益與打和點計算機",
-      en: "Long Call & Long Put Profit Calculator | Breakeven & Payoff Chart",
+      "zh-hk": "Long Call / Put 期權損益計算機 (免費)｜即時打和點、盈虧圖與勝率",
+      en: "Long Call & Put Profit Calculator (Free) | Breakeven & Payoff",
     },
     description: {
       "zh-hk":
-        "免費計算美股 Long Call 與 Long Put 的到期打和股價、最大虧損、不同到期股價的淨盈虧（USD & HKD）及 Black-Scholes 價內機會率。",
-      en: "Calculate breakeven price, max risk, expiration payoff curves, and Black-Scholes ITM probability for US Long Call and Long Put options.",
+        "免費免登入美股 Long Call / Long Put 損益計算機：輸入行使價與期權金，即時標示到期打和股價、最大虧損、盈虧曲線（USD & HKD）及價內機率。",
+      en: "Free Long Call & Long Put calculator: get exact breakeven price, max risk, interactive expiration payoff chart, and Black-Scholes ITM probability—no login.",
     },
     h1: {
       "zh-hk": "Long Call & Long Put 美股期權買方損益與打和點計算機",
@@ -251,13 +251,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "bull-call-spread-calculator",
     toolType: "options",
     title: {
-      "zh-hk": "Bull Call Spread 牛市認購價差計算機｜最大盈虧與風險回報比試算",
-      en: "Bull Call Spread Calculator | Vertical Debit Spread Payoff & ROC",
+      "zh-hk": "Bull Call Spread 計算機 (免費)｜牛市認購價差最大盈虧、打和點與 ROC",
+      en: "Bull Call Spread Calculator (Free) | Payoff, Breakeven & ROC",
     },
     description: {
       "zh-hk":
-        "精算美股 Bull Call Spread（牛市認購價差）淨成本、最大利潤、最大虧損、打和股價與到期盈虧曲線，支援 USD 與 HKD 雙幣顯示。",
-      en: "Model US Bull Call Spreads: net debit cost, max profit, max loss, breakeven price, return on capital, and interactive payoff diagram.",
+        "免費美股 Bull Call Spread（牛市認購價差）計算機：即時算出淨成本、最大利潤、最大虧損、打和股價與資金回報率（ROC），附互動到期曲線。",
+      en: "Free Bull Call Spread calculator: instantly compute net debit, max profit, max loss, breakeven price, return on capital (ROC), and expiration payoff chart.",
     },
     h1: {
       "zh-hk": "Bull Call Spread（牛市認購價差）美股期權損益計算機",
@@ -285,13 +285,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "options-probability-itm-calculator",
     toolType: "options",
     title: {
-      "zh-hk": "美股期權價內機會率 (Prob. ITM) 與獲利機率 (PoP) 計算機",
-      en: "Options Probability ITM & Probability of Profit (PoP) Calculator",
+      "zh-hk": "期權價內機會率 (Prob. ITM) 與獲利機率計算機 (免費)｜Black-Scholes N(d2)",
+      en: "Options Probability ITM & PoP Calculator (Free) | N(d2) Model",
     },
     description: {
       "zh-hk":
-        "以 Black-Scholes 常態分佈模型 N(d2) 精算美股期權到期落入價內（被行權／接貨）的機率與到期獲利機率（PoP），支援手動輸入 IV 與無風險利率。",
-      en: "Compute Black-Scholes N(d2) Probability of expiring In-The-Money (ITM) and Probability of Profit (PoP) with custom IV and risk-free rate.",
+        "輸入正股現價、行使價、到期天數與 IV，免費以 Black-Scholes N(d2) 即時算出 Call／Put 到期落入價內（被行權／接貨）機率與打和獲利機率（PoP）。",
+      en: "Free Black-Scholes N(d2) calculator: enter spot, strike, DTE & IV to instantly compute Call/Put Probability ITM (assignment odds) and Probability of Profit (PoP).",
     },
     h1: {
       "zh-hk": "美股期權價內機會率（Prob. ITM）與獲利機率計算機",
@@ -319,13 +319,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "option-theta-decay-calculator",
     toolType: "greeks",
     title: {
-      "zh-hk": "期權時間值損耗 (Theta Decay) 計算機｜每日時間值衰減曲線圖",
-      en: "Option Theta Decay Calculator | Daily Time Value Erosion Curve",
+      "zh-hk": "期權 Theta 時間值損耗計算機 (免費)｜每日時間值衰減曲線圖",
+      en: "Option Theta Decay Calculator (Free, 2026) | Daily Erosion Curve",
     },
     description: {
       "zh-hk":
-        "免費視覺化美股 Call 與 Put 期權的時間值衰減曲線（Theta Decay Curve），即時算出每日時間值損耗金額（USD & HKD）與內在／時間價值佔比。",
-      en: "Visualize Call & Put time value erosion from DTE down to expiration and compute daily Theta decay in USD and HKD via Black-Scholes.",
+        "免費視覺化美股 Call / Put 期權 Theta 衰減曲線：即時算出每日時間值損耗（USD & HKD）、內在與時間價值佔比，看清最後 30 天加速衰減斜率。",
+      en: "Free Option Theta Decay calculator (no login): visualize daily Call & Put time value erosion down to expiry and compute exact daily Theta in USD & HKD.",
     },
     h1: {
       "zh-hk": "期權時間值損耗（Theta Decay）與每日衰減曲線計算機",
@@ -353,13 +353,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "leaps-option-pricing-calculator",
     toolType: "greeks",
     title: {
-      "zh-hk": "美股長天期期權 (LEAPS) 定價、Delta 與利率影響 (Rho) 計算機",
-      en: "LEAPS Option Pricing, Delta & Interest Rate (Rho) Calculator",
+      "zh-hk": "美股 LEAPS 長天期期權定價計算機 (免費)｜Delta、Vega 與利率 Rho",
+      en: "LEAPS Option Pricing Calculator (Free) | Delta, Vega & Rho",
     },
     description: {
       "zh-hk":
-        "專為 1 年以上長天期美股期權（LEAPS）設計的 Black-Scholes 計算機，支援手動輸入股息率與無風險利率，精算理論價、Delta 與 Rho 敏感度。",
-      en: "Price long-dated US equity LEAPS options (180–730 DTE) with custom dividend yield and risk-free rate to analyze Delta, Vega, and Rho.",
+        "免費長天期美股期權（180–730 天 LEAPS）Black-Scholes 計算機：支援手動股息率與無風險利率，精算合理理論價、Delta、Vega 與 Rho 利率影響。",
+      en: "Free LEAPS option calculator (180–730 DTE): price long-dated US Calls & Puts with custom dividend yield and risk-free rate to inspect Delta, Vega & Rho.",
     },
     h1: {
       "zh-hk": "美股長天期期權（LEAPS）理論定價與希臘字母計算機",
@@ -387,13 +387,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "stock-average-down-calculator",
     toolType: "position_avg",
     title: {
-      "zh-hk": "股票溝貨計算機｜平均買入價試算與反推目標均價所需股數",
-      en: "Stock Average Down Calculator | Cost Basis & Target Price Solver",
+      "zh-hk": "股票溝貨計算機 (2026 免費)｜拉低平均價試算＋反推目標均價需補幾多股",
+      en: "Stock Average Down Calculator (Free, 2026) | Target Price Solver",
     },
     description: {
       "zh-hk":
-        "免費港美股溝貨攤平計算機：支援無限新增買入批次、即時計算新平均價與回本所需升幅，並內建反推目標均價需要補買幾多股。",
-      en: "Free stock average down calculator: compute multi-tranche average cost basis, breakeven gain %, and exact shares needed to hit a target average price.",
+        "港美股免登入免費溝貨計算機：輸入多批買入價即時算出新平均成本與回本升幅 %，內建「反推目標均價」一秒計出要補買幾多股與資金（USD / HKD）。",
+      en: "Free stock average down calculator (no login): compute multi-tranche cost basis, breakeven %, and exact additional shares needed to hit any target average price.",
     },
     h1: {
       "zh-hk": "股票溝貨與平均買入價計算機（支援反推目標均價）",
@@ -421,13 +421,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "position-size-kelly-calculator",
     toolType: "position_sizing",
     title: {
-      "zh-hk": "止蝕倉位管理計算機（2% 風控法則）與凱利公式 (Kelly Criterion)",
-      en: "Stock Position Size Calculator (2% Rule) & Kelly Criterion",
+      "zh-hk": "止蝕倉位計算機 (2% 法則) & 凱利公式 (免費)｜精算最多可買股數",
+      en: "Position Size Calculator (2% Rule) & Kelly Criterion | Free",
     },
     description: {
       "zh-hk":
-        "輸入總資金、單筆最大風險 %（如 2%）、買入價與止蝕價，精算最多可買股數與風險回報比（R:R），另內建凱利公式 Half-Kelly 注碼計算。",
-      en: "Calculate exact share count using the 1%–2% stop-loss risk rule, risk-to-reward ratio, and Full/Half/Quarter Kelly Criterion sizing.",
+        "免費股票倉位與風險管理計算機：輸入總資金、2% 最大止蝕風險、買入及止蝕價，一秒算出最多可買股數、風險回報比（R:R）及 Half-Kelly 注碼。",
+      en: "Free stock position sizing calculator: enter account equity, 1%–2% risk limit, entry & stop-loss to get exact max shares, R:R ratio & Half-Kelly sizing.",
     },
     h1: {
       "zh-hk": "股票止蝕倉位管理（Position Sizing）與凱利公式計算機",
@@ -455,13 +455,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "sp500-dca-compound-calculator",
     toolType: "compound",
     title: {
-      "zh-hk": "S&P 500 定期定額（DCA）複利計算機｜20–30 年資產與實質購買力試算",
-      en: "S&P 500 DCA & Compound Interest Calculator | 20–30 Year Growth",
+      "zh-hk": "S&P 500 月供複利計算機 (2026 免費)｜VOO/SPY 20–30年資產與實質購買力",
+      en: "S&P 500 DCA & Compound Interest Calculator (Free) | Real Value",
     },
     description: {
       "zh-hk":
-        "免費模擬每月或每週定投 S&P 500（VOO / SPY）在 10–40 年後的複利資產總值，並同步換算扣除通脹後的今日實質購買力。",
-      en: "Model monthly or weekly S&P 500 (VOO / SPY) Dollar-Cost Averaging over 10–40 years with nominal future value and inflation-adjusted real purchasing power.",
+        "每月定投 S&P 500（VOO / SPY）20–30 年有幾多錢？免費免登入模擬複利雪球與扣除通脹後的今日實質購買力，支援每週／每月定投與 USD / HKD。",
+      en: "Free S&P 500 (VOO/SPY) DCA calculator: project 10–40 year monthly or weekly compounding wealth and real inflation-adjusted purchasing power—no login required.",
     },
     h1: {
       "zh-hk": "S&P 500 定期定額（DCA）複利與實質購買力計算機",
@@ -489,13 +489,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "inflation-adjusted-investment-calculator",
     toolType: "compound",
     title: {
-      "zh-hk": "通脹調整複利計算機｜計算 20–30 年後退休資產的真實購買力",
-      en: "Inflation-Adjusted Compound Interest & Real Purchasing Power Calculator",
+      "zh-hk": "通脹調整複利計算機 (免費)｜還原 20–30 年後退休資產的今日購買力",
+      en: "Inflation-Adjusted Compound Interest Calculator (Free) | Real Wealth",
     },
     description: {
       "zh-hk":
-        "不要被帳面百萬數字誤導！輸入預期回報率與通脹率（如 2.5%–3%），即時對比未來投資資產的帳面價值與今日實質購買力。",
-      en: "Don't let nominal balances mislead your retirement plan. Compare future nominal wealth against real inflation-adjusted purchasing power over 1–50 years.",
+        "未來 1,000 萬值今日幾多錢？免費輸入預期回報與通脹率（2.5%–3%），雙曲線對比名義終值與扣除通脹後的真實購買力，退休／FIRE 規劃必用。",
+      en: "See what your future portfolio is really worth in today's money. Free inflation-adjusted compound interest calculator comparing nominal vs. real purchasing power.",
     },
     h1: {
       "zh-hk": "通脹調整複利與真實購買力計算機（今日幣值還原）",

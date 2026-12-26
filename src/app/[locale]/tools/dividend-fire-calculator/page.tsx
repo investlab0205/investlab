@@ -11,21 +11,29 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const typedLocale = locale as Locale;
-  const dict = getDict(typedLocale);
+  const isZh = typedLocale === "zh-hk";
+  const title = isZh
+    ? `股息 FIRE 被動收入計算機 (2026 免費)｜30% 美股稅 vs 15% 愛爾蘭 ETF | ${siteConfig.name}`
+    : `Dividend FIRE & Withholding Tax Calculator (0%/10%/15%/30%) | Free | ${siteConfig.name}`;
+  const description = isZh
+    ? "免費免登入收息與 FIRE 計算機：一鍵切換港股 0%、H 股 10%、愛爾蘭 ETF 15% 及美股 30% 股息稅，開關 DRIP 股息再投資對比未來每月現金流與成本殖利率（YoC）。"
+    : "Free Dividend FIRE & withholding tax calculator (no login): compare 0% HK, 10% H-shares, 15% Irish UCITS & 30% US tax with DRIP compounding, monthly income & Yield on Cost.";
+  const canonicalUrl = `${siteConfig.url}/${typedLocale}/tools/dividend-fire-calculator/`;
+
   return {
-    title: `${dict.dividendCalc.title} | ${siteConfig.name}`,
-    description: dict.dividendCalc.subtitle,
+    title,
+    description,
     alternates: {
-      canonical: `${siteConfig.url}/${typedLocale}/tools/dividend-fire-calculator/`,
+      canonical: canonicalUrl,
       languages: {
         "zh-HK": `${siteConfig.url}/zh-hk/tools/dividend-fire-calculator/`,
         en: `${siteConfig.url}/en/tools/dividend-fire-calculator/`,
       },
     },
     openGraph: {
-      title: `${dict.dividendCalc.title} | ${siteConfig.name}`,
-      description: dict.dividendCalc.subtitle,
-      url: `${siteConfig.url}/${typedLocale}/tools/dividend-fire-calculator/`,
+      title,
+      description,
+      url: canonicalUrl,
       siteName: siteConfig.name,
       type: "website",
     },

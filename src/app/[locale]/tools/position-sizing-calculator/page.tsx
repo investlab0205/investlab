@@ -11,21 +11,29 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const typedLocale = locale as Locale;
-  const dict = getDict(typedLocale);
+  const isZh = typedLocale === "zh-hk";
+  const title = isZh
+    ? `股票溝貨、止蝕倉位 (2%法則) & 凱利公式計算機 (2026 免費) | ${siteConfig.name}`
+    : `Stock Average Down, Position Size (2% Rule) & Kelly Calculator | Free | ${siteConfig.name}`;
+  const description = isZh
+    ? "免登入免費港美股風控計算機：三合一支援「溝貨反推目標均價所需股數」、「2% 止蝕法則最大買入股數」與「凱利公式 Half-Kelly 注碼」，同步顯示 USD & HKD。"
+    : "Free 3-in-1 stock sizing calculator (no login): reverse target-price average down solver, 2% stop-loss max share count, and Full/Half-Kelly Criterion in USD & HKD.";
+  const canonicalUrl = `${siteConfig.url}/${typedLocale}/tools/position-sizing-calculator/`;
+
   return {
-    title: `${dict.positionCalc.title} | ${siteConfig.name}`,
-    description: dict.positionCalc.subtitle,
+    title,
+    description,
     alternates: {
-      canonical: `${siteConfig.url}/${typedLocale}/tools/position-sizing-calculator/`,
+      canonical: canonicalUrl,
       languages: {
         "zh-HK": `${siteConfig.url}/zh-hk/tools/position-sizing-calculator/`,
         en: `${siteConfig.url}/en/tools/position-sizing-calculator/`,
       },
     },
     openGraph: {
-      title: `${dict.positionCalc.title} | ${siteConfig.name}`,
-      description: dict.positionCalc.subtitle,
-      url: `${siteConfig.url}/${typedLocale}/tools/position-sizing-calculator/`,
+      title,
+      description,
+      url: canonicalUrl,
       siteName: siteConfig.name,
       type: "website",
     },

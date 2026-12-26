@@ -7,6 +7,7 @@ import { DividendFireCalculator } from "@/components/DividendFireCalculator";
 import { OptionsProfitCalculator } from "@/components/OptionsProfitCalculator";
 import { PositionSizingCalculator } from "@/components/PositionSizingCalculator";
 import { RegressionChannelAnalyzer } from "@/components/RegressionChannelAnalyzer";
+import { WebAppSchema } from "@/components/WebAppSchema";
 import { Locale, siteConfig } from "@/config/site";
 import { seoLandingPages } from "@/data/seoPages";
 
@@ -29,15 +30,26 @@ export async function generateMetadata({
   const page = seoLandingPages.find((p) => p.slug === slug);
   if (!page) return {};
 
+  const canonicalUrl = `${siteConfig.url}/${typedLocale}/compare/${slug}/`;
+  const title = `${page.title[typedLocale]} | ${siteConfig.name}`;
+  const description = page.description[typedLocale];
+
   return {
-    title: `${page.title[typedLocale]} | ${siteConfig.name}`,
-    description: page.description[typedLocale],
+    title,
+    description,
     alternates: {
-      canonical: `${siteConfig.url}/${typedLocale}/compare/${slug}/`,
+      canonical: canonicalUrl,
       languages: {
         "zh-HK": `${siteConfig.url}/zh-hk/compare/${slug}/`,
         en: `${siteConfig.url}/en/compare/${slug}/`,
       },
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonicalUrl,
+      siteName: siteConfig.name,
+      type: "website",
     },
   };
 }
@@ -55,8 +67,38 @@ export default async function SeoCompareLandingPage({
     notFound();
   }
 
+  const canonicalUrl = `${siteConfig.url}/${typedLocale}/compare/${slug}/`;
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: siteConfig.name,
+        item: `${siteConfig.url}/${typedLocale}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: page.h1[typedLocale],
+        item: canonicalUrl,
+      },
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+      <WebAppSchema
+        name={page.h1[typedLocale]}
+        description={page.description[typedLocale]}
+        url={canonicalUrl}
+        inLanguage={typedLocale === "zh-hk" ? "zh-HK" : "en"}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <div className="mb-8 max-w-3xl">
         <span className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
           {typedLocale === "zh-hk" ? "精選實戰對比指南" : "Featured Interactive Guide"}
