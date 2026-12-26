@@ -14,10 +14,10 @@ export async function generateMetadata({
   const typedLocale = locale as Locale;
   const isZh = typedLocale === "zh-hk";
   const title = isZh
-    ? `定期定額 (DCA) 複利與通脹購買力計算機 (2026 免費)｜月供滾雪球 | ${siteConfig.name}`
+    ? `DCA 複利計算機 (2026 免費)｜月供定期定額與通脹購買力試算 | ${siteConfig.name}`
     : `Compound Interest & DCA Calculator with Inflation (Free, 2026) | ${siteConfig.name}`;
   const description = isZh
-    ? "免登入免費複利計算機：支援一筆過＋每週／每月／每年定投（DCA），雙曲線對比未來帳面總資產與扣除通脹後的今日實質購買力，支援 USD & HKD。"
+    ? "免費免登入 DCA 複利計算機：輸入本金與每週／每月／每年定期定額（DCA）供款，雙曲線對比未來帳面總資產與扣除通脹後的今日實質購買力，支援 USD & HKD。"
     : "Free compound interest & DCA calculator (no login): model lump sum plus weekly, monthly, or annual deposits alongside inflation-adjusted real purchasing power.";
   const canonicalUrl = `${siteConfig.url}/${typedLocale}/tools/compound-interest-calculator/`;
 
@@ -49,6 +49,10 @@ export default async function CompoundInterestPage({
   const { locale } = await params;
   const typedLocale = locale as Locale;
   const dict = getDict(typedLocale);
+  const pageTitle =
+    typedLocale === "zh-hk"
+      ? "DCA 複利計算機：定期定額與通脹實質購買力"
+      : dict.compoundCalc.title;
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -62,7 +66,7 @@ export default async function CompoundInterestPage({
       {
         "@type": "ListItem",
         position: 2,
-        name: dict.compoundCalc.title,
+        name: pageTitle,
         item: `${siteConfig.url}/${typedLocale}/tools/compound-interest-calculator/`,
       },
     ],
@@ -75,7 +79,7 @@ export default async function CompoundInterestPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <WebAppSchema
-        name={dict.compoundCalc.title}
+        name={pageTitle}
         description={dict.compoundCalc.subtitle}
         url={`${siteConfig.url}/${typedLocale}/tools/compound-interest-calculator/`}
         inLanguage={typedLocale === "zh-hk" ? "zh-HK" : "en"}
@@ -85,7 +89,7 @@ export default async function CompoundInterestPage({
           {dict.compoundCalc.eyebrow}
         </span>
         <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-          {dict.compoundCalc.title}
+          {pageTitle}
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
           {dict.compoundCalc.subtitle}

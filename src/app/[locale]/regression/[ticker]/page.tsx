@@ -108,18 +108,24 @@ export async function generateMetadata({
 
   const isZh = typedLocale === "zh-hk";
   const report = getTickerQuantitativeReport(item.symbol);
+  const shortCode =
+    item.market === "HK" ? item.symbol.replace(/\.HK$/i, "") : item.symbol;
+  const cleanZhName = item.name["zh-hk"].replace(/\s*\([^)]+\)\s*$/, "");
+  const cleanEnName = item.name.en.replace(/\s*\([^)]+\)\s*$/, "");
 
   const title = isZh
-    ? `${item.name["zh-hk"]} 10年線性回歸通道與均值回歸 Z-Score 分析 | ${siteConfig.name}`
-    : `${item.symbol} 10-Year Linear Regression Channel & Mean Reversion Z-Score | ${siteConfig.name}`;
+    ? `${shortCode} ${cleanZhName} 股價走勢與 10年回歸通道分析 (2026 每日更新) | ${siteConfig.name}`
+    : item.market === "HK"
+    ? `${item.symbol} (${cleanEnName}) Stock Price & 10-Year Regression Channel (Daily) | ${siteConfig.name}`
+    : `${item.symbol} Stock Price & 10-Year Regression Channel Z-Score (Daily) | ${siteConfig.name}`;
 
   const description = report
     ? isZh
-      ? `${item.name["zh-hk"]} 最新收市價 ${formatPrice(report.latestClose, report.currency)}（${report.latestDate}），2年對數回歸 Z-Score 為 ${formatSigned(report.horizon2Y.zScore, "σ")}（常態分位 ${report.horizon2Y.percentilePct.toFixed(1)}%），中軸參考價 ${formatPrice(report.horizon2Y.p50, report.currency)}。免費查看 10 年線性回歸通道與歷史回歸統計。`
-      : `${item.name.en} latest close ${formatPrice(report.latestClose, report.currency)} (${report.latestDate}): 2Y OLS log-regression Z-Score ${formatSigned(report.horizon2Y.zScore, "σ")} (${report.horizon2Y.percentilePct.toFixed(1)}% normal percentile), mean ${formatPrice(report.horizon2Y.p50, report.currency)}. Free 10Y channel & reversion stats.`
+      ? `${shortCode} ${cleanZhName}（${item.symbol}）最新股價收報 ${formatPrice(report.latestClose, report.currency)}（${report.latestDate}），2年對數回歸 Z-Score 為 ${formatSigned(report.horizon2Y.zScore, "σ")}（常態分位 ${report.horizon2Y.percentilePct.toFixed(1)}%），中軸參考價 ${formatPrice(report.horizon2Y.p50, report.currency)}。免費查看 10 年回歸通道與歷史回歸統計。`
+      : `${item.symbol} (${cleanEnName}) latest stock price ${formatPrice(report.latestClose, report.currency)} (${report.latestDate}): 2Y OLS log-regression Z-Score ${formatSigned(report.horizon2Y.zScore, "σ")} (${report.horizon2Y.percentilePct.toFixed(1)}% normal percentile), mean ${formatPrice(report.horizon2Y.p50, report.currency)}. Free 10Y channel & reversion stats.`
     : isZh
-    ? `免費查看 ${item.name["zh-hk"]} 10 年真實日線對數回歸通道、每 10% 機率分位帶、即時 Z-Score、R² 趨勢擬合度與歷史觸軌回歸統計。`
-    : `Free 10-year daily OLS log-linear regression channel for ${item.name.en}: 10% probability decile bands, Z-Score, R², custom start date, and historical reversion stats.`;
+    ? `免費查看 ${shortCode} ${cleanZhName}（${item.symbol}）股價走勢、10 年真實日線對數回歸通道、每 10% 機率分位帶、即時 Z-Score、R² 趨勢擬合度與歷史觸軌回歸統計。`
+    : `Free 10-year daily OLS log-linear regression channel and stock price trend for ${item.symbol} (${cleanEnName}): 10% probability decile bands, Z-Score, R², and historical reversion stats.`;
 
   const canonicalUrl = `${siteConfig.url}/${typedLocale}/regression/${item.slug}/`;
 
@@ -157,6 +163,10 @@ export default async function TickerRegressionPage({
   }
 
   const isZh = typedLocale === "zh-hk";
+  const shortCode =
+    item.market === "HK" ? item.symbol.replace(/\.HK$/i, "") : item.symbol;
+  const cleanZhName = item.name["zh-hk"].replace(/\s*\([^)]+\)\s*$/, "");
+  const cleanEnName = item.name.en.replace(/\s*\([^)]+\)\s*$/, "");
   const report = getTickerQuantitativeReport(item.symbol);
   const peers = getPeerTickers(item);
 
@@ -275,8 +285,8 @@ export default async function TickerRegressionPage({
         </span>
         <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
           {isZh
-            ? `${item.name["zh-hk"]}：線性回歸通道與機率分位分析`
-            : `${item.name.en}: Linear Regression Channel & Z-Score`}
+            ? `${shortCode} ${cleanZhName} 股價走勢：10年線性回歸通道與 Z-Score 分析`
+            : `${item.symbol} (${cleanEnName}) Stock Price & 10-Year Regression Channel`}
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
           {item.blurb[typedLocale]}

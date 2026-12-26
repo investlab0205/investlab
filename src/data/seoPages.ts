@@ -467,7 +467,7 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "sp500-dca-compound-calculator",
     toolType: "compound",
     title: {
-      "zh-hk": "S&P 500 月供複利計算機 (2026 免費)｜VOO/SPY 20–30年資產與實質購買力",
+      "zh-hk": "DCA 複利計算機｜S&P 500 (VOO/SPY) 月供 20–30年資產與實質購買力 (2026 免費)",
       en: "S&P 500 DCA & Compound Interest Calculator (Free) | Real Value",
     },
     description: {
@@ -476,7 +476,7 @@ export const seoLandingPages: SeoLandingPage[] = [
       en: "Free S&P 500 (VOO/SPY) DCA calculator: project 10–40 year monthly or weekly compounding wealth and real inflation-adjusted purchasing power—no login required.",
     },
     h1: {
-      "zh-hk": "S&P 500 定期定額（DCA）複利與實質購買力計算機",
+      "zh-hk": "DCA 複利計算機：S&P 500 定期定額與實質購買力試算",
       en: "S&P 500 Dollar-Cost Averaging (DCA) & Compound Calculator",
     },
     intro: {

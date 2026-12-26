@@ -13,7 +13,7 @@ const pageCopy = {
   },
   en: {
     eyebrow: "Options Volatility Tool",
-    title: "Options Expected Move & IV Range Calculator",
+    title: "Expected Move Calculator (Options IV 1σ/2σ & Straddle)",
     subtitle:
       "Calculate 1σ (68.3%) and 2σ (95.4%) implied price ranges from Implied Volatility and DTE, and cross-check against the 0.85× ATM Straddle market-maker rule before earnings or weekly expirations.",
   },
@@ -29,7 +29,7 @@ export async function generateMetadata({
   const isZh = typedLocale === "zh-hk";
   const title = isZh
     ? `美股期權預期波幅計算機 (2026 免費)｜業績前 IV 1σ/2σ 與 ATM 跨式對比 | ${siteConfig.name}`
-    : `Options Expected Move Calculator (Free, 2026) | Earnings IV 1σ/2σ & Straddle | ${siteConfig.name}`;
+    : `Expected Move Calculator (Free, 2026) | Options IV 1σ/2σ & Straddle | ${siteConfig.name}`;
   const description = isZh
     ? "免登入免費期權預期波幅計算機：輸入 IV 與到期日數即時算出 1σ (68.3%) 與 2σ (95.4%) 股價區間，對比 0.85× ATM 跨式期權法則與打和價，業績前部署必備。"
     : "Free options expected move calculator (no login): compute 1σ (68.3%) and 2σ (95.4%) implied price ranges and cross-check the 0.85× ATM Straddle rule for earnings & weeklys.";
