@@ -79,6 +79,7 @@ export function Navbar({ locale }: { locale: Locale }) {
   const primaryItems: NavItem[] = [
     { href: `/${locale}/`, label: dict.nav.home, exact: true },
     { href: `/${locale}/screener/`, label: dict.nav.screenerTool },
+    { href: `/${locale}/rankings/`, label: dict.nav.rankingsTool },
     { href: `/${locale}/guides/`, label: dict.nav.guidesTool },
     { href: `/${locale}/disclaimer/`, label: dict.nav.disclaimer },
   ];

@@ -6,6 +6,23 @@ import {
   PriceBar,
   StatisticalZone,
 } from "@/lib/regressionChannel";
+import {
+  compute52WeekMetrics,
+  computeAnnualizedVolatilityPct,
+  computeReturnPct,
+  computeSmaDistance,
+  computeTechnicalIndicators,
+  computeWilderRsi,
+} from "@/lib/screenerIndicators";
+
+export {
+  compute52WeekMetrics,
+  computeAnnualizedVolatilityPct,
+  computeReturnPct,
+  computeSmaDistance,
+  computeTechnicalIndicators,
+  computeWilderRsi,
+};
 
 export interface ScreenerRow {
   slug: string;
@@ -22,6 +39,15 @@ export interface ScreenerRow {
   annualizedSlopePct: number;
   reversionToMeanPct: number;
   zone: StatisticalZone;
+  rsi14: number | null;
+  high52w: number;
+  low52w: number;
+  drawdown52wPct: number;
+  ma200: number | null;
+  distFromMa200Pct: number | null;
+  volatility1yPct: number | null;
+  return1yPct: number | null;
+  zScore5y: number | null;
 }
 
 export interface MarketScreenerSnapshot {
@@ -32,9 +58,33 @@ export interface MarketScreenerSnapshot {
   highestTop5: ScreenerRow[];
 }
 
+export type RankingMetricKey =
+  | "zScore"
+  | "rsi14"
+  | "drawdown52wPct"
+  | "distFromMa200Pct"
+  | "rSquared"
+  | "annualizedSlopePct"
+  | "volatility1yPct"
+  | "return1yPct"
+  | "zScore5y";
+
+export interface RankingQuery {
+  market?: "ALL" | "HK" | "US";
+  sortBy: RankingMetricKey;
+  direction: "asc" | "desc";
+  positiveSlopeOnly?: boolean;
+  limit?: number;
+}
+
+const snapshotCache = new Map<number, MarketScreenerSnapshot>();
+
 export function getMarketScreenerSnapshot(
   lookbackDays = 504
 ): MarketScreenerSnapshot {
+  const cached = snapshotCache.get(lookbackDays);
+  if (cached) return cached;
+
   const pricesDir = path.join(process.cwd(), "public", "data", "prices");
   const rows: ScreenerRow[] = [];
   let latestDate = "";
@@ -54,6 +104,10 @@ export function getMarketScreenerSnapshot(
       const res = computeRegressionChannel(bars, lookbackDays, "log");
       if (res.endDate > latestDate) latestDate = res.endDate;
 
+      const res5y = computeRegressionChannel(bars, 1260, "log");
+      const closes = bars.map((b) => b.close);
+      const indicators = computeTechnicalIndicators(closes);
+
       rows.push({
         slug: meta.slug,
         symbol: meta.symbol,
@@ -69,6 +123,15 @@ export function getMarketScreenerSnapshot(
         annualizedSlopePct: res.annualizedSlopePct,
         reversionToMeanPct: res.reversionToMeanPct,
         zone: res.zone,
+        rsi14: indicators.rsi14,
+        high52w: indicators.high52w,
+        low52w: indicators.low52w,
+        drawdown52wPct: indicators.drawdown52wPct,
+        ma200: indicators.ma200,
+        distFromMa200Pct: indicators.distFromMa200Pct,
+        volatility1yPct: indicators.volatility1yPct,
+        return1yPct: indicators.return1yPct,
+        zScore5y: res5y.currentZScore,
       });
     } catch {
       // Skip malformed file safely
@@ -79,11 +142,68 @@ export function getMarketScreenerSnapshot(
   const lowestTop5 = sortedAsc.slice(0, 5);
   const highestTop5 = [...sortedAsc].reverse().slice(0, 5);
 
-  return {
+  const snapshot: MarketScreenerSnapshot = {
     latestDate: latestDate || new Date().toISOString().slice(0, 10),
     lookbackDays,
     rows: sortedAsc,
     lowestTop5,
     highestTop5,
+  };
+
+  snapshotCache.set(lookbackDays, snapshot);
+  return snapshot;
+}
+
+/**
+ * Filter and sort screener rows for specialized daily ranking pages.
+ * Rows missing the target metric (null) are excluded cleanly.
+ */
+export function getRankedRows(
+  rows: ScreenerRow[],
+  query: RankingQuery
+): ScreenerRow[] {
+  const {
+    market = "ALL",
+    sortBy,
+    direction,
+    positiveSlopeOnly = false,
+    limit,
+  } = query;
+
+  const filtered = rows.filter((row) => {
+    if (market !== "ALL" && row.market !== market) return false;
+    if (positiveSlopeOnly && row.annualizedSlopePct <= 0) return false;
+    const val = row[sortBy];
+    return typeof val === "number" && Number.isFinite(val);
+  });
+
+  const sorted = [...filtered].sort((a, b) => {
+    const av = a[sortBy] as number;
+    const bv = b[sortBy] as number;
+    if (av !== bv) {
+      return direction === "asc" ? av - bv : bv - av;
+    }
+    return a.symbol.localeCompare(b.symbol);
+  });
+
+  return typeof limit === "number" && limit > 0
+    ? sorted.slice(0, limit)
+    : sorted;
+}
+
+/**
+ * Convenience helper for build-time SSG ranking pages.
+ */
+export function getSpecializedRanking(query: RankingQuery): {
+  latestDate: string;
+  totalUniverseCount: number;
+  rows: ScreenerRow[];
+} {
+  const snapshot = getMarketScreenerSnapshot(504);
+  const rows = getRankedRows(snapshot.rows, query);
+  return {
+    latestDate: snapshot.latestDate,
+    totalUniverseCount: snapshot.rows.length,
+    rows,
   };
 }

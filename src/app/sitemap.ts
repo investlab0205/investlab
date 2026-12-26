@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { Locale, siteConfig, toolsRoadmap } from "@/config/site";
 import { quantGuides } from "@/data/guides";
+import { stockRankings } from "@/data/rankings";
 import { regressionTickers } from "@/data/regressionTickers";
 import { seoLandingPages } from "@/data/seoPages";
 
@@ -51,6 +52,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Daily Z-Score Market Screener
   pushBilingualRoute("screener", "daily", 0.95);
+
+  // Daily Quantitative Stock Rankings Hub & 8 Specialized Rankings
+  pushBilingualRoute("rankings", "daily", 0.95);
+  for (const ranking of stockRankings) {
+    pushBilingualRoute(`rankings/${ranking.slug}`, "daily", 0.9);
+  }
 
   // Live Quantitative & Investing Tools
   for (const tool of toolsRoadmap.filter((t) => t.status === "live")) {

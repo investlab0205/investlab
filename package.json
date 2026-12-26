@@ -14,6 +14,7 @@
     "test:position": "node --experimental-strip-types src/lib/positionCalculator.test.ts",
     "test:compound": "node --experimental-strip-types src/lib/compoundCalculator.test.ts",
     "test:expected-move": "node --experimental-strip-types src/lib/expectedMove.test.ts",
+    "test:screener": "node --experimental-strip-types src/lib/marketScreener.test.ts",
     "fetch:prices": "node scripts/fetch-prices.mjs",
     "sync:trahk": "node scripts/sync-trahk-csv.mjs"
   },

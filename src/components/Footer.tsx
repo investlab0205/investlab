@@ -24,6 +24,7 @@ export function Footer({ locale }: { locale: Locale }) {
       label: dict.nav.regressionTool,
     },
     { href: `/${locale}/screener/`, label: dict.nav.screenerTool },
+    { href: `/${locale}/rankings/`, label: dict.nav.rankingsTool },
     {
       href: `/${locale}/tools/position-sizing-calculator/`,
       label: dict.nav.positionTool,
