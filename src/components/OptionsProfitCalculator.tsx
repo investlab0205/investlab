@@ -656,7 +656,7 @@ export function OptionsProfitCalculator({ locale }: { locale: Locale }) {
                     {fmtSignedUsd(targetPnl)}
                   </span>
                   <span className="text-[11px] text-slate-400 tabular-nums">
-                    (≈ HK${Math.round(targetPnl * ratesData.usdToHkd).toLocaleString()})
+                    (≈ {targetPnl < 0 ? "-" : ""}HK${Math.abs(Math.round(targetPnl * ratesData.usdToHkd)).toLocaleString()})
                   </span>
                 </div>
               </div>

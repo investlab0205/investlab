@@ -361,8 +361,16 @@ export function CompoundInterestCalculator({ locale }: { locale: Locale }) {
               <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                 {t.kpis.totalInterest}
               </div>
-              <div className="mt-1 text-lg font-extrabold text-emerald-600 tabular-nums dark:text-emerald-400">
-                +{fmtMoney(summary.totalInterest)}
+              <div
+                className={`mt-1 text-lg font-extrabold tabular-nums ${
+                  summary.totalInterest >= 0
+                    ? "text-emerald-600 dark:text-emerald-400"
+                    : "text-rose-600 dark:text-rose-400"
+                }`}
+              >
+                {summary.totalInterest >= 0
+                  ? `+${fmtMoney(summary.totalInterest)}`
+                  : `-${fmtMoney(Math.abs(summary.totalInterest))}`}
               </div>
             </div>
 

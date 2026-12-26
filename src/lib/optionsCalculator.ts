@@ -174,12 +174,12 @@ export function analyzeOptionStrategy(input: OptionInput): OptionSummary {
       break;
 
     case "bull_call_spread": {
-      const netDebit = Math.max(0, P1 - P2);
+      const netDebit = P1 - P2;
       const width = K2 - K1;
       maxProfit = round2((width - netDebit) * mult);
       maxLoss = round2(-netDebit * mult);
-      breakeven = round2(K1 + netDebit);
-      capitalRequired = round2(Math.max(0.01, netDebit) * mult);
+      breakeven = round2(Math.max(0, K1 + netDebit));
+      capitalRequired = netDebit > 0 ? round2(netDebit * mult) : 0;
       netCashFlow = round2(-netDebit * mult);
       break;
     }
@@ -231,9 +231,16 @@ export function analyzeOptionStrategy(input: OptionInput): OptionSummary {
   const probItmPct = isPutStrategy ? round2(100 - probAboveK1) : probAboveK1;
 
   // Prob(Profit): P(S_T > breakeven) for bullish strategies, P(S_T < breakeven) for Long Put
-  const probAboveBe = probAbovePrice(S0, breakeven, dte, iv, rfRate);
-  const probProfitPct =
-    input.strategy === "long_put" ? round2(100 - probAboveBe) : probAboveBe;
+  let probProfitPct: number;
+  if (maxProfit !== null && maxProfit <= 0) {
+    probProfitPct = 0;
+  } else if (maxLoss > 0) {
+    probProfitPct = 100;
+  } else {
+    const probAboveBe = probAbovePrice(S0, breakeven, dte, iv, rfRate);
+    probProfitPct =
+      input.strategy === "long_put" ? round2(100 - probAboveBe) : probAboveBe;
+  }
 
   return {
     maxProfit,

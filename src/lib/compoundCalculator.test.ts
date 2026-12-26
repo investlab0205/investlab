@@ -32,4 +32,20 @@ assert.ok(withInf.finalNominalBalance > 600000);
 assert.ok(withInf.finalRealBalance < withInf.finalNominalBalance);
 assert.equal(withInf.yearlyPoints.length, 21);
 
+// 3. Negative annual return must report true negative net gain/loss
+const neg = calculateCompoundInterest({
+  initialPrincipal: 10000,
+  contributionAmount: 0,
+  contributionFreq: "monthly",
+  annualReturnPct: -5,
+  compoundFreq: "annually",
+  years: 5,
+  inflationPct: 0,
+});
+assert.ok(neg.finalNominalBalance < 10000);
+assert.ok(
+  neg.totalInterest < 0,
+  `Expected negative totalInterest for -5% return, got ${neg.totalInterest}`
+);
+
 console.log("All compoundCalculator unit tests passed!");

@@ -74,7 +74,7 @@ export function calculateCompoundInterest(input: CompoundInput): CompoundSummary
     const nominal = round2(balance);
     const contribRounded = round2(totalContributed);
     const real = round2(balance / inflationDeflator);
-    const interest = round2(Math.max(0, nominal - contribRounded));
+    const interest = round2(nominal - contribRounded);
 
     yearlyPoints.push({
       year: y,

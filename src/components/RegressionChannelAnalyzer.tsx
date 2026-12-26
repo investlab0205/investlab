@@ -705,9 +705,16 @@ export function RegressionChannelAnalyzer({
                 <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                   {t.backtest.avgReturn}
                 </div>
-                <div className="mt-1 text-2xl font-extrabold text-emerald-600 tabular-nums dark:text-emerald-400">
+                <div
+                  className={`mt-1 text-2xl font-extrabold tabular-nums ${
+                    analysis.reversionStats.episodesCount > 0 &&
+                    analysis.reversionStats.avgReturnPct < 0
+                      ? "text-rose-600 dark:text-rose-400"
+                      : "text-emerald-600 dark:text-emerald-400"
+                  }`}
+                >
                   {analysis.reversionStats.episodesCount > 0
-                    ? `+${analysis.reversionStats.avgReturnPct.toFixed(1)}%`
+                    ? `${analysis.reversionStats.avgReturnPct > 0 ? "+" : ""}${analysis.reversionStats.avgReturnPct.toFixed(1)}%`
                     : "—"}
                 </div>
               </div>

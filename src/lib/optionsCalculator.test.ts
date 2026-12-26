@@ -80,4 +80,39 @@ assert.equal(bcs.maxProfit, 1300); // (20 - 7) * 100
 assert.equal(bcs.maxLoss, -700);
 assert.equal(bcs.breakeven, 507);
 
+// 5. Deep ITM Covered Call locked-in loss: S0=100, K1=90, P1=5 -> maxProfit=-500, probProfitPct=0
+const lockedLossCc = analyzeOptionStrategy({
+  strategy: "covered_call",
+  stockPrice: 100,
+  strikePrice: 90,
+  premium: 5,
+  shortStrikePrice: 110,
+  shortPremium: 1,
+  contracts: 1,
+  daysToExpiry: 30,
+  impliedVolatilityPct: 30,
+});
+assert.equal(lockedLossCc.maxProfit, -500);
+assert.equal(lockedLossCc.probProfitPct, 0);
+
+// 6. Inverted Bull Call Spread (credit arbitrage): P1=2, P2=5, K1=100, K2=110
+const invBcsInput = {
+  strategy: "bull_call_spread" as const,
+  stockPrice: 105,
+  strikePrice: 100,
+  premium: 2,
+  shortStrikePrice: 110,
+  shortPremium: 5,
+  contracts: 1,
+  daysToExpiry: 30,
+  impliedVolatilityPct: 25,
+};
+const invBcs = analyzeOptionStrategy(invBcsInput);
+assert.equal(invBcs.maxProfit, 1300);
+assert.equal(invBcs.maxLoss, 300);
+assert.equal(invBcs.maxLoss, calculatePnlAtPrice(invBcsInput, 0));
+assert.equal(invBcs.capitalRequired, 0);
+assert.equal(invBcs.annualizedYieldPct, null);
+assert.equal(invBcs.probProfitPct, 100);
+
 console.log("All optionsCalculator unit tests passed!");
