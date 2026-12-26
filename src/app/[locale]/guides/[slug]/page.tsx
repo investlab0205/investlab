@@ -1,9 +1,43 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Calculator, Clock } from "lucide-react";
+import { ArrowLeft, ArrowRight, BarChart3, Calculator, Clock, HelpCircle, TrendingUp } from "lucide-react";
 import { Locale, siteConfig } from "@/config/site";
-import { getGuideBySlug, quantGuides } from "@/data/guides";
+import { getGuideBySlug, QuantGuide, quantGuides } from "@/data/guides";
+
+function getDeterministicRelatedGuides(current: QuantGuide, count = 4): QuantGuide[] {
+  const total = quantGuides.length;
+  const idx = quantGuides.findIndex((g) => g.slug === current.slug);
+  if (idx === -1 || total <= 1) return [];
+
+  // Build circular neighbor list starting right after current guide
+  const circularNeighbors: QuantGuide[] = [];
+  for (let offset = 1; offset < total; offset++) {
+    circularNeighbors.push(quantGuides[(idx + offset) % total]);
+  }
+
+  // Prioritize up to 2 same-category neighbors, then fill with immediate circular neighbors
+  const sameCategory = circularNeighbors.filter(
+    (g) => g.category.en === current.category.en
+  );
+  const picked: QuantGuide[] = [];
+  const seen = new Set<string>();
+
+  for (const g of sameCategory.slice(0, 2)) {
+    picked.push(g);
+    seen.add(g.slug);
+  }
+
+  for (const g of circularNeighbors) {
+    if (picked.length >= count) break;
+    if (!seen.has(g.slug)) {
+      picked.push(g);
+      seen.add(g.slug);
+    }
+  }
+
+  return picked;
+}
 
 export function generateStaticParams() {
   return siteConfig.locales.flatMap((locale) =>
@@ -76,7 +110,49 @@ export default async function GuideArticlePage({
     mainEntityOfPage: `${siteConfig.url}/${typedLocale}/guides/${slug}/`,
   };
 
-  const relatedGuides = quantGuides.filter((g) => g.slug !== guide.slug).slice(0, 3);
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: siteConfig.name,
+        item: `${siteConfig.url}/${typedLocale}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: isZh ? "量化指南" : "Guides",
+        item: `${siteConfig.url}/${typedLocale}/guides/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: guide.title[typedLocale],
+        item: `${siteConfig.url}/${typedLocale}/guides/${slug}/`,
+      },
+    ],
+  };
+
+  const localizedFaqs = guide.faqs?.[typedLocale];
+  const faqSchema =
+    localizedFaqs && localizedFaqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: localizedFaqs.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: item.a,
+            },
+          })),
+        }
+      : null;
+
+  const relatedGuides = getDeterministicRelatedGuides(guide, 4);
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
@@ -84,6 +160,16 @@ export default async function GuideArticlePage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
 
       <Link
         href={`/${typedLocale}/guides/`}
@@ -139,26 +225,84 @@ export default async function GuideArticlePage({
             </h2>
             <div className="mt-3 space-y-4 text-sm leading-7 text-slate-600 sm:text-base sm:leading-8 dark:text-slate-300">
               {sec.paragraphs[typedLocale].map((p, pIdx) => (
-                <p key={pIdx}>{p}</p>
+                <p key={pIdx} className="whitespace-pre-line">
+                  {p}
+                </p>
               ))}
             </div>
           </section>
         ))}
       </div>
 
-      {/* Related Guides */}
+      {/* Visible FAQ Section */}
+      {localizedFaqs && localizedFaqs.length > 0 && (
+        <section
+          aria-labelledby="guide-faq-heading"
+          className="mt-12 border-t border-slate-200 pt-8 dark:border-slate-800"
+        >
+          <div className="flex items-center gap-2">
+            <HelpCircle className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+            <h2
+              id="guide-faq-heading"
+              className="text-lg font-bold text-slate-900 sm:text-xl dark:text-white"
+            >
+              {isZh ? "常見問題（FAQ）" : "Frequently Asked Questions"}
+            </h2>
+          </div>
+          <div className="mt-4 space-y-3">
+            {localizedFaqs.map((item, fIdx) => (
+              <div
+                key={fIdx}
+                className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900/60"
+              >
+                <h3 className="text-sm font-bold text-slate-900 sm:text-base dark:text-white">
+                  {item.q}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                  {item.a}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Related Guides & Live Quant Tools */}
       <section className="mt-14 border-t border-slate-200 pt-8 dark:border-slate-800">
-        <h3 className="text-base font-bold text-slate-900 dark:text-white">
-          {isZh ? "延伸閱讀" : "Related Guides"}
-        </h3>
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 className="text-base font-bold text-slate-900 dark:text-white">
+            {isZh ? "延伸閱讀" : "Related Guides"}
+          </h3>
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <Link
+              href={`/${typedLocale}/rankings/`}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-semibold text-slate-700 transition hover:border-blue-400 hover:text-blue-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-blue-500 dark:hover:text-blue-400"
+            >
+              <BarChart3 className="h-3.5 w-3.5" />
+              {isZh ? "每日量化排行榜" : "Quant Rankings"}
+            </Link>
+            <Link
+              href={`/${typedLocale}/screener/`}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-semibold text-slate-700 transition hover:border-blue-400 hover:text-blue-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-blue-500 dark:hover:text-blue-400"
+            >
+              <TrendingUp className="h-3.5 w-3.5" />
+              {isZh ? "Z-Score 偏離篩選器" : "Z-Score Screener"}
+            </Link>
+          </div>
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {relatedGuides.map((r) => (
             <Link
               key={r.slug}
               href={`/${typedLocale}/guides/${r.slug}/`}
-              className="rounded-xl border border-slate-200 bg-white p-4 text-xs font-bold text-slate-800 transition hover:border-blue-400 hover:text-blue-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-500"
+              className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 transition hover:border-blue-400 hover:text-blue-600 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-500"
             >
-              {r.title[typedLocale]}
+              <span className="text-[11px] font-semibold text-blue-600 dark:text-blue-400">
+                {r.category[typedLocale]}
+              </span>
+              <span className="mt-1 text-xs font-bold leading-5 text-slate-800 dark:text-slate-200">
+                {r.title[typedLocale]}
+              </span>
             </Link>
           ))}
         </div>

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, HelpCircle, Trophy } from "lucide-react";
 import { BlackScholesCalculator } from "@/components/BlackScholesCalculator";
 import { CompoundInterestCalculator } from "@/components/CompoundInterestCalculator";
 import { DividendFireCalculator } from "@/components/DividendFireCalculator";
+import { ExpectedMoveCalculator } from "@/components/ExpectedMoveCalculator";
 import { OptionsProfitCalculator } from "@/components/OptionsProfitCalculator";
 import { PositionSizingCalculator } from "@/components/PositionSizingCalculator";
 import { RegressionChannelAnalyzer } from "@/components/RegressionChannelAnalyzer";
@@ -87,6 +89,31 @@ export default async function SeoCompareLandingPage({
     ],
   };
 
+  const pageFaqs = page.faqs?.[typedLocale];
+  const faqSchema =
+    pageFaqs && pageFaqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: pageFaqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: f.a,
+            },
+          })),
+        }
+      : null;
+
+  const sameTypePages = seoLandingPages.filter(
+    (p) => p.slug !== page.slug && p.toolType === page.toolType
+  );
+  const otherPages = seoLandingPages.filter(
+    (p) => p.slug !== page.slug && p.toolType !== page.toolType
+  );
+  const relatedPages = [...sameTypePages, ...otherPages].slice(0, 6);
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
       <WebAppSchema
@@ -99,6 +126,12 @@ export default async function SeoCompareLandingPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
       <div className="mb-8 max-w-3xl">
         <span className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
           {typedLocale === "zh-hk" ? "精選實戰對比指南" : "Featured Interactive Guide"}
@@ -135,6 +168,79 @@ export default async function SeoCompareLandingPage({
       {page.toolType === "regression" && (
         <RegressionChannelAnalyzer locale={typedLocale} />
       )}
+      {page.toolType === "expected_move" && (
+        <ExpectedMoveCalculator locale={typedLocale} />
+      )}
+
+      {pageFaqs && pageFaqs.length > 0 && (
+        <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex items-center gap-2">
+            <HelpCircle className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+              {typedLocale === "zh-hk"
+                ? "常見問題 (FAQ)"
+                : "Frequently Asked Questions"}
+            </h2>
+          </div>
+          <div className="mt-5 divide-y divide-slate-100 dark:divide-slate-800">
+            {pageFaqs.map((faq, idx) => (
+              <div key={idx} className="py-4 first:pt-0 last:pb-0">
+                <h3 className="text-sm font-semibold text-slate-900 sm:text-base dark:text-white">
+                  {faq.q}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                  {faq.a}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="mt-10 rounded-2xl border border-slate-200 bg-slate-50/70 p-6 dark:border-slate-800 dark:bg-slate-900/60">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-base font-bold text-slate-900 sm:text-lg dark:text-white">
+              {typedLocale === "zh-hk"
+                ? "相關策略與計算機指南"
+                : "Related Strategy & Calculator Guides"}
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-600 sm:text-sm dark:text-slate-400">
+              {typedLocale === "zh-hk"
+                ? "探索更多免費免登入的港美股量化工具與實戰對比試算"
+                : "Explore more free, no-login quantitative calculators and strategy comparisons"}
+            </p>
+          </div>
+          <Link
+            href={`/${typedLocale}/rankings/`}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-blue-700"
+          >
+            <Trophy className="h-3.5 w-3.5" />
+            {typedLocale === "zh-hk"
+              ? "每日量化股票排行榜"
+              : "Daily Stock Rankings"}
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {relatedPages.map((rel) => (
+            <Link
+              key={rel.slug}
+              href={`/${typedLocale}/compare/${rel.slug}/`}
+              className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 transition hover:border-blue-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-700"
+            >
+              <h3 className="text-sm font-semibold leading-snug text-slate-900 group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-400">
+                {rel.h1[typedLocale]}
+              </h3>
+              <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-blue-600 dark:text-blue-400">
+                {typedLocale === "zh-hk" ? "前往試算" : "Open Calculator"}
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

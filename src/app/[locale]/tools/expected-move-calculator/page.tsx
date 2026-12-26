@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ExpectedMoveCalculator } from "@/components/ExpectedMoveCalculator";
+import { RelatedResources } from "@/components/RelatedResources";
 import { WebAppSchema } from "@/components/WebAppSchema";
 import { Locale, siteConfig } from "@/config/site";
 
@@ -62,9 +63,31 @@ export default async function ExpectedMoveCalculatorPage({
   const { locale } = await params;
   const typedLocale = locale as Locale;
   const t = pageCopy[typedLocale] ?? pageCopy["zh-hk"];
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: siteConfig.name,
+        item: `${siteConfig.url}/${typedLocale}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: t.title,
+        item: `${siteConfig.url}/${typedLocale}/tools/expected-move-calculator/`,
+      },
+    ],
+  };
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <WebAppSchema
         name={t.title}
         description={t.subtitle}
@@ -84,6 +107,7 @@ export default async function ExpectedMoveCalculatorPage({
       </div>
 
       <ExpectedMoveCalculator locale={typedLocale} />
+      <RelatedResources locale={typedLocale} toolKey="expected-move-calculator" />
     </div>
   );
 }

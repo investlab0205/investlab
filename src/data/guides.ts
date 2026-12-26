@@ -3,6 +3,11 @@ export interface GuideSection {
   paragraphs: { "zh-hk": string[]; en: string[] };
 }
 
+export interface GuideFaq {
+  q: string;
+  a: string;
+}
+
 export interface QuantGuide {
   slug: string;
   category: { "zh-hk": string; en: string };
@@ -12,6 +17,7 @@ export interface QuantGuide {
   relatedToolHref: string;
   relatedToolLabel: { "zh-hk": string; en: string };
   sections: GuideSection[];
+  faqs?: { "zh-hk": GuideFaq[]; en: GuideFaq[] };
 }
 
 export const quantGuides: QuantGuide[] = [
@@ -738,6 +744,642 @@ export const quantGuides: QuantGuide[] = [
         },
       },
     ],
+  },
+  {
+    slug: "hk-us-dividend-withholding-tax-ucits-guide",
+    category: { "zh-hk": "收息與 FIRE", en: "Dividends & FIRE" },
+    readMinutes: 7,
+    title: {
+      "zh-hk": "香港投資者美股 30% 股息預扣稅 vs 愛爾蘭 UCITS ETF（CSPX / VWRA）15% 複利全拆解",
+      en: "30% US Dividend Withholding Tax vs. 15% Irish UCITS ETFs (CSPX / VWRA) for HK Investors",
+    },
+    description: {
+      "zh-hk":
+        "用具體 USD $ 與 HK$ 25 年複利模型，客觀比較香港非美籍稅務居民持有美國註冊 ETF（30% 股息稅）與愛爾蘭註冊 UCITS ETF（如 CSPX、VWRA 的 15% 協定稅率）在淨回報、收息效率與稅務結構上的數學差異。",
+      en: "An objective 25-year USD $ and HK$ compounding comparison of 30% US-domiciled ETF dividend withholding tax versus 15% Irish-domiciled UCITS ETFs (such as CSPX and VWRA) for Hong Kong investors.",
+    },
+    relatedToolHref: "/tools/dividend-fire-calculator/",
+    relatedToolLabel: {
+      "zh-hk": "開啟股息再投資與 FIRE 稅後現金流計算機",
+      en: "Launch Dividend & FIRE Withholding Calculator",
+    },
+    sections: [
+      {
+        heading: {
+          "zh-hk": "1. 為什麼香港投資者面臨 30% 與 15% 的稅率分水嶺？",
+          en: "1. Why Hong Kong Investors Face a 30% vs. 15% Tax Divide",
+        },
+        paragraphs: {
+          "zh-hk": [
+            "香港本地不設股息稅與資本增值稅，但香港與美國之間並無雙重徵稅協定（Tax Treaty）。因此，香港稅務居民以非美籍身分（提交 W-8BEN 表格）直接持有美國註冊股票或美股 ETF 時，每筆現金股息都會在來源地被預扣 30% 稅款，實際到手僅為派息額的 70%。",
+            "相反，在愛爾蘭註冊、於倫敦證券交易所上市的 UCITS ETF（例如追蹤標普 500 的 CSPX，或追蹤全球股票的 VWRA），受惠於「美國—愛爾蘭稅務協定」，基金層面收取美國企業股息時僅被預扣 15%（即保留 85%），且愛爾蘭對非愛爾蘭居民的投資者不另行徵收第二層預扣稅。純以稅後現金流比率計，0.85 ÷ 0.70 ＝ 1.2143，代表每派 USD $1 股息，15% 結構比 30% 結構多保留約 21.4% 淨股息。",
+          ],
+          en: [
+            "Hong Kong levies 0% local dividend and capital gains tax, yet Hong Kong has no income tax treaty with the United States. Consequently, non-US Hong Kong residents holding US-domiciled stocks or ETFs face a statutory 30% US dividend withholding tax at source—retaining 70% of each payout.",
+            "By contrast, Irish-domiciled UCITS ETFs listed in London—such as CSPX (S&P 500) or VWRA (FTSE All-World)—benefit from the US–Ireland tax treaty, reducing US dividend withholding at the fund level to 15% (retaining 85%) with 0% secondary Irish withholding for non-Irish investors. Mathematically, 0.85 ÷ 0.70 = 1.2143, meaning a 15% structure retains 21.4% more after-tax dividend cash flow per dollar distributed.",
+          ],
+        },
+      },
+      {
+        heading: {
+          "zh-hk": "2. 25 年 USD $100,000（約 HK$780,000）複利實算對比",
+          en: "2. 25-Year Worked Compounding Math on USD $100,000 (≈ HK$780,000)",
+        },
+        paragraphs: {
+          "zh-hk": [
+            "假設一筆 USD $100,000（約 HK$780,000）的長線資金投資於追蹤標普 500 指數的被動型 ETF，期限為 25 年，假設指數稅前總回報為年化 8.0%（由 6.5% 價格增長加 1.5% 稅前股息率組成）。",
+            "在美國註冊 ETF 結構下（假設管理費 TER 為 0.03%、股息預扣稅 30%），淨股息率為 1.5% × 0.70 ＝ 1.05%，扣除費用後的年化淨回報約為 7.52%。25 年複利滾存後，期末總值約為 USD $612,680（約 HK$4,778,900）。",
+            "在愛爾蘭註冊 UCITS 累積型 ETF 結構下（假設 TER 為 0.07%、股息預扣稅 15%），淨股息率為 1.5% × 0.85 ＝ 1.275%，扣除較高少許的管理費後，年化淨回報約為 7.705%。25 年複利滾存後，期末總值約為 USD $639,580（約 HK$4,988,700）——即使愛爾蘭版本管理費多 0.04%，單憑稅率差仍多滾存約 USD $26,900（約 HK$209,800）。",
+          ],
+          en: [
+            "Consider a USD $100,000 (≈ HK$780,000) lump sum tracking the S&P 500 over 25 years under an 8.0% gross annualized return assumption (6.5% price appreciation + 1.5% gross dividend yield).",
+            "In a US-domiciled ETF (0.03% TER, 30% withholding tax), the net dividend yield drops to 1.5% × 0.70 = 1.05%, leaving a net annualized return of roughly 7.52%. Compounded for 25 years, USD $100,000 grows to approximately USD $612,680 (≈ HK$4,778,900).",
+            "In an Irish-domiciled accumulating UCITS ETF (0.07% TER, 15% withholding tax), the net dividend yield is 1.5% × 0.85 = 1.275%, yielding a net return of roughly 7.705%. Over 25 years, the ending balance reaches approximately USD $639,580 (≈ HK$4,988,700)—an advantage of roughly USD $26,900 (≈ HK$209,800) despite the slightly higher 0.04% expense ratio.",
+          ],
+        },
+      },
+      {
+        heading: {
+          "zh-hk": "3. 高股息率組合下的稅負放大效應",
+          en: "3. How Higher Dividend Yields Magnify the Withholding Drag",
+        },
+        paragraphs: {
+          "zh-hk": [
+            "股息率越高，30% 與 15% 的年度稅負差額越明顯。以一個股息率 3.5% 的 USD $100,000（約 HK$780,000）環球或高息股票組合為例：稅前年度股息為 USD $3,500（約 HK$27,300）。在 30% 稅率下，每年被扣走 USD $1,050（約 HK$8,190），實收 USD $2,450（約 HK$19,110）；在 15% 稅率下，稅款減半至 USD $525（約 HK$4,095），實收 USD $2,975（約 HK$23,205）。",
+            "單是股息拖累便由每年 1.05% 降至 0.525%，每年直接節省 0.525% 的複合摩擦成本。這說明在評估兩種註冊地結構時，必須同時將「標的股息率 × 15% 稅率差」與「管理費 TER 差額」放在同一算式內權衡。",
+          ],
+          en: [
+            "The higher the underlying dividend yield, the larger the annual tax drag. On a USD $100,000 (≈ HK$780,000) equity portfolio yielding 3.5% gross (USD $3,500 or ≈ HK$27,300 per year), 30% withholding removes USD $1,050 (≈ HK$8,190) annually for a net payout of USD $2,450 (≈ HK$19,110). At 15% withholding, tax drops to USD $525 (≈ HK$4,095), lifting net income to USD $2,975 (≈ HK$23,205).",
+            "That cuts the annual tax drag from 1.05% to 0.525%—a 52.5 bps yearly advantage. Quantitatively, comparing two domiciles requires weighing (Gross Yield × 15% Tax Savings) directly against any difference in expense ratio and trading spread.",
+          ],
+        },
+      },
+      {
+        heading: {
+          "zh-hk": "4. 累積型（Acc）自動複利與跨境結構考量",
+          en: "4. Accumulating (Acc) Reinvestment & Cross-Border Structural Factors",
+        },
+        paragraphs: {
+          "zh-hk": [
+            "像 CSPX 與 VWRA 這類累積型（Accumulating）UCITS ETF 會在基金內部自動將稅後股息再投資於成份股，省卻零碎現金閒置與手動再投資的交易摩擦；而派息型（Distributing）則定期發放現金，適合需要即時現金流的規劃。此外，非美籍人士直接持有美國註冊資產超過 USD $60,000（約 HK$468,000）亦涉及美國遺產稅（US Estate Tax）申報門檻，而愛爾蘭註冊基金一般屬非美國境內資產（Non-US Situs）。",
+            "另一方面，美國本土 ETF 的日均成交量、買賣差價（Bid-Ask Spread）以及美股期權鏈流動性通常優於倫敦上市 UCITS ETF。本文僅作稅務數學與複利教育分析，並不構成稅務、法律或投資建議，具體稅務安排應諮詢合資格專業顧問。",
+          ],
+          en: [
+            "Accumulating UCITS ETFs like CSPX and VWRA automatically reinvest after-tax dividends inside the fund, eliminating idle cash drag and manual reinvestment friction, whereas distributing share classes pay periodic cash. In addition, direct US-domiciled holdings above USD $60,000 (≈ HK$468,000) sit above the non-resident alien US Estate Tax threshold, whereas Irish-domiciled funds are generally classified as non-US situs assets.",
+            "Conversely, US-listed ETFs typically offer tighter bid-ask spreads, deeper intraday volume, and liquid US options chains. This guide is strictly educational and does not constitute tax, legal, or investment advice; consult a qualified tax professional for personal circumstances.",
+          ],
+        },
+      },
+    ],
+    faqs: {
+      "zh-hk": [
+        {
+          q: "愛爾蘭註冊的累積型 UCITS ETF（如 CSPX、VWRA）是否完全免收美國股息稅？",
+          a: "並非完全免稅。基金在美國收到企業派息時，仍會在基金層面被預扣 15%（而非 30%），並由基金自動將剩餘 85% 淨股息再投資，因此投資者帳單上不會看到獨立扣稅項目，但實際已享有稅率減半的效果。",
+        },
+        {
+          q: "如果 ETF 股息率很低（例如低於 0.5%），UCITS 的稅務優勢還明顯嗎？",
+          a: "當股息率僅 0.5% 時，15% 稅率差每年只節省 0.075%（0.5% × 15%）。若 UCITS 版本的管理費（TER）或買賣差價高出超過 0.075%，單計年度淨回報兩者差距便會大幅收窄，須結合費用率與遺產稅結構一併評估。",
+        },
+        {
+          q: "香港投資者持有港股或本地 ETF（如 2800.HK）需要繳付股息預扣稅嗎？",
+          a: "香港本地企業及香港註冊本地指數 ETF 的股息預扣稅為 0%；但若持有在港上市的內地註冊企業（H 股）或受相關內地稅規涵蓋的紅籌股，來源地一般會預扣 10% 企業所得稅。",
+        },
+      ],
+      en: [
+        {
+          q: "Are accumulating Irish UCITS ETFs like CSPX and VWRA completely free of US dividend tax?",
+          a: "No. The fund still pays 15% US dividend withholding tax at the fund level (down from 30% under the US–Ireland treaty) and automatically reinvests the remaining 85%. You do not see a line-item deduction on your brokerage statement because it occurs inside the fund's NAV.",
+        },
+        {
+          q: "Does the 15% UCITS advantage still matter if an ETF yields less than 0.5%?",
+          a: "At a 0.5% gross dividend yield, a 15% tax reduction saves only 0.075% (7.5 bps) per year. If the UCITS ETF carries a higher expense ratio or wider trading spread than 7.5 bps, the pure return gap narrows substantially, though non-US situs estate-tax structure may still be relevant.",
+        },
+        {
+          q: "What dividend withholding rates apply to Hong Kong local stocks and China H-shares?",
+          a: "Hong Kong local blue chips and HK-domiciled local index ETFs carry 0% dividend withholding tax, while mainland China-incorporated H-shares listed in Hong Kong generally incur a 10% withholding tax at source.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "stock-average-down-vs-2-percent-risk-rule",
+    category: { "zh-hk": "倉位與風控", en: "Risk & Position Sizing" },
+    readMinutes: 6,
+    title: {
+      "zh-hk": "股票溝貨數學拆解 vs 2% 止蝕倉位法則與凱利公式（Kelly Criterion）",
+      en: "Averaging Down Math vs. the 2% Stop-Loss Rule & Kelly Criterion",
+    },
+    description: {
+      "zh-hk":
+        "用同一 USD $50,000（約 HK$390,000）帳戶實算對比無上限分批溝貨與 2% 固定風險止蝕倉位法則的資金曲線差異，並完整推導凱利公式與 Half-Kelly 的波動壓縮原理。",
+      en: "A side-by-side USD $50,000 (≈ HK$390,000) mathematical comparison of averaging down versus the 2% stop-loss position sizing rule, plus Kelly Criterion and Half-Kelly variance reduction.",
+    },
+    relatedToolHref: "/tools/position-sizing-calculator/",
+    relatedToolLabel: {
+      "zh-hk": "開啟溝貨攤平、止蝕倉位與凱利公式計算機",
+      en: "Launch Average Down, Position Sizing & Kelly Calculator",
+    },
+    sections: [
+      {
+        heading: {
+          "zh-hk": "1. 2% 止蝕倉位法則的精確算式",
+          en: "1. Exact Math of the 2% Stop-Loss Position Sizing Rule",
+        },
+        paragraphs: {
+          "zh-hk": [
+            "2% 風險法則的核心思想是「將每筆交易的最壞結果鎖定在總資金的固定比例」，公式為：最大可買股數 ＝（總資金 × 單筆最大風險比例）÷ |入場價 − 止蝕價|。",
+            "以一個 USD $50,000（約 HK$390,000）的帳戶為例，設定單筆最大風險為 2%（即 USD $1,000，約 HK$7,800）。若標的現價為 USD $100、技術止蝕位設於 USD $92（每股風險 USD $8，相當於 8% 波動空間），則嚴格計算出的倉位上限為 1,000 ÷ 8 ＝ 125 股（建倉金額 USD $12,500，約 HK$97,500，佔總資金 25%）。即使觸發止蝕，帳戶仍保留 USD $49,000（約 HK$382,200），具備高度抗連敗能力。",
+          ],
+          en: [
+            "The 2% Risk Rule caps the worst-case outcome of any single trade at a fixed fraction of account equity: Max Shares = (Account Equity × Max Risk %) ÷ |Entry Price − Stop-Loss Price|.",
+            "On a USD $50,000 (≈ HK$390,000) account risking 2% (USD $1,000, ≈ HK$7,800), an entry at USD $100 with a stop-loss at USD $92 (USD $8 per-share risk, or 8% stop distance) dictates a maximum size of 1,000 ÷ 8 = 125 shares (USD $12,500 position value, ≈ HK$97,500, or 25% of equity). If stopped out, equity stays intact at USD $49,000 (≈ HK$382,200).",
+          ],
+        },
+      },
+      {
+        heading: {
+          "zh-hk": "2. 溝貨攤平的幾何風險：為何均價變低卻風險倍增？",
+          en: "2. The Geometric Risk of Averaging Down: Lower Basis, Higher Exposure",
+        },
+        paragraphs: {
+          "zh-hk": [
+            "對比同一 USD $50,000（約 HK$390,000）帳戶，假設交易者沒有設止蝕，先在 USD $100 買入 100 股（投入 USD $10,000，佔帳戶 20%）。當股價跌 20% 至 USD $80 時補買 100 股（再投入 USD $8,000），合併成本為 200 股均價 USD $90.00，回本仍需反彈 +12.5%，累計投入升至 USD $18,000（36% 倉位）。",
+            "若股價續跌至 USD $60（較首次買入跌 40%），交易者再倍注加買 200 股（再投入 USD $12,000），此時持倉變成 400 股、均價 USD $75.00，累計投入高達 USD $30,000（約 HK$234,000，佔總資金 60%），帳面未實現虧損已達 USD $6,000（總帳戶虧損 12%，等於 2% 法則下連續止蝕 6 次的總和），且股價仍須由 USD $60 反彈 +25% 才打和。溝貨拉低了「每股均價」，卻急劇放大了「總美元風險曝險」。",
+          ],
+          en: [
+            "Now compare the same USD $50,000 (≈ HK$390,000) account without a stop-loss. Starting with 100 shares at USD $100 (USD $10,000, 20% weight), the stock falls 20% to USD $80 and the trader adds 100 shares (USD $8,000). The blended cost drops to USD $90.00 across 200 shares—requiring a +12.5% rally to break even—while deployed capital climbs to USD $18,000 (36% of equity).",
+            "If the stock drops further to USD $60 (-40% from entry) and the trader doubles down with 200 more shares (USD $12,000), the position swells to 400 shares at a USD $75.00 average cost. Capital committed hits USD $30,000 (≈ HK$234,000, 60% of the entire account), unrealized loss is already USD $6,000 (-12% of equity—equal to six consecutive 2% stop-outs), and recovery still demands a +25% rally. Averaging down lowers per-share basis while multiplying total dollar risk.",
+          ],
+        },
+      },
+      {
+        heading: {
+          "zh-hk": "3. 凱利公式（Kelly Criterion）與 Half-Kelly 的波動控制",
+          en: "3. Kelly Criterion & Why Practitioners Use Half-Kelly",
+        },
+        paragraphs: {
+          "zh-hk": [
+            "對於具備可量化歷史勝率（W）與平均盈虧比（R ＝ 平均盈利 ÷ 平均虧損）的系統化策略，凱利公式給出令長期複利增長率最大化的理論倉位比例：f* ＝ W − (1 − W) ÷ R。若一項策略勝率為 45%（0.45）、盈虧比為 2.0，則 Full Kelly f* ＝ 0.45 − (0.55 ÷ 2.0) ＝ 17.5%。",
+            "然而，Full Kelly 假設勝率與盈虧比完全精準且零估計誤差，實際資金曲線波動極大（中途出現 30%–50% 回撤相當常見）。數學證明採用 Half-Kelly（即 0.5 × f*，上例中為 8.75%）可保留約 75% 的長期對數複利增速，同時將組合回報方差削減 75%（標準差減半）；更保守者亦會採用 Quarter-Kelly（4.38%）並將單筆止蝕風險壓回 1%–2% 區間。",
+          ],
+          en: [
+            "For systematic strategies with an estimated win rate (W) and payoff ratio (R = Average Win ÷ Average Loss), the Kelly Criterion gives the theoretical growth-maximizing stake: f* = W − (1 − W) ÷ R. With W = 45% (0.45) and R = 2.0, Full Kelly is f* = 0.45 − (0.55 ÷ 2.0) = 17.5%.",
+            "In practice, Full Kelly assumes zero estimation error and produces punishing drawdowns. Mathematically, Half-Kelly (8.75% in this example) retains roughly 75% of the optimal long-term log-growth rate while cutting return variance by 75% (halving standard deviation). Conservative risk managers often pair Quarter-Kelly (4.38%) with a hard 1%–2% stop-loss cap.",
+          ],
+        },
+      },
+      {
+        heading: {
+          "zh-hk": "4. 客觀應用邊界：何時適用分批建倉、何時適用硬止蝕？",
+          en: "4. Objective Boundaries: Planned Scaling vs. Hard Stop-Loss",
+        },
+        paragraphs: {
+          "zh-hk": [
+            "量化風控區分「事前預留上限的分批配置」與「無上限的情緒化溝貨」。前者通常用於高度分散的寬基指數 ETF，先訂明總配置上限（例如總資產 20%）再拆成 3–4 注進場，絕不突破上限；後者則在單一個股上不斷追加未預期的資金，極易觸發集中度災難。",
+            "透過倉位與溝貨計算機在建倉前模擬「目標均價所需資金」及「2% 止蝕股數」，能把倉位決策完全數字化。本文純屬資金管理數學教學，並不構成任何買賣建議。",
+          ],
+          en: [
+            "Quantitative risk management separates pre-capped tranche scaling from open-ended emotional averaging down. Pre-capped scaling allocates a fixed maximum budget (e.g., 20% of equity) into 3–4 planned entries on a diversified broad-market index ETF without ever breaching the cap, whereas single-stock tactical positions generally require pre-defined stop-loss sizing.",
+            "Simulating exact tranche capital and 2% stop-loss share counts before entry keeps risk transparent. This guide is strictly educational and does not constitute investment advice.",
+          ],
+        },
+      },
+    ],
+    faqs: {
+      "zh-hk": [
+        {
+          q: "2% 風險法則是指每隻股票最多只可買總資金的 2% 嗎？",
+          a: "不是。2% 指的是「如果觸發止蝕，實際虧損的金額不超過總資金的 2%」，而非買入市值。例如總資金 USD $50,000、止蝕距離為 8% 時，可買入市值可達 USD $12,500（佔總資金 25%），但止蝕虧損仍嚴格控制在 USD $1,000（2%）。",
+        },
+        {
+          q: "為什麼凱利公式計算出負數（f* ≤ 0）？",
+          a: "當 f* ≤ 0 時，代表該策略在當前的勝率（W）與盈虧比（R）假設下，數學期望值為零或負數（例如 W = 40%、R = 1.2 時，f* = 0.40 − 0.60/1.2 = -10%）。在統計學上，負期望值策略不應透過放大倉位來彌補。",
+        },
+        {
+          q: "分批溝貨時，怎樣反推需要補買多少股才能到達目標均價？",
+          a: "設現有股數為 Q₁、現有均價為 P₁、現價為 P₂、目標均價為 P_target（須介乎 P₂ 與 P₁ 之間），所需補買股數 Q₂ ＝ Q₁ × (P₁ − P_target) ÷ (P_target − P₂)。目標均價越接近現價 P₂，所需資金越呈幾何級數上升。",
+        },
+      ],
+      en: [
+        {
+          q: "Does the 2% Risk Rule mean I can only allocate 2% of my portfolio to a single stock?",
+          a: "No. The 2% cap limits your maximum realized loss if stopped out—not your total position value. On a USD $50,000 account with an 8% stop-loss distance, a USD $12,500 position (25% of equity) still carries exactly USD $1,000 (2%) of stop-loss risk.",
+        },
+        {
+          q: "What does a negative Kelly Criterion result (f* ≤ 0) mean?",
+          a: "A zero or negative Kelly value indicates non-positive mathematical expectancy under the given win rate (W) and payoff ratio (R)—for example, W = 40% and R = 1.2 gives f* = 0.40 − 0.60/1.2 = -10%. Statistically, no position size can make a negative-expectancy rule profitable.",
+        },
+        {
+          q: "How do you calculate the exact shares needed to average down to a target cost basis?",
+          a: "Given current shares Q₁, average cost P₁, current price P₂, and target average P_target (between P₂ and P₁), required additional shares Q₂ = Q₁ × (P₁ − P_target) ÷ (P_target − P₂). As P_target approaches P₂, required capital rises exponentially.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "earnings-expected-move-atm-straddle-guide",
+    category: { "zh-hk": "美股期權策略", en: "US Options Strategies" },
+    readMinutes: 6,
+    title: {
+      "zh-hk": "業績前預期波動（Expected Move）解讀：1σ / 2σ 區間與 0.85× ATM Straddle 造市商法則",
+      en: "Reading Pre-Earnings Expected Move: 1σ / 2σ Ranges & the 0.85× ATM Straddle Rule",
+    },
+    description: {
+      "zh-hk":
+        "深入講解如何透過業績前引申波幅（IV）計算 1σ（68.3%）與 2σ（95.4%）預期波幅，並拆解造市商常用的 0.85× ATM Straddle 經驗法則與期權定價背後的數學依據。",
+      en: "Learn how to compute pre-earnings 1σ (68.3%) and 2σ (95.4%) Implied Volatility ranges and why options market makers use the 0.85× ATM Straddle benchmark.",
+    },
+    relatedToolHref: "/tools/expected-move-calculator/",
+    relatedToolLabel: {
+      "zh-hk": "開啟期權業績預期波動區間（Expected Move）計算機",
+      en: "Launch Options Expected Move Calculator",
+    },
+    sections: [
+      {
+        heading: {
+          "zh-hk": "1. IV 1σ 與 2σ 預期波動公式實算",
+          en: "1. Calculating 1σ and 2σ Expected Move from Implied Volatility",
+        },
+        paragraphs: {
+          "zh-hk": [
+            "美股業績公布前，期權鏈價格已隱含了市場對股價跳空波動的集體定價。標準年化引申波幅（IV）轉換為特定到期日（DTE）的 1 個標準差預期波動公式為：EM(1σ) ＝ 現價 S ×（IV ÷ 100）× √（DTE ÷ 365）。",
+            "舉例：某美股業績前現價 S ＝ USD $150.00（約 HK$1,170），距離本周五到期尚餘 DTE ＝ 5 天，該到期日等價期權的引申波幅為 IV ＝ 72%。代入公式：EM(1σ) ＝ 150 × 0.72 × √(5 ÷ 365) ＝ 108 × 0.11704 ≈ USD $12.64（約 ±8.43%）。",
+            "據此可得兩個客觀統計區間：±1σ 區間（常態分佈約 68.3% 覆蓋率）為 USD $137.36 至 USD $162.64；±2σ 區間（約 95.4% 覆蓋率，即 ±USD $25.28 或 ±16.85%）為 USD $124.72 至 USD $175.28。",
+          ],
+          en: [
+            "Ahead of an earnings release, live option prices embed the market's collective forecast of post-announcement volatility. Converting annualized Implied Volatility (IV) into a 1-standard-deviation move for a specific expiration (DTE) uses: EM(1σ) = Spot S × (IV ÷ 100) × √(DTE ÷ 365).",
+            "Worked example: suppose a US stock trades at S = USD $150.00 (≈ HK$1,170) with DTE = 5 days to expiration and front-week ATM IV = 72%. Substituting into the formula: EM(1σ) = 150 × 0.72 × √(5 ÷ 365) = 108 × 0.11704 ≈ USD $12.64 (±8.43%).",
+            "This produces two statistical reference bands: the ±1σ band (≈ 68.3% normal coverage) spans USD $137.36 to USD $162.64, while the ±2σ band (≈ 95.4% coverage, ±USD $25.28 or ±16.85%) spans USD $124.72 to USD $175.28.",
+          ],
+        },
+      },
+      {
+        heading: {
+          "zh-hk": "2. 為什麼造市商偏好 0.85× ATM Straddle 法則？",
+          en: "2. Why Market Makers Use the 0.85× ATM Straddle Rule",
+        },
+        paragraphs: {
+          "zh-hk": [
+            "實務上，業績前短期期權的波動高度集中於「業績公布當晚」，而非均勻分佈在 5 個交易日內，直接套用 √(DTE ÷ 365) 有時會受假日或盤後時間結構影響。因此機構造市商常直接讀取該業績到期日的「等價跨式組合（ATM Straddle ＝ ATM Call ＋ ATM Put）」權利金總和，再乘以 0.85 作為 1σ 預期波幅。",
+            "沿用上例：假設 USD $150 Call 報價 USD $7.60、USD $150 Put 報價 USD $7.30，ATM Straddle 總價為 USD $14.90（每張合約 100 股即 USD $1,490，約 HK$11,622）。按 0.85× 法則計算：USD $14.90 × 0.85 ＝ USD $12.67（±8.44%），與 IV 公式算出的 USD $12.64 幾乎吻合。",
+            "背後的機率數學來自半常態分佈期望值：對於標準差為 σ 的常態分佈，隨機變數絕對值的理論期望值為 E[|X|] ＝ σ × √(2 ÷ π) ≈ 0.7979σ。由於業績期權包含跳空尾端風險溢價與波幅偏斜，市場定價的 Straddle 往往略高於 0.80σ，實證經驗上以 0.85× Straddle 校準 1σ 最為貼近。",
+          ],
+          en: [
+            "Because earnings volatility concentrates into a single overnight event rather than diffusing evenly across calendar days, market makers frequently bypass DTE scaling and read the At-The-Money (ATM) Straddle (ATM Call + ATM Put) directly—applying a 0.85× multiplier to estimate the 1σ Expected Move.",
+            "Continuing the example above: if the USD $150 Call trades at USD $7.60 and the USD $150 Put trades at USD $7.30, the ATM Straddle costs USD $14.90 (USD $1,490 per 100-share contract, ≈ HK$11,622). Applying the 0.85× rule gives USD $14.90 × 0.85 = USD $12.67 (±8.44%), closely aligning with the USD $12.64 IV formula output.",
+            "The mathematical anchor is the half-normal expectation: for a normal distribution with standard deviation σ, E[|X|] = σ × √(2 ÷ π) ≈ 0.7979σ. Accounting for earnings jump-tail premium and skew, 0.85× of the ATM Straddle serves as an accurate institutional proxy for 1σ, while 1.0× (USD $135.10 to USD $164.90) marks the exact expiration breakeven of a long straddle.",
+          ],
+        },
+      },
+      {
+        heading: {
+          "zh-hk": "3. 比較「隱含預期波幅」與「歷史實際業績波幅」",
+          en: "3. Comparing Implied Expected Move Against Historical Earnings Moves",
+        },
+        paragraphs: {
+          "zh-hk": [
+            "單看一次的 Expected Move 只能知道「市場現在收多少保費」，更具統計參考價值的做法是回顧該公司過去 8 至 12 季業績公布翌日（開市或收市）的實際絕對漲跌幅中位數與平均值。",
+            "在多數成熟大盤股的歷史統計中，業績後實際波幅落在事前 ±1σ 區間內的比例往往接近甚至略高於 68%（反映賣方要求的事件風險溢價），但少數超預期季度亦可能出現突破 2σ 至 3σ 的肥尾跳空（Fat-Tail Gap）。因此分析任何期權結構時，皆應把 2σ 以外的極端跳空納入壓力測試。本文僅作期權定量教育，不構成任何交易建議。",
+          ],
+          en: [
+            "Expected Move tells you what the options market is pricing today, while comparing it against the stock's past 8–12 actual post-earnings moves reveals whether current event pricing is rich or compressed relative to history.",
+            "Historically across large-cap equities, realized post-earnings moves frequently finish inside the pre-earnings ±1σ band roughly 68% or more of the time due to event risk premia—yet occasional surprise quarters produce fat-tail gaps beyond 2σ or 3σ. Always stress-test tail gaps beyond 2σ before evaluating any structure. This guide is strictly educational and not investment advice.",
+          ],
+        },
+      },
+    ],
+    faqs: {
+      "zh-hk": [
+        {
+          q: "ATM Straddle 1.0× 和 0.85× 的分別是什麼？",
+          a: "1.0× ATM Straddle（Call ＋ Put 總權利金）代表買入等價跨式組合在到期時的精確打和距離；而 0.85× ATM Straddle 則是造市商估算 1 個標準差（1σ，約 68.3% 統計區間）的常用校準係數。",
+        },
+        {
+          q: "為什麼業績前一天 Expected Move 很大，業績後股價微升反而期權虧損？",
+          a: "這是典型的業績後引申波幅坍塌（IV Crush）。業績前高企的 IV 在消息明朗後迅速回落，若實際股價變動幅度小於事前市場已計入的 Expected Move，Vega 損失往往會抵銷甚至超過 Delta 盈利。",
+        },
+        {
+          q: "Expected Move 能夠預測業績後股價會向上還是向下嗎？",
+          a: "不能。Expected Move 是對稱的「波動幅度」衡量指標，只反映市場預期股價可能偏離現價多遠，並不包含任何方向性預測。",
+        },
+      ],
+      en: [
+        {
+          q: "What is the difference between 1.0× and 0.85× of the ATM Straddle?",
+          a: "1.0× the ATM Straddle (Call + Put premium) is the exact expiration breakeven distance for a long straddle, whereas 0.85× is the market-maker benchmark used to estimate the 1-standard-deviation (1σ, ≈ 68.3%) Expected Move.",
+        },
+        {
+          q: "Why can a long option lose money even when the stock moves in the right direction after earnings?",
+          a: "Due to post-earnings IV Crush. Implied volatility collapses as soon as earnings uncertainty clears; if the actual stock move is smaller than the priced-in Expected Move, Vega contraction can outweigh Delta gains.",
+        },
+        {
+          q: "Does Expected Move predict whether a stock will gap up or down?",
+          a: "No. Expected Move is strictly direction-neutral—it quantifies the magnitude of the implied price swing, not its direction.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "rsi-200ma-zscore-screening-framework",
+    category: { "zh-hk": "均值回歸 / 量化", en: "Mean Reversion / Quant" },
+    readMinutes: 6,
+    title: {
+      "zh-hk": "14 日 RSI、200 天移動平均線與 2 年對數 Z-Score：三維客觀選股篩選框架",
+      en: "14-Day RSI, 200-Day Moving Average & 2Y Log Z-Score: A 3D Objective Screening Framework",
+    },
+    description: {
+      "zh-hk":
+        "剖析為何單一技術指標容易產生假訊號，並示範如何結合 14 日 Wilder RSI、200 天線乖離率（Dist. 200MA）與 2 年對數線性回歸 Z-Score 及 R²，建立多維度客觀量化篩選流程。",
+      en: "Learn why single indicators create noisy signals and how combining 14-day Wilder RSI, 200-day SMA distance, and 2-year log-linear regression Z-Score & R² builds an objective multi-horizon screen.",
+    },
+    relatedToolHref: "/rankings/",
+    relatedToolLabel: {
+      "zh-hk": "查看每日量化多維排行榜（RSI / 200MA / Z-Score）",
+      en: "Explore Daily Multi-Factor Quant Rankings",
+    },
+    sections: [
+      {
+        heading: {
+          "zh-hk": "1. 三個互補的時間維度：短線動能、長線結構與統計回歸",
+          en: "1. Three Complementary Horizons: Short Momentum, Regime & Statistical Fit",
+        },
+        paragraphs: {
+          "zh-hk": [
+            "依賴單一指標篩選股票常面臨「維度盲區」：只看 RSI 容易在下跌趨勢中反覆觸及超賣；只看 200 天線無法判斷當前價格相對自身歷史波幅是否極端。將三個數學定義獨立的指標組合，可以同時覆蓋短、中、長三個視角：",
+            "（1）14 日 Wilder RSI（短期動能）：採用威爾德平滑移動平均（α ＝ 1 ÷ 14）計算漲跌幅相對強度，數值界乎 0 至 100，統計上常以 30 以下視為短期動能極度偏弱、70 以上視為短期動能偏熱。（2）200 天簡單移動平均線乖離率（Dist. 200MA ＝ (收市價 − SMA200) ÷ SMA200 × 100%）：用來界定標的處於長期均線上方還是下方。（3）2 年對數線性回歸 Z-Score 與 R²：衡量最新收市價偏離過去約 504 個交易日對數趨勢中軸多少個標準差，以及該趨勢的線性穩定度。",
+          ],
+          en: [
+            "Relying on a single indicator creates blind spots: RSI alone triggers repeated oversold readings inside structural downtrends, while a moving average alone ignores each stock's unique volatility scale. Combining three mathematically distinct metrics spans short-, medium-, and long-term structure:",
+            "(1) 14-day Wilder RSI (short-term momentum) uses Wilder's smoothed moving average (α = 1 ÷ 14) on a 0–100 scale, with < 30 and > 70 marking short-term statistical extremes. (2) Distance from 200-day SMA ((Close − SMA200) ÷ SMA200 × 100%) benchmarks long-term price regime. (3) 2-year Log-Linear Regression Z-Score & R² measures how many residual standard deviations price sits from its ~504-day compound trend line alongside trend discipline.",
+          ],
+        },
+      },
+      {
+        heading: {
+          "zh-hk": "2. 實例對比：為何同樣「低 RSI + 負 Z-Score」統計含義截然不同？",
+          en: "2. Worked Comparison: Same Low RSI & Z-Score, Different Regimes",
+        },
+        paragraphs: {
+          "zh-hk": [
+            "假設在每日量化排行榜中同時篩出兩隻現價約 USD $184.00（約 HK$1,435）的股票，其短期 RSI 與 2 年 Z-Score 表面極為接近，但三維參數揭示出完全不同的統計背景：",
+            "股票 A：14 日 RSI ＝ 28.4、200 天線為 USD $196.80（Dist. 200MA ＝ -6.5%）、2 年 Z-Score ＝ -1.75（約第 4 百分位）、R² ＝ 0.86、通道年化斜率為 +14.0%。這組數據在統計上呈現「長期上升趨勢紀律強（高 R²、正斜率），但短期回調至通道下軌與輕微低於 200MA」。",
+            "股票 B：14 日 RSI ＝ 26.0、200 天線為 USD $255.56（Dist. 200MA ＝ -28.0%）、2 年 Z-Score ＝ -1.90、R² ＝ 0.78、通道年化斜率為 -18.0%。儘管 RSI 與 Z-Score 同樣處於低位，但負年化斜率加上深跌低於 200 天線 28%，在統計分類上屬於持續下行通道而非上升趨勢內的均值回調。",
+          ],
+          en: [
+            "Suppose a daily quant screen surfaces two stocks both trading near USD $184.00 (≈ HK$1,435) with nearly identical low RSI and negative Z-Score readings, yet sharply different structural profiles:",
+            "Stock A shows 14-day RSI = 28.4, 200-day SMA = USD $196.80 (Dist. 200MA = -6.5%), 2Y Z-Score = -1.75 (≈ 4th percentile), R² = 0.86, and an Annualized Slope of +14.0%. Statistically, this reflects a disciplined upward channel experiencing a short-term pullback near its lower band.",
+            "Stock B shows 14-day RSI = 26.0, 200-day SMA = USD $255.56 (Dist. 200MA = -28.0%), 2Y Z-Score = -1.90, R² = 0.78, and an Annualized Slope of -18.0%. Despite similar RSI and Z-Score readings, the negative slope and deep 28% deficit below the 200MA classify it as an ongoing downward regime rather than a pullback inside an uptrend.",
+          ],
+        },
+      },
+      {
+        heading: {
+          "zh-hk": "3. 客觀篩選的四步標準化檢視清單",
+          en: "3. Four-Step Objective Quantitative Screening Checklist",
+        },
+        paragraphs: {
+          "zh-hk": [
+            "運用 InvestLab 每日排行榜與偏離度篩選器時，可按固定次序作客觀篩查：（1）先看 2 年 Z-Score 與百分位，找出處於歷史分佈兩端（如 ≤ -1.28 或 ≥ +1.28）的異常波動標的；（2）核對 R² 與年化斜率方向，區分穩定上升通道、橫盤震盪與下行趨勢；（3）檢視 200MA 乖離率，判斷中長線均線支撐或阻力距離；（4）最後參考 14 日 RSI 觀察短期動能是否已出現極端拉伸。",
+            "需要強調的是，所有技術與統計指標均基於歷史收市價計算，無法預知突發業績暴雷、監管變化或宏觀衝擊，僅適合作為客觀研究篩選起點，並不構成任何買入或賣出建議。",
+          ],
+          en: [
+            "When reviewing InvestLab's daily rankings and Z-Score screener, apply a consistent four-step filter: (1) Scan 2Y Z-Score and percentile to isolate statistical outliers (such as ≤ -1.28 or ≥ +1.28); (2) Check R² and annualized slope direction to separate disciplined uptrends from sideways chop or downtrends; (3) Inspect Dist. 200MA to gauge long-term regime position; and (4) Reference 14-day RSI for short-term momentum stretch.",
+            "Because every statistical indicator is derived from historical prices, it cannot anticipate earnings shocks, regulatory shifts, or macro surprises. Use this framework strictly as an objective research filter—not as buy or sell advice.",
+          ],
+        },
+      },
+    ],
+    faqs: {
+      "zh-hk": [
+        {
+          q: "為什麼採用 14 日 Wilder RSI 而不是簡單移動平均 RSI？",
+          a: "J. Welles Wilder 原始定義的 RSI 使用指數型平滑（Wilder Smoothing，α = 1/14），對最新價格變化的反應更平滑且不會因 14 天前的舊極端值突然移出視窗而產生跳變，亦是全球機構圖表與量化平台的標準口徑。",
+        },
+        {
+          q: "200 天線乖離率（Dist. 200MA）與 2 年 Z-Score 有什麼本質分別？",
+          a: "Dist. 200MA 是以百分比衡量現價距離 200 日均線的幅度，但高波幅科技股與低波幅公用股的「10% 乖離」統計意義完全不同；2 年 Z-Score 則已除以各股自身的殘差標準差，將不同波幅的股票標準化至同一機率尺度上比較。",
+        },
+        {
+          q: "R² 數值多高才算趨勢紀律較強？",
+          a: "R² 介乎 0 至 1 之間。一般統計觀察中，R² ≥ 0.70 代表過去 2 年對數價格與線性趨勢線的擬合度較高；若 R² 低於 0.30，則代表走勢高度震盪或經歷劇烈轉向，回歸通道中軸的參考價值會顯著下降。",
+        },
+      ],
+      en: [
+        {
+          q: "Why use 14-day Wilder RSI instead of a simple moving average RSI?",
+          a: "Wilder's original RSI formula applies exponential-style smoothing (α = 1/14), eliminating artificial drop-off jumps when an old 14-day-ago outlier exits the window, and matches the standard calculation across institutional charting platforms.",
+        },
+        {
+          q: "How does 200-day SMA distance differ from a 2-year Z-Score?",
+          a: "Dist. 200MA is a raw percentage gap, so a 10% deviation means very different things for a low-volatility utility versus a high-beta semiconductor stock. A 2-year Z-Score divides by each stock's own residual standard deviation, normalizing all tickers onto one statistical probability scale.",
+        },
+        {
+          q: "What R² level indicates a disciplined regression channel?",
+          a: "R² ranges from 0 to 1. Values of 0.70 or higher indicate that historical log prices tracked the regression trend closely over the 2-year window, whereas values below 0.30 reflect choppy or regime-shifting action where the channel midline carries less statistical weight.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "option-theta-decay-30-to-45-dte-guide",
+    category: { "zh-hk": "期權定價與希臘字母", en: "Option Pricing & Greeks" },
+    readMinutes: 6,
+    title: {
+      "zh-hk": "期權時間值衰減（Theta Decay）數學解析：為何最後 30–45 天加速流失？",
+      en: "Option Theta Decay Math Explained: Why Time Value Accelerates at 30–45 DTE",
+    },
+    description: {
+      "zh-hk":
+        "從 Black-Scholes 的 √T 平方根法則出發，用 USD $100（約 HK$780）等價期權在 90、45、30 及 7 DTE 的精確數值表，拆解非線性 Theta 加速效應、ATM 與 OTM 衰減差異及 Gamma 風險權衡。",
+      en: "Explore the Black-Scholes √T square-root law with exact 90-, 45-, 30-, and 7-DTE calculations on a USD $100 (≈ HK$780) ATM option—covering non-linear Theta acceleration, OTM vs. ATM decay, and Gamma risk.",
+    },
+    relatedToolHref: "/tools/black-scholes-greeks/",
+    relatedToolLabel: {
+      "zh-hk": "開啟 Black-Scholes 希臘字母與時間值衰減計算機",
+      en: "Launch Black-Scholes & Theta Decay Calculator",
+    },
+    sections: [
+      {
+        heading: {
+          "zh-hk": "1. 時間值的平方根法則（√T）與非線性衰減原理",
+          en: "1. The Square-Root-of-Time Law (√T) Behind Non-Linear Decay",
+        },
+        paragraphs: {
+          "zh-hk": [
+            "許多期權初學者誤以為 90 天到期的期權，每天流失的時間值是均等的（即每日 1/90）。但在 Black-Scholes 定價模型下，等價期權（ATM）的外在時間值（Extrinsic Value）近似與剩餘時間的平方根成正比：V_ATM ≈ 0.4 × S × σ × √(DTE ÷ 365)。",
+            "對時間求導數後，每日時間值損耗 Theta 與 1 ÷ (2√T) 成正比。這條微積分關係直接決定了時間值衰減是一條向下彎曲的加速曲線：當剩餘時間減半（例如由 90 天過到 45 天），等價期權僅流失約 1 − 1/√2 ≈ 29.3% 的時間值；餘下高達 70.7% 的時間值全部集中在最後 45 天內蒸發。",
+          ],
+          en: [
+            "A common misconception is that a 90-day option loses 1/90th of its time value each day. Under Black-Scholes pricing, an At-The-Money (ATM) option's extrinsic value scales closely with the square root of time remaining: V_ATM ≈ 0.4 × S × σ × √(DTE ÷ 365).",
+            "Differentiating with respect to time shows that daily ATM Theta scales inversely with 2√T. As a result, cutting time in half—from 90 DTE down to 45 DTE—erodes only 1 − 1/√2 ≈ 29.3% of extrinsic value, leaving 70.7% of total time value to decay during the final 45 days.",
+          ],
+        },
+      },
+      {
+        heading: {
+          "zh-hk": "2. 90 / 45 / 30 / 7 DTE 精確數值演變表",
+          en: "2. Exact 90 / 45 / 30 / 7 DTE Numerical Progression",
+        },
+        paragraphs: {
+          "zh-hk": [
+            "以一隻現價 S ＝ USD $100.00（約 HK$780）、行使價 K ＝ USD $100.00 的等價期權為例，假設引申波幅固定在 IV ＝ 30%（0.30），並忽略微小利率影響（每張合約代表 100 股）：",
+            "• 90 DTE：√(90 ÷ 365) ＝ 0.4966，理論時間值約 USD $5.96（每張合約 USD $596，約 HK$4,649），每日 Theta 約 -USD $0.033（每張合約每日損耗約 USD $3.30，約 HK$25.7）。\n• 45 DTE：√(45 ÷ 365) ＝ 0.3511，理論時間值約 USD $4.21（每張 USD $421，約 HK$3,284），每日 Theta 加快至約 -USD $0.047（每張每日 USD $4.70）。\n• 30 DTE：√(30 ÷ 365) ＝ 0.2867，理論時間值約 USD $3.44（每張 USD $344，約 HK$2,683），每日 Theta 進一步升至約 -USD $0.057（每張每日 USD $5.70）。\n• 7 DTE：√(7 ÷ 365) ＝ 0.1385，理論時間值急降至約 USD $1.66（每張 USD $166，約 HK$1,295），每日 Theta 飆升至約 -USD $0.119（每張每日 USD $11.90，約 HK$92.8）——衰減速度已達 90 DTE 時的約 3.6 倍。",
+          ],
+          en: [
+            "Consider an At-The-Money option with Spot S = USD $100.00 (≈ HK$780), Strike K = USD $100.00, and constant Implied Volatility IV = 30% (ignoring minor interest-rate drift, 100 shares per contract):",
+            "• 90 DTE: √(90 ÷ 365) = 0.4966 → Extrinsic value ≈ USD $5.96 (USD $596/contract, ≈ HK$4,649); daily Theta ≈ -USD $0.033 (-USD $3.30/contract/day, ≈ HK$25.7).\n• 45 DTE: √(45 ÷ 365) = 0.3511 → Extrinsic ≈ USD $4.21 (USD $421/contract, ≈ HK$3,284); daily Theta accelerates to ≈ -USD $0.047 (-USD $4.70/contract/day).\n• 30 DTE: √(30 ÷ 365) = 0.2867 → Extrinsic ≈ USD $3.44 (USD $344/contract, ≈ HK$2,683); daily Theta reaches ≈ -USD $0.057 (-USD $5.70/contract/day).\n• 7 DTE: √(7 ÷ 365) = 0.1385 → Extrinsic drops to ≈ USD $1.66 (USD $166/contract, ≈ HK$1,295); daily Theta surges to ≈ -USD $0.119 (-USD $11.90/contract/day, ≈ HK$92.8)—roughly 3.6× the daily decay rate at 90 DTE.",
+          ],
+        },
+      },
+      {
+        heading: {
+          "zh-hk": "3. 為什麼 30–45 DTE 成為 Theta 與 Gamma 風險的經典平衡帶？",
+          en: "3. Why 30–45 DTE Balances Theta Acceleration Against Gamma Risk",
+        },
+        paragraphs: {
+          "zh-hk": [
+            "雖然 7 DTE 甚至 1 DTE 的每日 Theta 數字最驚人，但同時伴隨急劇放大的「Gamma 風險（Delta 劇烈跳變）」。在最後一周，正股僅僅 2% 的波動便可能令等價合約的 Delta 由 0.50 瞬間跳向 0.85 或跌向 0.15，令賣方承受高度不對稱的價差衝擊。",
+            "此外，不同價位（Moneyness）的衰減曲線並不相同：價外期權（OTM）若在最後 14 天仍遠離行使價，其外在值往往已提前耗盡，最後幾天 Theta 反而趨近於零；唯有 ATM 附近合約在到期前一周出現最陡峭的垂直衰減。這正是量化期權研究常將 30–45 DTE 視為觀察 Theta 效率與 Gamma 穩定度平衡區間的原因。本文純屬期權定價數學教學，不構成任何買賣建議。",
+          ],
+          en: [
+            "While 7-DTE and 1-DTE options carry the highest nominal daily Theta, they also expose positions to explosive Gamma risk: a modest 2% move in the underlying during expiration week can whip an ATM option's Delta from 0.50 to 0.85 or 0.15 within hours.",
+            "Decay profiles also vary across moneyness. Deep out-of-the-money (OTM) options bleed most of their extrinsic value earlier and flatten near zero in the final days if the stock stays far away, whereas ATM options experience maximum cliff-edge decay into expiration. Consequently, quantitative options literature frequently highlights 30–45 DTE as a structural balance zone between accelerating Theta and manageable Gamma. This guide is strictly educational and not financial advice.",
+          ],
+        },
+      },
+    ],
+    faqs: {
+      "zh-hk": [
+        {
+          q: "星期六、日休市期間，期權還會扣除 Theta 時間值嗎？",
+          a: "數學上 Theta 按日曆天（365 天）計算，但市場造市商不會等到星期一開市才一次過扣減兩天時間值，而通常已在星期四下午至星期五期間逐步將周末效應反映在引申波幅與報價內。",
+        },
+        {
+          q: "價內期權（ITM）的 Theta 會比等價期權（ATM）大嗎？",
+          a: "一般不會。期權價格由內在值（Intrinsic Value）與外在時間值（Extrinsic Value）組成，Theta 只侵蝕外在時間值。等價期權的外在時間值最高，因此同一到期日下 ATM 的 Theta 絕對值通常最大。",
+        },
+        {
+          q: "引申波幅（IV）高低會影響 Theta 衰減金額嗎？",
+          a: "會。根據近似公式 V_ATM ≈ 0.4 × S × σ × √T，IV 越高代表期權內含的時間值越大，因此每日以美元計價的 Theta 衰減絕對額亦會按比例放大。",
+        },
+      ],
+      en: [
+        {
+          q: "Does option Theta decay over weekends when markets are closed?",
+          a: "Theta is measured in calendar days (365-day year), but market makers typically price weekend time decay gradually into option quotes between Thursday afternoon and Friday rather than dropping prices abruptly at Monday's open.",
+        },
+        {
+          q: "Do In-The-Money (ITM) options have higher Theta than At-The-Money (ATM) options?",
+          a: "No. Theta erodes only extrinsic (time) value, not intrinsic value. Because ATM options hold the highest extrinsic value for a given expiration, they carry the largest absolute Theta.",
+        },
+        {
+          q: "Does higher Implied Volatility increase daily Theta decay?",
+          a: "Yes. Because extrinsic value scales with volatility (V_ATM ≈ 0.4 × S × σ × √T), higher-IV options embed more time value and therefore experience larger dollar-per-day Theta erosion.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "inflation-real-purchasing-power-compounding",
+    category: { "zh-hk": "長線複利與理財", en: "Compounding & Wealth" },
+    readMinutes: 6,
+    title: {
+      "zh-hk": "通脹如何蠶食 20–30 年月供複利？2.5% 與 3% 通脹下的實質購買力真相",
+      en: "How 2.5%–3% Inflation Erodes 20–30 Year DCA Compounding: Real Purchasing Power Math",
+    },
+    description: {
+      "zh-hk":
+        "以每月定期定額 USD $1,000（約 HK$7,800）持續 30 年為例，對比帳面名義財富 USD $122 萬與扣除 2.5% 及 3.0% 通脹後的今日實質購買力，並示範通脹掛鈎月供策略如何守住退休目標。",
+      en: "See how a 30-year USD $1,000/month (≈ HK$7,800) DCA plan reaching USD $1.22M nominally shrinks under 2.5% and 3.0% inflation—and how inflation-indexed contributions protect real retirement targets.",
+    },
+    relatedToolHref: "/tools/compound-interest-calculator/",
+    relatedToolLabel: {
+      "zh-hk": "開啟複利與通脹實質購買力計算機",
+      en: "Launch Compound Interest & Real Purchasing Power Calculator",
+    },
+    sections: [
+      {
+        heading: {
+          "zh-hk": "1. 名義財富幻覺：為什麼 30 年後的百萬美元買不到今天的百萬生活？",
+          en: "1. The Nominal Wealth Illusion in 30-Year Retirement Projections",
+        },
+        paragraphs: {
+          "zh-hk": [
+            "規劃 20 至 30 年的退休或財務目標時，最常見的量化盲點是把未來的「名義終值（Nominal Balance）」直接套用在今天的物價水平上。即使每年通脹率看似溫和（2.5% 至 3.0%），在複利效應下物價指數同樣呈指數級上升。",
+            "具體而言，在 2.5% 年通脹下，30 年後物價水準會膨脹至今天的 (1.025)^30 ≈ 2.098 倍；在 3.0% 年通脹下，更會膨脹至 (1.030)^30 ≈ 2.427 倍。換言之，30 年後每一元名義貨幣的實質購買力，僅相當於今天的約 USD $0.41 至 USD $0.48。",
+          ],
+          en: [
+            "The most common modeling mistake in 20–30 year retirement planning is comparing future nominal balances against today's cost of living. Even moderate 2.5%–3.0% annual inflation compounds exponentially against your purchasing power.",
+            "Over 30 years, 2.5% annual inflation multiplies the price level by (1.025)^30 ≈ 2.098×, while 3.0% annual inflation multiplies it by (1.030)^30 ≈ 2.427×. That means each nominal dollar 30 years from now buys only USD $0.41 to USD $0.48 worth of today's goods and services.",
+          ],
+        },
+      },
+      {
+        heading: {
+          "zh-hk": "2. 30 年月供 USD $1,000（約 HK$7,800）實算：帳面 vs 實質購買力",
+          en: "2. 30-Year USD $1,000/Month (≈ HK$7,800) DCA: Nominal vs. Real Purchasing Power",
+        },
+        paragraphs: {
+          "zh-hk": [
+            "假設由 USD $0 起步，每月固定定期定額投入 USD $1,000（約 HK$7,800），持續 30 年（360 個月，累計投入本金 USD $360,000，約 HK$2,808,000），假設年化名義回報率為 7.0%（按月複利）。30 年後帳面名義總資產可達約 USD $1,219,970（約 HK$9,515,800）。",
+            "然而，將這筆 USD $1,219,970 折算回「今日購買力」後，數字會出現顯著落差：\n• 在 2.5% 年通脹下：USD $1,219,970 ÷ 2.0976 ≈ USD $581,600（約 HK$4,536,500），帳面購買力被通脹侵蝕 52.3%。\n• 在 3.0% 年通脹下：USD $1,219,970 ÷ 2.4273 ≈ USD $502,600（約 HK$3,920,300），帳面購買力被通脹侵蝕 58.8%。",
+            "這解釋了為何以 3.0% 通脹計算時，7.0% 名義回報對應的費雪實質年化回報率僅為 (1.07 ÷ 1.03) − 1 ≈ 3.88%，規劃時必須以實質購買力作為退休生活費的計算基準。",
+          ],
+          en: [
+            "Suppose you start at USD $0 and invest a fixed USD $1,000 (≈ HK$7,800) every month for 30 years (360 months; USD $360,000 or ≈ HK$2,808,000 total contributed) at a 7.0% nominal return compounded monthly. The headline nominal balance reaches roughly USD $1,219,970 (≈ HK$9,515,800).",
+            "Deflating USD $1,219,970 back into today's purchasing power reveals a stark gap:\n• At 2.5% annual inflation: USD $1,219,970 ÷ 2.0976 ≈ USD $581,600 (≈ HK$4,536,500)—52.3% of nominal value erased.\n• At 3.0% annual inflation: USD $1,219,970 ÷ 2.4273 ≈ USD $502,600 (≈ HK$3,920,300)—58.8% of nominal value erased.",
+            "Under the Fisher Equation, a 7.0% nominal return with 3.0% inflation equals a real annualized return of just (1.07 ÷ 1.03) − 1 ≈ 3.88%—which is the rate that truly governs future living standards.",
+          ],
+        },
+      },
+      {
+        heading: {
+          "zh-hk": "3. 固定金額月供的隱藏陷阱與「隨通脹遞增月供」對策",
+          en: "3. The Hidden Drag of Flat DCA & Inflation-Indexed Contributions",
+        },
+        paragraphs: {
+          "zh-hk": [
+            "除了期末總值會被通脹折現，30 年維持「固定名義金額」月供還有另一個常被忽略的數學效應：在 3.0% 通脹下，第 30 年投入的 USD $1,000（約 HK$7,800），實質上只相當於今天的 USD $412（約 HK$3,214）——代表你在不知不覺間把每年的實質儲蓄率削減了一半以上。",
+            "因此，財務工程模型常建議將月供金額與通脹或薪資增長掛鈎（例如每年上調月供額 2.5%–3.0%），並在複利計算機中同時測試 2.0%、3.0% 及 4.0% 三組通脹敏感度情境，客觀檢視長期購買力缺口。本文純屬財務數學教育分享，不構成任何投資建議。",
+          ],
+          en: [
+            "Flat-dollar DCA carries a second hidden drag: under 3.0% annual inflation, a USD $1,000 (≈ HK$7,800) contribution made in Year 30 is worth only USD $412 (≈ HK$3,214) in today's purchasing power—quietly cutting your real savings effort by more than half over time.",
+            "Long-horizon financial models address this by indexing periodic contributions to inflation (for instance, stepping up monthly DCA by 2.5%–3.0% per year) and stress-testing 2.0%, 3.0%, and 4.0% inflation bands in a compound interest calculator. This guide is strictly educational and not financial advice.",
+          ],
+        },
+      },
+    ],
+    faqs: {
+      "zh-hk": [
+        {
+          q: "計算實質回報率時，可以直接用「名義回報率 − 通脹率」嗎？",
+          a: "在低通脹與低回報下兩者相減可作粗略心算，但嚴謹的複利計算應使用費雪方程式：(1 + 名義回報) ÷ (1 + 通脹率) − 1。例如 7.0% 名義回報配 3.0% 通脹，精確值為 3.88%，略低於直接相減的 4.00%。",
+        },
+        {
+          q: "香港長期通脹率一般應假設多少來做 20–30 年壓力測試？",
+          a: "香港過去數十年綜合消費物價指數（CPI）長期平均多落在約 2% 至 3% 區間，但醫療、教育與居住開支升幅往往高於整體 CPI。保守規劃一般會以 2.5% 作為基準、3.5%–4.0% 作為壓力測試上限。",
+        },
+        {
+          q: "為什麼把資金長期放在低於通脹率的活期存款會「越存越少」？",
+          a: "當存款名義年利率（例如 0.5%）低於年通脹率（例如 2.5%）時，實質回報率約為 -1.95%，代表帳面結餘雖微幅增加，但每年可換取的商品與服務卻在複利縮水。",
+        },
+      ],
+      en: [
+        {
+          q: "Can I simply subtract inflation from nominal return to get real return?",
+          a: "Subtraction is a quick mental approximation, but exact compounding uses the Fisher Equation: (1 + Nominal Rate) ÷ (1 + Inflation Rate) − 1. At 7.0% nominal return and 3.0% inflation, exact real return is 3.88% rather than 4.00%.",
+        },
+        {
+          q: "What inflation rate is reasonable for 20–30 year Hong Kong or USD financial stress tests?",
+          a: "Long-run headline CPI in both Hong Kong and the US has broadly averaged near 2%–3%, though healthcare and housing costs can outpace headline CPI. Modeling a 2.5%–3.0% base case alongside a 3.5%–4.0% stress case provides a disciplined margin of safety.",
+        },
+        {
+          q: "Why does holding cash below inflation erode wealth even though the balance never drops?",
+          a: "When cash earns 0.5% nominally while inflation runs at 2.5%, the real return is roughly -1.95% per year—your statement balance ticks up, yet its real purchasing power compounds downward every year.",
+        },
+      ],
+    },
   },
 ];
 

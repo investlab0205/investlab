@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PositionSizingCalculator } from "@/components/PositionSizingCalculator";
+import { RelatedResources } from "@/components/RelatedResources";
 import { WebAppSchema } from "@/components/WebAppSchema";
 import { Locale, siteConfig } from "@/config/site";
 import { getDict } from "@/lib/i18n";
@@ -48,9 +49,31 @@ export default async function PositionSizingPage({
   const { locale } = await params;
   const typedLocale = locale as Locale;
   const dict = getDict(typedLocale);
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: siteConfig.name,
+        item: `${siteConfig.url}/${typedLocale}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: dict.positionCalc.title,
+        item: `${siteConfig.url}/${typedLocale}/tools/position-sizing-calculator/`,
+      },
+    ],
+  };
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <WebAppSchema
         name={dict.positionCalc.title}
         description={dict.positionCalc.subtitle}
@@ -70,6 +93,7 @@ export default async function PositionSizingPage({
       </div>
 
       <PositionSizingCalculator locale={typedLocale} />
+      <RelatedResources locale={typedLocale} toolKey="position-sizing-calculator" />
     </div>
   );
 }
