@@ -14,11 +14,11 @@ export async function generateMetadata({
   const typedLocale = locale as Locale;
   const isZh = typedLocale === "zh-hk";
   const title = isZh
-    ? `10年線性回歸通道與均值回歸分析 (每日更新)｜144隻港美股 Z-Score | ${siteConfig.name}`
+    ? `10年線性回歸通道與均值回歸分析 (每日更新)｜199隻港美股 Z-Score | ${siteConfig.name}`
     : `10-Year Linear Regression Channel & Z-Score Analyzer (Free, Daily) | ${siteConfig.name}`;
   const description = isZh
-    ? "每日收市自動更新 144 隻恒指成份股及熱門美股 10 年真實日線對數回歸通道：每 10% 常態機率分位帶、Z-Score、R²、自訂起始日錨定與免費 CSV 上傳。"
-    : "Updated daily: free 10-year OLS log-linear regression channel for 144 HK HSI & US stocks with 10% probability deciles, live Z-Score, R², custom start date & CSV upload.";
+    ? "每日收市自動更新 199 隻恒指成份股及熱門美股／ETF 10 年真實日線對數回歸通道：每 10% 常態機率分位帶、Z-Score、R²、自訂起始日錨定與免費 CSV 上傳。"
+    : "Updated daily: free 10-year OLS log-linear regression channel for 199 HK HSI & US stocks/ETFs with 10% probability deciles, live Z-Score, R², custom start date & CSV upload.";
   const canonicalUrl = `${siteConfig.url}/${typedLocale}/tools/regression-channel/`;
 
   return {

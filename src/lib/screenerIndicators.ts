@@ -3,13 +3,19 @@ export interface TechnicalIndicators {
   high52w: number;
   low52w: number;
   drawdown52wPct: number;
+  distFrom52wLowPct: number;
+  ma50: number | null;
   ma200: number | null;
+  ma50VsMa200Pct: number | null;
   distFromMa200Pct: number | null;
   volatility1yPct: number | null;
   return1yPct: number | null;
 }
 
-const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
+const round2 = (n: number) => {
+  const res = Math.round((n + Number.EPSILON) * 100) / 100;
+  return res === 0 ? 0 : res;
+};
 
 /**
  * 14-day Wilder Relative Strength Index (0 - 100).
@@ -51,7 +57,8 @@ export function computeWilderRsi(
 }
 
 /**
- * 52-week (252 trading days) high, low, and drawdown percentage (<= 0).
+ * 52-week (252 trading days) high, low, drawdown from high (<= 0),
+ * and percentage distance above 52-week low (>= 0).
  */
 export function compute52WeekMetrics(
   closes: number[],
@@ -60,9 +67,10 @@ export function compute52WeekMetrics(
   high52w: number;
   low52w: number;
   drawdown52wPct: number;
+  distFrom52wLowPct: number;
 } {
   if (closes.length === 0) {
-    return { high52w: 0, low52w: 0, drawdown52wPct: 0 };
+    return { high52w: 0, low52w: 0, drawdown52wPct: 0, distFrom52wLowPct: 0 };
   }
   const slice = closes.slice(-Math.min(closes.length, window));
   let high52w = slice[0];
@@ -74,12 +82,32 @@ export function compute52WeekMetrics(
   const latest = slice[slice.length - 1];
   const rawDrawdown = high52w > 0 ? ((latest - high52w) / high52w) * 100 : 0;
   const drawdown52wPct = rawDrawdown >= 0 ? 0 : round2(rawDrawdown);
+  const rawDistLow = low52w > 0 ? ((latest - low52w) / low52w) * 100 : 0;
+  const distFrom52wLowPct = rawDistLow <= 0 ? 0 : round2(rawDistLow);
 
   return {
     high52w: round2(high52w),
     low52w: round2(low52w),
     drawdown52wPct,
+    distFrom52wLowPct,
   };
+}
+
+function computeRawSma(closes: number[], period: number): number | null {
+  if (period < 1 || closes.length < period) return null;
+  const slice = closes.slice(-period);
+  let sum = 0;
+  for (let i = 0; i < slice.length; i++) sum += slice[i];
+  return sum / period;
+}
+
+/**
+ * N-day Simple Moving Average (defaults to 50-day SMA).
+ * Returns null if fewer than `period` closes exist.
+ */
+export function computeSma(closes: number[], period = 50): number | null {
+  const ma = computeRawSma(closes, period);
+  return ma === null ? null : round2(ma);
 }
 
 /**
@@ -93,19 +121,47 @@ export function computeSmaDistance(
   ma200: number | null;
   distFromMa200Pct: number | null;
 } {
-  if (period < 1 || closes.length < period) {
+  const ma = computeRawSma(closes, period);
+  if (ma === null) {
     return { ma200: null, distFromMa200Pct: null };
   }
-  const slice = closes.slice(-period);
-  let sum = 0;
-  for (let i = 0; i < slice.length; i++) sum += slice[i];
-  const ma = sum / period;
-  const latest = slice[slice.length - 1];
+  const latest = closes[closes.length - 1];
   const distPct = ma > 0 ? ((latest - ma) / ma) * 100 : 0;
 
   return {
     ma200: round2(ma),
     distFromMa200Pct: round2(distPct),
+  };
+}
+
+/**
+ * 50-day vs 200-day Simple Moving Average Golden/Death Cross spread:
+ * ((ma50 - ma200) / ma200) * 100.
+ * Returns null spread when either MA is unavailable or ma200 <= 0.
+ */
+export function computeMaCrossSpread(
+  closes: number[],
+  shortPeriod = 50,
+  longPeriod = 200
+): {
+  ma50: number | null;
+  ma200: number | null;
+  ma50VsMa200Pct: number | null;
+} {
+  const rawShort = computeRawSma(closes, shortPeriod);
+  const rawLong = computeRawSma(closes, longPeriod);
+
+  const ma50 = rawShort === null ? null : round2(rawShort);
+  const ma200 = rawLong === null ? null : round2(rawLong);
+  const ma50VsMa200Pct =
+    rawShort !== null && rawLong !== null && rawLong > 0
+      ? round2(((rawShort - rawLong) / rawLong) * 100)
+      : null;
+
+  return {
+    ma50,
+    ma200,
+    ma50VsMa200Pct,
   };
 }
 
@@ -166,8 +222,10 @@ export function computeTechnicalIndicators(
 ): TechnicalIndicators {
   const valid = closes.filter((c) => Number.isFinite(c) && c > 0);
   const rsi14 = computeWilderRsi(valid, 14);
-  const { high52w, low52w, drawdown52wPct } = compute52WeekMetrics(valid, 252);
+  const { high52w, low52w, drawdown52wPct, distFrom52wLowPct } =
+    compute52WeekMetrics(valid, 252);
   const { ma200, distFromMa200Pct } = computeSmaDistance(valid, 200);
+  const { ma50, ma50VsMa200Pct } = computeMaCrossSpread(valid, 50, 200);
   const volatility1yPct = computeAnnualizedVolatilityPct(valid, 252);
   const return1yPct = computeReturnPct(valid, 252);
 
@@ -176,7 +234,10 @@ export function computeTechnicalIndicators(
     high52w,
     low52w,
     drawdown52wPct,
+    distFrom52wLowPct,
+    ma50,
     ma200,
+    ma50VsMa200Pct,
     distFromMa200Pct,
     volatility1yPct,
     return1yPct,

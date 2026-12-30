@@ -20,8 +20,8 @@ export async function generateMetadata({
     ? `${siteConfig.name} 免費美股港股定量工具箱 (2026)｜期權、股息稅、溝貨、10年回歸通道`
     : `${siteConfig.name} (Free, No Login) | Options, Dividend Tax, Regression & Stock Calculators`;
   const description = isZh
-    ? "免登入免費投資計算機：美股期權盈虧與價內機率、30% vs 15% 股息稅 FIRE、股票溝貨與止蝕倉位、每日更新 144 隻恒指及美股 10 年回歸通道與排行榜。"
-    : "Free quantitative investing calculators: Options Profit & Prob. ITM, 30% vs 15% Dividend Tax FIRE, Position Sizing, Expected Move & daily 144-stock 10Y regression rankings.";
+    ? "免登入免費投資計算機：美股期權盈虧與價內機率、30% vs 15% 股息稅 FIRE、股票溝貨與止蝕倉位、每日更新 199 隻恒指及美股 10 年回歸通道與排行榜。"
+    : "Free quantitative investing calculators: Options Profit & Prob. ITM, 30% vs 15% Dividend Tax FIRE, Position Sizing, Expected Move & daily 199-stock 10Y regression rankings.";
   const canonicalUrl = `${siteConfig.url}/${typedLocale}/`;
 
   return {

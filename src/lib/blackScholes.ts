@@ -53,17 +53,63 @@ export interface BlackScholesOutput {
   decayCurve: ThetaDecayPoint[];
 }
 
+export type ImpliedVolatilityFailureReason =
+  | "below_intrinsic"
+  | "above_upper_bound"
+  | "invalid_price";
+
+export interface ImpliedVolatilityInput {
+  optionType: "call" | "put";
+  marketPrice: number;
+  spotPrice: number;
+  strikePrice: number;
+  daysToExpiry: number;
+  riskFreeRatePct?: number;
+  dividendYieldPct?: number;
+}
+
+export interface ImpliedVolatilityResult {
+  impliedVolatilityPct: number | null;
+  converged: boolean;
+  reason?: ImpliedVolatilityFailureReason;
+  intrinsicFloor: number;
+  iterations: number;
+  greeks?: OptionGreeks;
+}
+
 const SQRT_2PI = Math.sqrt(2 * Math.PI);
 const normalPdf = (x: number) => Math.exp(-0.5 * x * x) / SQRT_2PI;
 const round4 = (n: number) => Math.round((n + Number.EPSILON) * 10000) / 10000;
 const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
+
+function bsPriceAndVega(
+  optionType: "call" | "put",
+  S: number,
+  K: number,
+  T: number,
+  r: number,
+  q: number,
+  sigma: number
+): { price: number; vega: number } {
+  const sqrtT = Math.sqrt(T);
+  const d1 = (Math.log(S / K) + (r - q + 0.5 * sigma * sigma) * T) / (sigma * sqrtT);
+  const d2 = d1 - sigma * sqrtT;
+  const discR = Math.exp(-r * T);
+  const discQ = Math.exp(-q * T);
+  const price =
+    optionType === "call"
+      ? Math.max(0, S * discQ * normalCdf(d1) - K * discR * normalCdf(d2))
+      : Math.max(0, K * discR * normalCdf(-d2) - S * discQ * normalCdf(-d1));
+  const vega = S * discQ * normalPdf(d1) * sqrtT;
+  return { price, vega };
+}
 
 export function calculateBlackScholes(input: BlackScholesInput): BlackScholesOutput {
   const S = Math.max(0.01, input.spotPrice);
   const K = Math.max(0.01, input.strikePrice);
   const dte = Math.max(0.5, input.daysToExpiry);
   const T = dte / 365;
-  const sigma = Math.max(0.005, input.impliedVolatilityPct / 100);
+  const sigma = Math.max(0.0001, input.impliedVolatilityPct / 100);
   const r = Math.max(0, input.riskFreeRatePct ?? ratesData.usRiskFreeRatePct) / 100;
   const q = Math.max(0, input.dividendYieldPct ?? 0) / 100;
 
@@ -160,5 +206,198 @@ export function calculateBlackScholes(input: BlackScholesInput): BlackScholesOut
       probItmPct: round2(nNegD2 * 100),
     },
     decayCurve,
+  };
+}
+
+/**
+ * Reverse Black-Scholes Implied Volatility solver using hybrid Newton-Raphson + Bisection
+ * on sigma in [0.0001, 5.0] (0.01% to 500% annualized IV).
+ */
+export function solveImpliedVolatility(
+  input: ImpliedVolatilityInput
+): ImpliedVolatilityResult {
+  const { optionType, marketPrice } = input;
+  const S = Math.max(0.01, Number.isFinite(input.spotPrice) ? input.spotPrice : 0);
+  const K = Math.max(0.01, Number.isFinite(input.strikePrice) ? input.strikePrice : 0);
+  const dte = Math.max(0.5, Number.isFinite(input.daysToExpiry) ? input.daysToExpiry : 0);
+  const T = dte / 365;
+  const rPct = Math.max(0, input.riskFreeRatePct ?? ratesData.usRiskFreeRatePct);
+  const qPct = Math.max(0, input.dividendYieldPct ?? 0);
+  const r = rPct / 100;
+  const q = qPct / 100;
+
+  const discR = Math.exp(-r * T);
+  const discQ = Math.exp(-q * T);
+  const lowerBound =
+    optionType === "call"
+      ? Math.max(0, S * discQ - K * discR)
+      : Math.max(0, K * discR - S * discQ);
+  const upperBound = optionType === "call" ? S * discQ : K * discR;
+  const intrinsicFloor = round2(lowerBound);
+
+  if (
+    !Number.isFinite(marketPrice) ||
+    marketPrice <= 0 ||
+    !Number.isFinite(input.spotPrice) ||
+    input.spotPrice <= 0 ||
+    !Number.isFinite(input.strikePrice) ||
+    input.strikePrice <= 0 ||
+    !Number.isFinite(input.daysToExpiry) ||
+    input.daysToExpiry <= 0
+  ) {
+    return {
+      impliedVolatilityPct: null,
+      converged: false,
+      reason: "invalid_price",
+      intrinsicFloor,
+      iterations: 0,
+    };
+  }
+
+  if (marketPrice <= lowerBound) {
+    return {
+      impliedVolatilityPct: null,
+      converged: false,
+      reason: "below_intrinsic",
+      intrinsicFloor,
+      iterations: 0,
+    };
+  }
+
+  if (marketPrice >= upperBound) {
+    return {
+      impliedVolatilityPct: null,
+      converged: false,
+      reason: "above_upper_bound",
+      intrinsicFloor,
+      iterations: 0,
+    };
+  }
+
+  const MIN_SIGMA = 0.0001;
+  const MAX_SIGMA = 5.0;
+  const PRICE_TOL = 1e-7;
+  const MAX_ITERATIONS = 100;
+
+  const lowEval = bsPriceAndVega(optionType, S, K, T, r, q, MIN_SIGMA);
+  if (marketPrice <= lowEval.price) {
+    if (Math.abs(marketPrice - lowEval.price) < 1e-6) {
+      const bs = calculateBlackScholes({
+        spotPrice: S,
+        strikePrice: K,
+        daysToExpiry: dte,
+        impliedVolatilityPct: MIN_SIGMA * 100,
+        riskFreeRatePct: rPct,
+        dividendYieldPct: qPct,
+      });
+      return {
+        impliedVolatilityPct: round2(MIN_SIGMA * 100),
+        converged: true,
+        intrinsicFloor,
+        iterations: 1,
+        greeks: optionType === "call" ? bs.call : bs.put,
+      };
+    }
+    return {
+      impliedVolatilityPct: null,
+      converged: false,
+      reason: "below_intrinsic",
+      intrinsicFloor,
+      iterations: 0,
+    };
+  }
+
+  const highEval = bsPriceAndVega(optionType, S, K, T, r, q, MAX_SIGMA);
+  if (marketPrice >= highEval.price) {
+    if (Math.abs(marketPrice - highEval.price) < 1e-6) {
+      const bs = calculateBlackScholes({
+        spotPrice: S,
+        strikePrice: K,
+        daysToExpiry: dte,
+        impliedVolatilityPct: MAX_SIGMA * 100,
+        riskFreeRatePct: rPct,
+        dividendYieldPct: qPct,
+      });
+      return {
+        impliedVolatilityPct: round2(MAX_SIGMA * 100),
+        converged: true,
+        intrinsicFloor,
+        iterations: 1,
+        greeks: optionType === "call" ? bs.call : bs.put,
+      };
+    }
+    return {
+      impliedVolatilityPct: null,
+      converged: false,
+      reason: "above_upper_bound",
+      intrinsicFloor,
+      iterations: 0,
+    };
+  }
+
+  let low = MIN_SIGMA;
+  let high = MAX_SIGMA;
+
+  // Brenner-Subrahmanyam ATM-style initial guess, clamped safely inside (low, high)
+  let sigma = Math.sqrt((2 * Math.PI) / T) * (marketPrice / S);
+  if (!Number.isFinite(sigma) || sigma <= low || sigma >= high) {
+    sigma = 0.3;
+  }
+
+  let iterations = 0;
+  let converged = false;
+
+  for (let i = 1; i <= MAX_ITERATIONS; i++) {
+    iterations = i;
+    const { price, vega } = bsPriceAndVega(optionType, S, K, T, r, q, sigma);
+    const diff = price - marketPrice;
+
+    if (Math.abs(diff) < PRICE_TOL) {
+      converged = true;
+      break;
+    }
+
+    if (diff > 0) {
+      high = sigma;
+    } else {
+      low = sigma;
+    }
+
+    const newtonStep = vega > 1e-12 ? sigma - diff / vega : Number.NaN;
+    if (Number.isFinite(newtonStep) && newtonStep > low && newtonStep < high) {
+      sigma = newtonStep;
+    } else {
+      sigma = 0.5 * (low + high);
+    }
+
+    if (high - low < 1e-10) {
+      const finalCheck = bsPriceAndVega(optionType, S, K, T, r, q, sigma);
+      if (Math.abs(finalCheck.price - marketPrice) < 1e-6) {
+        converged = true;
+      }
+      break;
+    }
+  }
+
+  if (!converged) {
+    const check = bsPriceAndVega(optionType, S, K, T, r, q, sigma);
+    converged = Math.abs(check.price - marketPrice) < 1e-6;
+  }
+
+  const bsOut = calculateBlackScholes({
+    spotPrice: S,
+    strikePrice: K,
+    daysToExpiry: dte,
+    impliedVolatilityPct: sigma * 100,
+    riskFreeRatePct: rPct,
+    dividendYieldPct: qPct,
+  });
+
+  return {
+    impliedVolatilityPct: round2(sigma * 100),
+    converged,
+    intrinsicFloor,
+    iterations,
+    greeks: optionType === "call" ? bsOut.call : bsOut.put,
   };
 }

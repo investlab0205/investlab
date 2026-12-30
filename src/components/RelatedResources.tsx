@@ -87,8 +87,8 @@ const TOOL_RESOURCES: Record<ToolResourceKey, ToolResourceMap> = {
       {
         href: "/screener/",
         label: {
-          "zh-hk": "144 隻港美股互動量化篩選器",
-          en: "144-Ticker Interactive Quant Screener",
+          "zh-hk": "199 隻港美股互動量化篩選器",
+          en: "199-Ticker Interactive Quant Screener",
         },
         note: {
           "zh-hk": "自訂排序 Z-Score、RSI、52 週回撤與波幅",
@@ -200,7 +200,7 @@ const TOOL_RESOURCES: Record<ToolResourceKey, ToolResourceMap> = {
         },
         note: {
           "zh-hk": "檢視港美股距離過去 52 週高點的回調幅度",
-          en: "Review trailing 52-week pullbacks across 144 tickers",
+          en: "Review trailing 52-week pullbacks across 199 tickers",
         },
       },
     ],
@@ -394,7 +394,7 @@ const TOOL_RESOURCES: Record<ToolResourceKey, ToolResourceMap> = {
         },
         note: {
           "zh-hk": "每日自動按 2 年對數回歸 Z-Score 由低至高排序",
-          en: "All 144 HK & US tickers ranked by 2Y Z-Score",
+          en: "All 199 HK & US tickers ranked by 2Y Z-Score",
         },
       },
       {
@@ -411,8 +411,8 @@ const TOOL_RESOURCES: Record<ToolResourceKey, ToolResourceMap> = {
       {
         href: "/screener/",
         label: {
-          "zh-hk": "144 隻港美股互動量化篩選器",
-          en: "144-Ticker Interactive Quant Screener",
+          "zh-hk": "199 隻港美股互動量化篩選器",
+          en: "199-Ticker Interactive Quant Screener",
         },
         note: {
           "zh-hk": "多指標對比 Z-Score、R²、200 天線與波幅",
@@ -627,8 +627,8 @@ const TOOL_RESOURCES: Record<ToolResourceKey, ToolResourceMap> = {
       {
         href: "/screener/",
         label: {
-          "zh-hk": "144 隻港美股互動量化篩選器",
-          en: "144-Ticker Interactive Quant Screener",
+          "zh-hk": "199 隻港美股互動量化篩選器",
+          en: "199-Ticker Interactive Quant Screener",
         },
         note: {
           "zh-hk": "即時查閱港美股 1 年回報、年化斜率與 R²",

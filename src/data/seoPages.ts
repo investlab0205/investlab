@@ -99,7 +99,7 @@ export const seoLandingPages: SeoLandingPage[] = [
     description: {
       "zh-hk":
         "每日自動更新 SPY、QQQ、NVDA、AAPL 與 2800.HK 10 年真實日線對數回歸通道：查看每 10% 常態分位、Z-Score、R² 及歷史觸軌回歸統計，免費免登入。",
-      en: "Updated daily: interactive 10-year log-linear regression channel for SPY, QQQ, NVDA & 144 HK/US stocks with 10% probability bands, live Z-Score & R². Free, no login.",
+      en: "Updated daily: interactive 10-year log-linear regression channel for SPY, QQQ, NVDA & 199 HK/US stocks with 10% probability bands, live Z-Score & R². Free, no login.",
     },
     h1: {
       "zh-hk": "SPY / QQQ 與熱門港美股：10 年對數回歸通道與均值回歸分析",
@@ -1167,6 +1167,326 @@ export const seoLandingPages: SeoLandingPage[] = [
         {
           q: "How should non-US investors factor withholding tax into their FIRE number?",
           a: "Always measure your monthly target against net after-tax cashflow. Testing 0% (HK local equities), 15% (Irish UCITS), or 30% (US-domiciled ETFs) in the calculator shows the exact portfolio size needed after tax drag.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "implied-volatility-calculator",
+    toolType: "greeks",
+    title: {
+      "zh-hk": "期權引伸波幅 (IV) 反推計算機 (2026 免費)｜輸入期權價即算 IV",
+      en: "Implied Volatility Calculator (Free, 2026) | Black-Scholes IV Solver",
+    },
+    description: {
+      "zh-hk":
+        "2026 免費免登入美股期權引伸波幅（IV）反推計算機：輸入 Call / Put 市場期權價（USD $）、現價、行使價與到期日數，以 Black-Scholes 混合數值法一秒算出年化 IV %、1天／1週預期波幅及完整希臘字母（USD $ / ≈ HK$）。",
+      en: "Free 2026 no-login Black-Scholes Implied Volatility (IV) solver: enter Call or Put market price (USD $), spot, strike & DTE to compute annualized IV %, 1-day/1-week expected move & full Greeks in USD $ & ≈ HK$.",
+    },
+    h1: {
+      "zh-hk": "美股期權引伸波幅（Implied Volatility, IV）反推計算機",
+      en: "Black-Scholes Implied Volatility (IV) Reverse Calculator & Greeks Solver",
+    },
+    intro: {
+      "zh-hk":
+        "引伸波幅（Implied Volatility, IV）代表期權市場報價中所隱含的未來年化價格波動率預期。透過下方「引伸波幅反推計算機（期權價 → IV %）」，只需輸入 Call 或 Put 的市場報價（USD $）、正股現價、行使價與剩餘天數，系統即採用混合牛頓—拉夫森（Newton-Raphson）與二分法精準求解年化 IV %，並同步換算合約總值（USD $ / ≈ HK$）、1 天及 1 週預期波幅與完整希臘字母。",
+      en: "Implied Volatility (IV) measures the market's annualized volatility expectation embedded directly in a live option price. Using the Reverse Implied Volatility Solver (Price → IV %) below, enter any Call or Put quote in USD $, spot price, strike, and days to expiry to solve exact Black-Scholes IV %, contract value (USD $ / ≈ HK$), 1-day and 1-week expected moves, and full option Greeks instantly.",
+    },
+    keyTakeaways: {
+      "zh-hk": [
+        "採用混合 Newton-Raphson 與二分法在 0.01% 至 500% IV 區間內高速求解，並自動檢查折現內在價值下限與無套利邊界。",
+        "例如輸入 USD $135 現價、USD $135 行使價、30 天到期與 USD $7.60（每張合約 USD $760.00 ≈ HK$5,958）Call 報價，即時反推出年化 IV 及對應 Delta、Gamma、Theta、Vega 與 Rho。",
+        "同步由求解後的 IV 自動推算 1 天（1D）與 1 週（7D）±1σ 統計預期波幅，免登入純本地瀏覽器即時運算。",
+      ],
+      en: [
+        "Uses a hybrid Newton-Raphson and bisection solver across 0.01%–500% IV with automatic no-arbitrage and discounted intrinsic-floor validation.",
+        "For example, entering a USD $7.60 per-share quote (USD $760.00 ≈ HK$5,958 per 100-share contract) on a 30-day USD $135 ATM Call instantly returns annualized IV alongside Delta, Gamma, Theta, Vega, and Rho.",
+        "Automatically derives 1-day and 1-week ±1σ statistical expected moves from the solved IV—100% free and login-free.",
+      ],
+    },
+    faqs: {
+      "zh-hk": [
+        {
+          q: "Black-Scholes 模型如何從市場期權價格反推出引伸波幅（IV）？",
+          a: "由於 Black-Scholes 定價公式無法以封閉解析式直接解出波動率 σ，數值計算機透過反覆代入不同的 σ 令理論期權價逼近輸入的市場報價；由於期權價格隨波動率嚴格單調遞增，結合牛頓切線法（利用 Vega 導數）與二分法可在極少迭代次數內保證收斂。",
+        },
+        {
+          q: "為何輸入某些價內（ITM）期權報價時會提示「低於理論內在價值下限」？",
+          a: "根據無套利定價原理，歐式 Call 的理論價格必不低於折現內在價值 max(0, S·e^(-qT) − K·e^(-rT))，Put 則不低於 max(0, K·e^(-rT) − S·e^(-qT))。若輸入的市場價等於或低於該下限（例如盤口買賣差價過寬或忘記填寫股息率），數學上便不存在任何正數 IV 對應。",
+        },
+        {
+          q: "反推出的年化 IV（%）如何用於觀察 1 天或 1 週的統計預期波幅？",
+          a: "年化 IV 代表一年期的 ±1σ 統計波動幅度。按日曆日換算時，1 天預期波幅約為「現價 × IV% × √(1/365)」，1 週預期波幅約為「現價 × IV% × √(7/365)」，本工具會在得出 IV 後自動同步顯示對應的 USD $（與 ≈ HK$）區間。",
+        },
+      ],
+      en: [
+        {
+          q: "How does a reverse Black-Scholes calculator solve for Implied Volatility from an option price?",
+          a: "Because the Black-Scholes equation has no closed-form inverse for volatility (σ), numerical solvers iteratively match the theoretical option price to your market quote. Because option price increases strictly with volatility, pairing Newton-Raphson steps (using Vega) with bisection guarantees rapid convergence.",
+        },
+        {
+          q: "Why does the solver warn when an option price is below its intrinsic floor?",
+          a: "Under no-arbitrage bounds, a Call cannot trade below its discounted intrinsic floor max(0, S·e^(-qT) − K·e^(-rT)) and a Put cannot trade below max(0, K·e^(-rT) − S·e^(-qT)). If a stale quote or omitted dividend yield places the entered price at or below that floor, no positive IV can satisfy the equation.",
+        },
+        {
+          q: "How does solved annualized IV translate into 1-day and 1-week expected moves?",
+          a: "Annualized IV represents a 1-year ±1σ statistical move. Scaling by the square root of time yields a 1-day expected move of Spot × IV% × √(1/365) and a 1-week expected move of Spot × IV% × √(7/365), both displayed automatically in USD $ and ≈ HK$.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "cspx-vs-voo-dividend-tax",
+    toolType: "dividend",
+    title: {
+      "zh-hk": "CSPX (15% 稅) vs VOO (30% 稅) 標普 500 股息稅計算機 (2026 免費・免登入)",
+      en: "CSPX vs VOO Dividend Tax Calculator (15% vs 30%) | Free, 2026",
+    },
+    description: {
+      "zh-hk":
+        "2026 免費免登入 CSPX vs VOO 標普 500 ETF 股息預扣稅對比計算機：精算香港及非美國投資者 15% 愛爾蘭 UCITS 與 30% 美股股息稅在 10–30 年 DRIP 複利下的累計稅額與實收資產差距（USD $ / ≈ HK$）。",
+      en: "Free 2026 no-login CSPX vs VOO dividend withholding tax calculator: compare 15% Irish UCITS (CSPX) vs 30% US ETF (VOO) S&P 500 tax drag, net yield & 10–30 year DRIP compounding in USD $ & ≈ HK$.",
+    },
+    h1: {
+      "zh-hk": "CSPX（15% 愛爾蘭 UCITS）vs VOO（30% 美股）標普 500 股息稅對比計算機",
+      en: "CSPX (15% Irish UCITS) vs. VOO (30% US ETF) S&P 500 Dividend Tax Calculator",
+    },
+    intro: {
+      "zh-hk":
+        "CSPX（愛爾蘭註冊累積型標普 500 UCITS ETF）與 VOO（美國註冊派息型標普 500 ETF）同樣追蹤 S&P 500 指數，但對非美國稅務居民而言存在核心稅務與結構差異：VOO 派息須預扣 30% 美國股息稅，而 CSPX 依據美愛稅務協定在基金層面僅預扣 15% 並自動再投資。使用下方計算機代入標普 500 約 1.3%–1.5% 股息率與不同年期，客觀對比兩者的長期稅務拖累與費用率權衡。",
+      en: "CSPX (Irish-domiciled accumulating S&P 500 UCITS ETF) and VOO (US-domiciled distributing S&P 500 ETF) track the same S&P 500 index, yet non-US investors face a 15% fund-level US dividend withholding rate in CSPX versus 30% on VOO distributions. Use the calculator below to compare 15% vs. 30% withholding tax across a 1.3%–1.5% S&P 500 yield over 10 to 30 years.",
+    },
+    keyTakeaways: {
+      "zh-hk": [
+        "假設 S&P 500 股息率為 1.4%，30% 預扣稅相當於每年約 0.42% 稅務拖累，而 15% 預扣稅為約 0.21%；扣除年度費用率差（CSPX 約 0.07% vs VOO 約 0.03%）後，淨年化優勢約 0.17%。",
+        "以 USD $100,000（≈ HK$780,000）起始本金加上每月供款 USD $1,000（≈ HK$7,800）試算 25 年，15% 與 30% 稅率累計少扣稅款可達數萬美元。",
+        "開啟 DRIP 模式並將稅率設為 15%，即可直接模擬累積型 ETF（CSPX / VUAA）內部自動股息再投資的數學效果（USD $ / ≈ HK$）。",
+      ],
+      en: [
+        "At a 1.4% S&P 500 dividend yield, 30% withholding creates ~0.42%/yr tax drag vs. ~0.21%/yr at 15%; even after factoring the ~0.04% expense-ratio spread (0.07% vs. 0.03%), the net annual drag difference is roughly 0.17%.",
+        "On a USD $100,000 (≈ HK$780,000) portfolio with USD $1,000/month (≈ HK$7,800) contributions over 25 years, cutting withholding tax from 30% to 15% compounds into tens of thousands of USD $ in cumulative savings.",
+        "Enabling DRIP at a 15% tax rate directly models the fund-level internal reinvestment mechanics of accumulating UCITS ETFs like CSPX in USD $ and ≈ HK$.",
+      ],
+    },
+    faqs: {
+      "zh-hk": [
+        {
+          q: "VOO 的年度費用率（0.03%）低於 CSPX（0.07%），加上股息稅後兩者年化成本差距如何計算？",
+          a: "將「年度費用率（TER）＋（股息率 × 預扣稅率）」相加即可客觀估算總年度拖累。在 1.4% 股息率下，VOO 約為 0.03% + (1.4% × 30%) = 0.45%；CSPX 約為 0.07% + (1.4% × 15%) = 0.28%，兩者相差約 0.17 個百分點。",
+        },
+        {
+          q: "除了 15% 股息稅之外，愛爾蘭註冊 CSPX 與美國註冊 VOO 在美國遺產稅（Estate Tax）規則上有何分別？",
+          a: "根據現行美國稅法，非美國居民直接持有的美國註冊資產（如 VOO）若超過 USD $60,000（≈ HK$468,000）免稅額，原則上屬於美國遺產稅徵收範圍；而愛爾蘭註冊 UCITS ETF（如 CSPX）屬非美國註冊證券（Non-US Situs），一般不納入美國聯邦遺產稅範圍。實際稅務處理應諮詢合資格稅務顧問。",
+        },
+        {
+          q: "CSPX 每股單價較高，是否有同樣 15% 預扣稅但單價較低的標普 500 UCITS 對照指標？",
+          a: "市場上亦存在追蹤同一 S&P 500 指數、同樣於愛爾蘭註冊且享 15% 預扣稅的較低單價累積型（如 VUAA）或派息型（如 VUSD）UCITS ETF，在純股息稅與複利試算模型上適用相同的 15% 預扣稅參數。",
+        },
+      ],
+      en: [
+        {
+          q: "VOO has a lower expense ratio (0.03%) than CSPX (0.07%)—how do you compare total annual drag?",
+          a: "Add Expense Ratio + (Dividend Yield × Withholding Tax Rate). At a 1.4% S&P 500 yield, VOO's combined annual drag is ~0.03% + 0.42% = 0.45%, whereas CSPX's is ~0.07% + 0.21% = 0.28%—a net difference of roughly 0.17% per year.",
+        },
+        {
+          q: "How do US estate tax situs rules differ between US-domiciled VOO and Irish-domiciled CSPX?",
+          a: "Under current US tax rules, US-domiciled ETFs such as VOO are generally considered US-situs assets subject to US estate tax above the USD $60,000 (≈ HK$468,000) non-resident exemption threshold, whereas Irish-domiciled UCITS ETFs like CSPX are non-US-situs securities. Investors should confirm specific obligations with a qualified tax advisor.",
+        },
+        {
+          q: "Does this 15% calculation also apply to other Irish S&P 500 UCITS ETFs like VUAA or VUSD?",
+          a: "Yes. Any Irish-domiciled physical S&P 500 UCITS ETF—whether accumulating (CSPX, VUAA) or distributing (VUSD)—faces the same 15% US-Ireland treaty withholding rate at the fund level.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "vwra-vs-vt-dividend-tax",
+    toolType: "dividend",
+    title: {
+      "zh-hk": "VWRA (15% 稅) vs VT (30% 稅) 全球股票 ETF 股息稅計算機 (2026 免費)",
+      en: "VWRA vs VT Dividend Tax Calculator (15% UCITS vs 30% US) | Free, 2026",
+    },
+    description: {
+      "zh-hk":
+        "2026 免費免登入 VWRA vs VT 全球股市 ETF 股息預扣稅對比試算：量化愛爾蘭 UCITS（VWRA 15% 美股稅）與美股 ETF（VT 30% 全數預扣）20–30 年稅務拖累與複利淨值差距（USD $ / ≈ HK$）。",
+      en: "Free 2026 no-login VWRA vs VT global ETF dividend tax calculator: compare Irish UCITS VWRA (15% US treaty rate) vs US-domiciled VT (30% flat withholding) over 10–30 years in USD $ & ≈ HK$.",
+    },
+    h1: {
+      "zh-hk": "VWRA（愛爾蘭 UCITS）vs VT（美國註冊）全球股市 ETF 股息稅計算機",
+      en: "VWRA (Irish UCITS) vs. VT (US ETF) Global Equity Dividend Tax Calculator",
+    },
+    intro: {
+      "zh-hk":
+        "全球分散型指數 ETF 中，VT（追蹤 FTSE Global All Cap）於美國註冊，向香港等非美國稅務居民派發的「全部股息」（不論來源是美國還是歐洲、日本企業）均統一預扣 30% 美國股息稅；而愛爾蘭註冊的 VWRA（追蹤 FTSE All-World）除享有美股部分 15% 協定稅率外，非美地區企業股息亦不會被額外徵收美國 30% 二級稅。在下方輸入本金與 1.8%–2.1% 全球股息率，即可量化長線複利差距。",
+      en: "Among all-world equity ETFs, US-domiciled VT withholds a flat 30% US tax on the entire distribution paid to non-treaty investors—even on dividends originating from non-US companies—whereas Irish-domiciled VWRA pays 15% on its US equity sleeve and avoids a second US withholding layer on international dividends. Model a 1.8%–2.1% global dividend yield below to compare cumulative tax drag in USD $ and ≈ HK$.",
+    },
+    keyTakeaways: {
+      "zh-hk": [
+        "以全球股市約 2.0% 股息率估算，VT 面對約 0.60%/年股息預扣稅拖累，而 VWRA 綜合一層預扣稅率一般落在約 12%–15%（約 0.24%–0.30%/年），兩者稅務差距明顯高於標普 500 ETF。",
+        "即使扣除兩者年度開支比率差距（VWRA 約 0.22% vs VT 約 0.07%，相差 0.15%），在 2.0% 股息率下 15% 稅率情景仍具備約 0.15%–0.20%/年淨稅後優勢。",
+        "以 USD $200,000（≈ HK$1,560,000）組合進行 20 年複利對比，可即時檢視累計少付稅額及期末資產淨值（USD $ / ≈ HK$）。",
+      ],
+      en: [
+        "At a ~2.0% global dividend yield, VT incurs roughly 0.60%/yr in US withholding drag versus roughly 0.24%–0.30%/yr effective Level-1 drag for VWRA—a wider tax gap than on lower-yielding US-only indices.",
+        "Even after subtracting the ~0.15% expense ratio gap (VWRA ~0.22% vs. VT ~0.07%), lower dividend withholding can still leave a net ~0.15%–0.20%/yr mathematical advantage at a 2% yield.",
+        "Test a USD $200,000 (≈ HK$1,560,000) portfolio over 20–30 years with DRIP enabled to compare net compounding in USD $ and ≈ HK$.",
+      ],
+    },
+    faqs: {
+      "zh-hk": [
+        {
+          q: "為甚麼持有 VT 時，連歐洲或日本公司的股息也要被扣 30% 美國稅？",
+          a: "因為 VT 是於美國註冊的投資公司，其向非美國居民派發的基金股息在稅法上整體被視為美國來源股息（US-source dividend），因此除了基金內部已繳付的海外預扣稅（Level 1）外，派給非美國投資者時會再對整筆股息徵收 30% 美國二級預扣稅（Level 2）。",
+        },
+        {
+          q: "在本計算機模擬 VWRA vs VT 時，應分別輸入多少預扣稅率？",
+          a: "模擬 VT 時可輸入 30%（代表二級美國預扣稅，實際總拖累尚包含外國成分股的一級稅）；模擬 VWRA 時一般輸入 13%–15% 作為綜合股息稅基準並開啟 DRIP，以對比兩者在長線複利下的淨回報走勢。",
+        },
+        {
+          q: "VWRA 與 VT 在追蹤指數成分股數量上有何統計分別？",
+          a: "VT 追蹤 FTSE Global All Cap Index，涵蓋全球大型、中型及小型股（逾 9,000 隻成分股）；VWRA 追蹤 FTSE All-World Index，涵蓋全球大型及中型股（約 3,600 隻成分股），兩者按市值加權的長期相關性極高。",
+        },
+      ],
+      en: [
+        {
+          q: "Why does VT incur 30% US withholding tax even on dividends from European or Japanese holdings?",
+          a: "Because VT is US-domiciled, its distributions to non-US residents are treated as US-source dividends and taxed at 30% (Level 2) on top of any foreign withholding already paid inside the fund (Level 1). Irish-domiciled VWRA avoids that 30% Level 2 tax entirely.",
+        },
+        {
+          q: "What tax rates should I enter in the calculator to compare VWRA and VT?",
+          a: "Enter 30% for VT and 13%–15% (with DRIP turned ON to reflect internal accumulation) for VWRA to approximate the effective dividend withholding drag difference over 10–30 years.",
+        },
+        {
+          q: "How do the underlying indices of VWRA and VT differ structurally?",
+          a: "VT tracks the FTSE Global All Cap Index (large-, mid-, and small-cap equities worldwide), whereas VWRA tracks the FTSE All-World Index (large- and mid-cap equities worldwide). Because both are market-cap weighted, their long-term price correlation is historically very high.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "qqqm-vs-eqqq-ucits-tax",
+    toolType: "dividend",
+    title: {
+      "zh-hk": "QQQ / QQQM (30%) vs EQQQ / CNDX (15%) 納指 100 稅務與費用率計算機 (2026 免費)",
+      en: "QQQ / QQQM vs EQQQ / CNDX Dividend Tax & TER Calculator (Free, 2026)",
+    },
+    description: {
+      "zh-hk":
+        "2026 免費免登入納斯達克 100 ETF 試算器：對比 QQQ / QQQM（30% 稅、0.15%–0.20% 費用率）與愛爾蘭 UCITS EQQQ / CNDX（15% 稅、0.30%–0.33% 費用率）在低股息率下的真實年度總拖累（USD $ / ≈ HK$）。",
+      en: "Free 2026 no-login Nasdaq-100 ETF tax calculator: compare QQQ / QQQM (30% US tax, 0.15%–0.20% TER) vs Irish UCITS EQQQ / CNDX (15% tax, 0.30%–0.33% TER) at low ~0.6% dividend yields in USD $ & ≈ HK$.",
+    },
+    h1: {
+      "zh-hk": "QQQ / QQQM（30% 稅）vs EQQQ / CNDX（15% UCITS）納指 100 稅務拖累計算機",
+      en: "QQQ / QQQM (30%) vs. EQQQ / CNDX (15% Irish UCITS) Nasdaq-100 Tax Calculator",
+    },
+    intro: {
+      "zh-hk":
+        "與標普 500 或高息股不同，納斯達克 100 指數（Nasdaq-100）科技權重高、平均股息率往往僅約 0.55%–0.70%。在如此低的股息率下，愛爾蘭註冊 UCITS ETF（如 CNDX / EQQQ，15% 預扣稅但費用率約 0.30%–0.33%）所省下的股息稅，與美國註冊 QQQM（30% 預扣稅但費用率僅 0.15%）之間的淨年化成本差距極為微妙。用下方計算機輸入 0.6% 股息率與投資年期，客觀核對真實稅額差異。",
+      en: "Unlike high-dividend funds, the Nasdaq-100 carries a modest dividend yield of roughly 0.55%–0.70%. At such low yields, the 15% dividend tax savings of Irish UCITS ETFs (CNDX / EQQQ, ~0.30%–0.33% TER) must be weighed mathematically against the lower expense ratio of US-domiciled QQQM (0.15% TER, 30% tax). Model a 0.6% yield below to inspect exact dollar tax drag in USD $ and ≈ HK$.",
+    },
+    keyTakeaways: {
+      "zh-hk": [
+        "在 0.60% 股息率下，30% 與 15% 預扣稅每年僅相差 0.09%（每 USD $100,000 ≈ HK$780,000 每年相差約 USD $90 ≈ HK$702），低於 QQQM（0.15%）與 CNDX（0.33%）之間 0.18% 的費用率差。",
+        "若納指未來股息率上升至 1.2% 以上，15% 預扣稅節省的 0.18%/年便會追平費用率差距；本計算機支援自由調整股息率及股息增長率進行壓力測試。",
+        "客觀呈現年度稅額、累計被扣稅款與複利淨值（USD $ / ≈ HK$），免登入即時計算。",
+      ],
+      en: [
+        "At a 0.60% dividend yield, 30% vs. 15% withholding saves just 0.09%/yr—about USD $90 (≈ HK$702) per year on USD $100,000 (≈ HK$780,000)—which is smaller than the 0.18% TER gap between QQQM (0.15%) and CNDX (0.33%).",
+        "If Nasdaq-100 dividend yields rise above ~1.2%, the 15% tax saving (0.18%/yr) offsets the higher UCITS expense ratio—adjustable directly in the calculator below.",
+        "100% free, login-free projection showing exact annual tax drag and multi-decade DRIP compounding in USD $ and ≈ HK$.",
+      ],
+    },
+    faqs: {
+      "zh-hk": [
+        {
+          q: "為甚麼在低股息率（例如 0.6%）的納指 100 ETF 上，愛爾蘭 UCITS 未必在總年度成本上勝出？",
+          a: "年度總成本拖累 ≈ 費用率（TER）＋（股息率 × 預扣稅率）。以 0.6% 股息率計算：QQQM 約為 0.15% + 0.18% = 0.33%；QQQ 約為 0.20% + 0.18% = 0.38%；而 CNDX / EQQQ 約為 0.30%–0.33% + 0.09% = 0.39%–0.42%。因此當股息率偏低時，費用率權重高於股息稅差異。",
+        },
+        {
+          q: "除了純股息稅與費用率計算，CNDX / EQQQ 與 QQQ / QQQM 在結構上還有甚麼客觀差異？",
+          a: "主要差異包括註冊地（愛爾蘭非美國註冊證券 vs 美國註冊證券涉及的遺產稅規範）、派息方式（CNDX 為累積型自動再投資、EQQQ 及 QQQ/QQQM 為派息型）以及交易所交易時段與流動性差異。",
+        },
+        {
+          q: "若科技巨頭逐年提高派息（例如股息增長率 10%），長期下來 30% 與 15% 稅差會擴大嗎？",
+          a: "會。隨着企業步入成熟期及股息率上升，每年被預扣的股息金額會同步放大。你可以在下方計算機將「股息增長率」調高至 8%–10%，觀察 20 年後兩者的累計稅務差額變化。",
+        },
+      ],
+      en: [
+        {
+          q: "Why does the 15% UCITS tax advantage shrink on low-yielding Nasdaq-100 ETFs?",
+          a: "Combined annual drag equals TER + (Dividend Yield × Withholding Rate). At a 0.6% yield, QQQM totals ~0.15% + 0.18% = 0.33%, whereas CNDX/EQQQ totals ~0.30%–0.33% + 0.09% = 0.39%–0.42%. When dividend yield is very low, expense ratio dominates withholding tax.",
+        },
+        {
+          q: "What structural factors separate CNDX / EQQQ from QQQ / QQQM beyond annual fee-plus-tax math?",
+          a: "Key structural differences include domicile (Irish non-US-situs vs. US-situs estate tax treatment), distribution policy (CNDX is accumulating while EQQQ, QQQ, and QQQM distribute cash), trading hours, and bid-ask spreads.",
+        },
+        {
+          q: "At what dividend yield does a 15% UCITS ETF break even on a 0.18% higher expense ratio?",
+          a: "Mathematically, breakeven yield = TER Difference ÷ Tax Rate Difference = 0.18% ÷ 15% = 1.20%. Below a 1.20% yield, the lower-TER 30%-tax fund has lower combined fee-plus-tax drag; above 1.20%, the 15%-tax fund takes the lead.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "taiwan-singapore-us-dividend-tax",
+    toolType: "dividend",
+    title: {
+      "zh-hk": "香港・台灣・新加坡投資者美股 30% 股息預扣稅 vs 15% UCITS 計算機 (2026 免費)",
+      en: "HK, Taiwan & Singapore US 30% Dividend Withholding Tax Calculator (Free, 2026)",
+    },
+    description: {
+      "zh-hk":
+        "2026 免費免登入亞太區（香港、台灣、新加坡）美股股息預扣稅計算機：精算 30% 非美國稅務居民股息預扣稅與 15% 愛爾蘭 UCITS 協定稅率在 10–30 年複利下的實收股息與稅務拖累（USD $ / ≈ HK$）。",
+      en: "Free 2026 no-login US dividend withholding tax calculator for Hong Kong, Taiwan & Singapore investors: quantify 30% non-treaty US tax vs 15% Irish UCITS ETFs over 10–30 years in USD $ & ≈ HK$.",
+    },
+    h1: {
+      "zh-hk": "香港、台灣及新加坡投資者：美股 30% 股息預扣稅 vs 15% UCITS 試算器",
+      en: "Hong Kong, Taiwan & Singapore Investors: 30% US Dividend Tax vs. 15% UCITS Calculator",
+    },
+    intro: {
+      "zh-hk":
+        "香港、台灣及新加坡目前均未與美國簽訂全面所得稅雙邊稅務協定，因此三地稅務居民持有美國註冊股票及 ETF（如 VOO、SPY、VT、SCHD）時，美股股息一律適用法定 30% 非居民預扣稅（NRA Withholding Tax）；相對而言，愛爾蘭註冊 UCITS ETF 則適用美愛協定 15% 預扣稅率。透過下方互動工具，即時試算 30% 與 15% 稅率在長期定期定額與 DRIP 下的真實複利差距。",
+      en: "Hong Kong, Taiwan, and Singapore currently have no comprehensive income tax treaty with the United States, meaning investors resident in all three jurisdictions face the statutory 30% US Non-Resident Alien (NRA) dividend withholding tax on US-domiciled equities and ETFs—compared with 15% inside Irish-domiciled UCITS ETFs. Model your portfolio and horizon below to quantify the exact 10–30 year cashflow difference in USD $ and ≈ HK$.",
+    },
+    keyTakeaways: {
+      "zh-hk": [
+        "香港、台灣、新加坡三地投資者於美股股息預扣層面面對相同 30% 稅率：每 USD $10,000（≈ HK$78,000）稅前美股股息實際只收 USD $7,000（≈ HK$54,600），而 15% UCITS 則可實收 USD $8,500（≈ HK$66,300）。",
+        "一鍵切換 30%（美股 ETF）、15%（愛爾蘭 UCITS）與 0%（本地免稅收息股）三種稅率基準，直觀比較 20 年累計稅務拖累。",
+        "純教育及量化試算用途，支援 USD $ 與 ≈ HK$ 雙幣對照，無須登入且不收集任何個人財務數據。",
+      ],
+      en: [
+        "Hong Kong, Taiwan, and Singapore residents face the identical 30% US dividend withholding rate: USD $10,000 (≈ HK$78,000) in gross US dividends nets USD $7,000 (≈ HK$54,600), compared with USD $8,500 (≈ HK$66,300) at a 15% UCITS treaty rate.",
+        "Toggle across 30% (US-domiciled), 15% (Irish UCITS), and 0% (local zero-withholding benchmarks) to compare 20-year compounding and cumulative tax paid.",
+        "100% browser-local educational tool displaying USD $ and ≈ HK$ equivalents with no login required.",
+      ],
+    },
+    faqs: {
+      "zh-hk": [
+        {
+          q: "為甚麼香港、台灣及新加坡投資者買美股同樣要被預扣 30% 股息稅？",
+          a: "根據美國《國內稅收法典》（IRC），凡屬非美國稅務居民（NRA）且其居住司法管轄區未與美國簽署雙邊所得稅協定者，收取美國企業及美國註冊 ETF 派發的股息均須由源頭預扣 30% 稅款；填報 W-8BEN 表格是為確認非美國居民身分及免除美股資本增值預扣，並不會將無協定地區的股息稅由 30% 降至 15%。",
+        },
+        {
+          q: "美股資本增值（買賣價差獲利）是否同樣需要繳付 30% 美國預扣稅？",
+          a: "一般而言，已完成有效非美國居民身分申報（W-8BEN）的香港、台灣及新加坡個人投資者，買賣美股產生的資本增值（Capital Gains）在美國聯邦稅層面通常獲豁免預扣稅（0%），30% 預扣稅主要針對現金股息派發。各司法管轄區本地稅務申報規定（如台灣海外所得基本稅額條例）仍須依當地法例處理。",
+        },
+        {
+          q: "對亞太區長線投資者而言，30% 改為 15% 在 25 年複利下會造成多大差異？",
+          a: "視乎標的股息率而定：若組合平均股息率為 2.5%、初始投入 USD $100,000（≈ HK$780,000）並開啟 DRIP，30% 與 15% 稅率代表每年 0.375% 的淨複利差；經過 25 年複利滾存，期末資產淨值差距可超過 USD $40,000（≈ HK$312,000）。",
+        },
+      ],
+      en: [
+        {
+          q: "Why do Hong Kong, Taiwan, and Singapore investors all pay 30% US dividend tax even after filing W-8BEN?",
+          a: "Form W-8BEN certifies non-US status so capital gains are generally not withheld and treaty benefits can be claimed where a treaty exists. Because Hong Kong, Taiwan, and Singapore do not have comprehensive income tax treaties with the US, the statutory 30% US dividend withholding rate still applies.",
+        },
+        {
+          q: "Does the 30% US withholding tax apply to capital gains as well as dividends?",
+          a: "In general, non-US individuals with valid W-8BEN documentation are exempt from US federal capital gains tax (0%) on US equities, so the 30% withholding applies specifically to US-source dividends. Investors should separately review any local domestic tax rules in their home jurisdiction.",
+        },
+        {
+          q: "How much does cutting dividend withholding from 30% to 15% matter over 25 years?",
+          a: "On a 2.5% yielding portfolio, 30% vs. 15% withholding equals a 0.375% annual compounding spread. On an initial USD $100,000 (≈ HK$780,000) portfolio with DRIP enabled, that spread compounds into over USD $40,000 (≈ HK$312,000) of additional ending value across 25 years.",
         },
       ],
     },

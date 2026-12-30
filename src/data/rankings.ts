@@ -12,7 +12,7 @@ export interface RankingDefinition {
   metricLabel: { "zh-hk": string; en: string };
   methodologyTitle: { "zh-hk": string; en: string };
   methodologyBody: { "zh-hk": string; en: string };
-  tone: "emerald" | "blue" | "amber" | "indigo";
+  tone: "emerald" | "blue" | "amber" | "indigo" | "rose";
   staticFaqs: {
     "zh-hk": { q: string; a: string }[];
     en: { q: string; a: string }[];
@@ -24,7 +24,7 @@ export const stockRankings: RankingDefinition[] = [
     slug: "oversold-zscore-stocks",
     query: { market: "ALL", sortBy: "zScore", direction: "asc" },
     primaryMetric: "zScore",
-    badge: { "zh-hk": "港美全市場 · Z-Score", en: "All 144 HK & US · Z-Score" },
+    badge: { "zh-hk": "港美全市場 · Z-Score", en: "HK & US · Z-Score" },
     shortTitle: {
       "zh-hk": "港美股 Z-Score 統計超賣榜",
       en: "Oversold Z-Score Stocks (HK & US)",
@@ -208,7 +208,7 @@ export const stockRankings: RankingDefinition[] = [
     summary: {
       "zh-hk":
         "採用標準 14 日威爾德相對強弱指數（Wilder RSI），每日收市自動排列港美股 RSI 數值最低的標的，快速識別短期動能處於 30 以下統計超賣區間的股票。",
-      en: "Computes the standard 14-day Wilder Relative Strength Index (RSI) across all 144 HK & US tickers daily, ranking the lowest short-term momentum readings (including tickers below the classic 30 threshold).",
+      en: "Computes the standard 14-day Wilder Relative Strength Index (RSI) across all HK & US tickers daily, ranking the lowest short-term momentum readings (including tickers below the classic 30 threshold).",
     },
     metricLabel: { "zh-hk": "14日 RSI", en: "14D RSI" },
     methodologyTitle: {
@@ -264,7 +264,7 @@ export const stockRankings: RankingDefinition[] = [
     summary: {
       "zh-hk":
         "統計全部港美股最新收市價相比過去 52 週（252 個交易日）最高收市價的回撤百分比，由跌幅最深至最淺排序，客觀檢視處於 52 週低位區間的標的。",
-      en: "Ranks all 144 HK & US tickers by percentage decline from their trailing 52-week (252 trading day) closing high, highlighting equities trading furthest below annual peaks.",
+      en: "Ranks all HK & US tickers by percentage decline from their trailing 52-week (252 trading day) closing high, highlighting equities trading furthest below annual peaks.",
     },
     metricLabel: { "zh-hk": "52週回撤", en: "52W Drawdown" },
     methodologyTitle: {
@@ -437,7 +437,7 @@ export const stockRankings: RankingDefinition[] = [
     summary: {
       "zh-hk":
         "根據過去 1 年（252 個交易日）每日對數回報的樣本標準差計算年化歷史波幅，由低至高排序，客觀追蹤港美股中價格波動最平穩的防守型標的與寬基 ETF。",
-      en: "Computes 1-year (252-day) annualized historical volatility from daily log returns across all 144 HK & US tickers, ranked from lowest to highest to highlight statistically calmer equities and broad ETFs.",
+      en: "Computes 1-year (252-day) annualized historical volatility from daily log returns across all HK & US tickers, ranked from lowest to highest to highlight statistically calmer equities and broad ETFs.",
     },
     metricLabel: { "zh-hk": "1年年化波幅", en: "1Y Volatility" },
     methodologyTitle: {
@@ -473,17 +473,464 @@ export const stockRankings: RankingDefinition[] = [
       ],
     },
   },
+  {
+    slug: "most-volatile-stocks",
+    query: { market: "ALL", sortBy: "volatility1yPct", direction: "desc" },
+    primaryMetric: "volatility1yPct",
+    badge: { "zh-hk": "高波幅統計 · Volatility", en: "High Volatility · 1Y Annualized" },
+    shortTitle: {
+      "zh-hk": "最高年化波動率港美股排行榜",
+      en: "Most Volatile Stocks (1Y Annualized Volatility)",
+    },
+    h1: {
+      "zh-hk": "每日港美股最高年化波動率排行榜（1 年歷史波幅）",
+      en: "Most Volatile HK & US Stocks (1-Year Annualized Volatility)",
+    },
+    seoTitlePrefix: {
+      "zh-hk": "每日最高年化波動率港美股排行榜",
+      en: "Most Volatile Stocks by 1Y Annualized Volatility (HK & US)",
+    },
+    summary: {
+      "zh-hk":
+        "每日收市後按過去 1 年（252 個交易日）對數回報標準差計算年化歷史波動率，由高至低排列港美股波幅最顯著的標的，協助量化研究風險分散與倉位控制。",
+      en: "Ranks HK & US tickers from highest to lowest 1-year (252-day) annualized historical volatility computed from daily log returns, objectively tracking price dispersion for risk and position-sizing analysis.",
+    },
+    metricLabel: { "zh-hk": "1年年化波幅", en: "1Y Volatility" },
+    methodologyTitle: {
+      "zh-hk": "最高年化歷史波動率計算說明",
+      en: "How 1-Year Annualized Historical Volatility Is Measured",
+    },
+    methodologyBody: {
+      "zh-hk":
+        "系統取每隻標的過去 252 個交易日的每日對數回報 r_t = ln(P_t / P_{t-1})，計算樣本標準差 σ_daily 後乘以 √252 × 100% 得出年化波動率。波動率衡量價格雙向震盪幅度，數值越高代表每日升跌區間越寬，並不代表方向偏向升或跌。",
+      en: "We compute daily log returns r_t = ln(P_t / P_{t-1}) over the trailing 252 trading sessions, calculate the sample standard deviation σ_daily, and annualize via σ_daily × √252 × 100%. Volatility quantifies two-sided price dispersion—a higher reading indicates wider daily swings without implying upward or downward direction.",
+    },
+    tone: "rose",
+    staticFaqs: {
+      "zh-hk": [
+        {
+          q: "高波動率股票是否代表潛在回報更高？",
+          a: "不一定。波動率同時包含急升與急跌的雙向波幅；高波幅股票在單一交易日或季度的回撤風險通常亦更顯著，研究時應同時檢視 52 週回撤與倉位風險管理。",
+        },
+        {
+          q: "為什麼歷史波動率與期權引申波幅（IV）會有差異？",
+          a: "本榜單計算的是過去 252 個交易日已實現的歷史波動率（Realized Volatility）；期權引申波幅（IV）則反映市場對未來事件（如業績期）的波動預期，兩者並不同步。",
+        },
+      ],
+      en: [
+        {
+          q: "Does higher annualized volatility imply higher expected returns?",
+          a: "No. Volatility captures dispersion in both directions—higher-volatility equities typically experience deeper drawdowns as well as sharper rallies. It is a risk-characterization metric, not a return forecast or investment recommendation.",
+        },
+        {
+          q: "How should 1-year realized volatility be read alongside implied volatility (IV)?",
+          a: "Realized volatility reflects actual trailing 252-day closing-price swings, while option IV reflects forward-looking expectations around upcoming catalysts such as earnings releases.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "52-week-high-stocks",
+    query: { market: "ALL", sortBy: "drawdown52wPct", direction: "desc" },
+    primaryMetric: "drawdown52wPct",
+    badge: { "zh-hk": "52週新高距離 · 52W High", en: "HK & US · Nearest 52-Week High" },
+    shortTitle: {
+      "zh-hk": "最接近 52 週新高港美股排行榜",
+      en: "Stocks Nearest 52-Week High",
+    },
+    h1: {
+      "zh-hk": "每日最接近 52 週新高港美股排行榜（252 日收市高點）",
+      en: "Daily HK & US Stocks Nearest 52-Week High",
+    },
+    seoTitlePrefix: {
+      "zh-hk": "每日最接近 52 週新高港美股排行榜",
+      en: "Daily Stocks Nearest 52-Week High (HK & US)",
+    },
+    summary: {
+      "zh-hk":
+        "掃描全部港美股最新收市價與過去 52 週（252 個交易日）最高收市價的距離，按最接近 0.0%（創 52 週收市新高或緊貼高點）由高至低排列。",
+      en: "Scans all HK & US tickers by proximity to their trailing 52-week (252 trading day) closing high, sorted from 0.0% (at a fresh 52-week closing high) downward.",
+    },
+    metricLabel: { "zh-hk": "距 52週高點", en: "vs 52W High" },
+    methodologyTitle: {
+      "zh-hk": "52 週收市新高距離計算方式",
+      en: "How Proximity to 52-Week High Is Computed",
+    },
+    methodologyBody: {
+      "zh-hk":
+        "距離 52 週高點公式為：（最新收市價 − 過去 252 個交易日最高收市價）÷ 過去 252 個交易日最高收市價 × 100%，數值恆 ≤ 0%。0.0% 代表最新收市價正處於過去一年最高收市水平，數值越接近 0% 代表越貼近 52 週高點。",
+      en: "Distance from the 52-week high is calculated as ((Latest Close − 252-Day Closing High) / 252-Day Closing High) × 100%, always ≤ 0%. A reading of 0.0% means the ticker closed at its trailing 52-week peak; readings closer to 0% sit nearest annual highs.",
+    },
+    tone: "emerald",
+    staticFaqs: {
+      "zh-hk": [
+        {
+          q: "顯示 0.0% 代表該股當日創下 52 週收市新高嗎？",
+          a: "是的。當最新收市價等於過去 252 個交易日的最高收市價時，距 52 週高點數值為 0.0%。請留意本系統統一按每日收市價計算，不含盤中瞬時影線。",
+        },
+        {
+          q: "接近 52 週新高是否代表趨勢一定延續或過熱？",
+          a: "兩種情況皆有可能。接近 52 週高點僅反映相對強勢的歷史價格位置，建議同時對照 2 年 Z-Score、14 日 RSI 與 R² 擬合度作客觀評估，切勿視為買賣建議。",
+        },
+      ],
+      en: [
+        {
+          q: "Does 0.0% mean the stock closed at a 52-week high?",
+          a: "Yes. A value of 0.0% indicates the latest daily closing price matches the highest close over the trailing 252 trading sessions (closing-price basis, excluding intraday spikes).",
+        },
+        {
+          q: "Is trading near a 52-week high a buy or sell signal?",
+          a: "Neither. Proximity to a 52-week high is purely a descriptive price-location statistic. Combine it with 2Y Z-Score, 14-day RSI, and fundamental research rather than treating it as a trading signal.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "52-week-low-stocks",
+    query: { market: "ALL", sortBy: "distFrom52wLowPct", direction: "asc" },
+    primaryMetric: "distFrom52wLowPct",
+    badge: { "zh-hk": "52週新低距離 · 52W Low", en: "HK & US · Nearest 52-Week Low" },
+    shortTitle: {
+      "zh-hk": "最接近 52 週新低港美股排行榜",
+      en: "Stocks Nearest 52-Week Low",
+    },
+    h1: {
+      "zh-hk": "每日最接近 52 週新低港美股排行榜（252 日收市低點）",
+      en: "Daily HK & US Stocks Nearest 52-Week Low",
+    },
+    seoTitlePrefix: {
+      "zh-hk": "每日最接近 52 週新低港美股排行榜",
+      en: "Daily Stocks Nearest 52-Week Low (HK & US)",
+    },
+    summary: {
+      "zh-hk":
+        "統計全部港美股最新收市價高於過去 52 週（252 個交易日）最低收市價的百分比，由最接近 0.0%（處於或緊貼 52 週收市低位）由低至高排列。",
+      en: "Measures how far each HK & US ticker trades above its trailing 52-week (252 trading day) closing low, sorted ascending from 0.0% (at a 52-week closing low) upward.",
+    },
+    metricLabel: { "zh-hk": "高於 52週低點", en: "Above 52W Low" },
+    methodologyTitle: {
+      "zh-hk": "距 52 週低點百分比計算公式",
+      en: "How Distance Above 52-Week Low Is Calculated",
+    },
+    methodologyBody: {
+      "zh-hk":
+        "公式為：（最新收市價 − 過去 252 個交易日最低收市價）÷ 過去 252 個交易日最低收市價 × 100%，數值恆 ≥ 0%。0.0% 代表最新收市價正處於近一年最低收市位置；百分比越小代表越貼近 52 週低位。請注意股價貼近低位可能反映盈利轉弱或行業逆風。",
+      en: "Computed as ((Latest Close − 252-Day Closing Low) / 252-Day Closing Low) × 100%, always ≥ 0%. A reading of 0.0% means the latest close equals the trailing 52-week closing low. Smaller percentages indicate closer proximity to annual lows, which can reflect fundamental headwinds as well as market drawdowns.",
+    },
+    tone: "amber",
+    staticFaqs: {
+      "zh-hk": [
+        {
+          q: "「高於 52 週低點」與「52 週高位回撤」有什麼分別？",
+          a: "「52 週高位回撤」量度現價相對近一年高點跌了多少（≤ 0%）；「高於 52 週低點」則量度現價距離近一年低點有多近（≥ 0%）。即使一隻股票由高位回撤 -30%，若已從低位反彈，兩項榜單的排名亦會不同。",
+        },
+        {
+          q: "股價處於 52 週低位是否代表已見底？",
+          a: "不是。股價接近 52 週新低並不構成見底保證，弱勢標的可能持續創新低。本頁僅提供客觀歷史收市價統計，並非投資建議。",
+        },
+      ],
+      en: [
+        {
+          q: "How does distance above 52-week low differ from 52-week drawdown?",
+          a: "52-week drawdown measures decline from the trailing 252-day high (≤ 0%), whereas distance above 52-week low measures how close the latest close sits to the 252-day floor (≥ 0%). A stock can be well off its high yet already rebound sharply off its low.",
+        },
+        {
+          q: "Does trading at a 52-week low mean a stock has bottomed?",
+          a: "No. Securities trading near 52-week lows can continue declining if fundamentals weaken further. This table is strictly an objective statistical screen, not investment advice.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "overbought-rsi-stocks",
+    query: { market: "ALL", sortBy: "rsi14", direction: "desc" },
+    primaryMetric: "rsi14",
+    badge: { "zh-hk": "14日 Wilder RSI · 強勢動能", en: "14-Day Wilder RSI · High Momentum" },
+    shortTitle: {
+      "zh-hk": "每日 14 日 RSI 最高超買排行榜",
+      en: "Daily Overbought Stocks (Highest 14-Day RSI)",
+    },
+    h1: {
+      "zh-hk": "每日港美股 14 日 RSI 最高超買排行榜（Wilder RSI 統計）",
+      en: "Daily Overbought HK & US Stocks by Highest 14-Day RSI",
+    },
+    seoTitlePrefix: {
+      "zh-hk": "每日 14 日 RSI 最高超買港美股排行榜",
+      en: "Daily Overbought Stocks by 14-Day RSI (HK & US)",
+    },
+    summary: {
+      "zh-hk":
+        "採用標準 14 日威爾德相對強弱指數（Wilder RSI），每日收市自動排列港美股 RSI 數值最高的標的，客觀追蹤處於 70 以上短期強勢／統計超買區間的股票。",
+      en: "Computes the standard 14-day Wilder Relative Strength Index (RSI) across all HK & US tickers daily, ranking the highest short-term momentum readings (including tickers above the classic 70 threshold).",
+    },
+    metricLabel: { "zh-hk": "14日 RSI", en: "14D RSI" },
+    methodologyTitle: {
+      "zh-hk": "14 日 Wilder RSI 高位統計解讀",
+      en: "14-Day Wilder RSI High-Momentum Statistical Context",
+    },
+    methodologyBody: {
+      "zh-hk":
+        "系統依照 J. Welles Wilder 原版 14 日平滑公式計算相對強弱指數（範圍 0 至 100），由高至低排列。技術統計慣例常以 RSI ≥ 70 標記短期動能偏強或「統計超買」區間；惟在單邊強勢行情中，高 RSI 可持續維持一段時間，須結合 2 年 Z-Score 及 200 天線乖離率綜合觀察。",
+      en: "Calculated via J. Welles Wilder's canonical 14-day smoothed moving average (scale 0–100) and sorted descending. Technical conventions commonly reference RSI ≥ 70 as statistically overbought, though strong uptrends can sustain elevated RSI readings for extended stretches. Always review alongside 2-year Z-Score and 200-day SMA distance.",
+    },
+    tone: "rose",
+    staticFaqs: {
+      "zh-hk": [
+        {
+          q: "14 日 RSI 高於 70 是否代表股價必然即時回調？",
+          a: "不一定。RSI ≥ 70 只反映過去 14 個交易日升幅顯著大於跌幅，在強勁上升趨勢或業績催化下，RSI 可能連續數週保持於 70 以上，並不構成沽出建議。",
+        },
+        {
+          q: "如何配合其他指標檢視高 RSI 港美股？",
+          a: "可同步查看同列的「2 年 Z-Score」與「距 200 天線」乖離率，判斷該股是剛脫離低位反彈，抑或同時處於中長期通道上軌。",
+        },
+      ],
+      en: [
+        {
+          q: "Does an RSI above 70 guarantee an immediate pullback?",
+          a: "No. An RSI above 70 strictly indicates strong recent upward price momentum over the past 14 sessions. During sustained rallies, RSI can remain elevated for weeks; it is not a sell signal.",
+        },
+        {
+          q: "Which indicators pair well with high 14-day RSI readings?",
+          a: "Compare RSI against 2-year Z-Score and 200-day SMA distance in the same table to distinguish an early rebound from an extended multi-year trend stretch.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "above-200-day-ma-stocks",
+    query: { market: "ALL", sortBy: "distFromMa200Pct", direction: "desc" },
+    primaryMetric: "distFromMa200Pct",
+    badge: { "zh-hk": "200天牛熊線 · 強勢正乖離", en: "Above 200-Day SMA · Distance" },
+    shortTitle: {
+      "zh-hk": "強勢企穩 200 天線（牛熊分界線）排行榜",
+      en: "Stocks Trading Strongest Above 200-Day MA",
+    },
+    h1: {
+      "zh-hk": "每日港美股強勢企穩 200 天線（牛熊分界線）排行榜",
+      en: "Daily HK & US Stocks Trading Strongest Above 200-Day MA",
+    },
+    seoTitlePrefix: {
+      "zh-hk": "每日強勢高於 200 天線港美股排行榜（正乖離率）",
+      en: "Daily Stocks Trading Strongest Above 200-Day MA",
+    },
+    summary: {
+      "zh-hk":
+        "計算全部港美股最新收市價高於 200 日簡單移動平均線（200D SMA，牛熊分界線）的百分比距離，由正乖離最大至最小排列，客觀追蹤長線均線之上最強勢的標的。",
+      en: "Ranks HK & US tickers by largest positive percentage distance above their 200-day Simple Moving Average (200D SMA), objectively tracking equities trading furthest above this long-term trend benchmark.",
+    },
+    metricLabel: { "zh-hk": "距 200天線", en: "vs 200D MA" },
+    methodologyTitle: {
+      "zh-hk": "高於 200 天均線正乖離率計算說明",
+      en: "200-Day SMA Positive Distance Methodology",
+    },
+    methodologyBody: {
+      "zh-hk":
+        "乖離率計算公式為：（最新收市價 − 200D SMA）÷ 200D SMA × 100%。收市價高於 200 天均線時為正值，代表現價處於過去 200 個交易日平均成本之上。正乖離較大既可反映強勁升勢，亦意味價格相對均線的統計拉開幅度較闊。",
+      en: "Computed as ((Latest Close − 200D SMA) / 200D SMA) × 100%. Positive percentages indicate the latest closing price stands above its trailing 200-session average. Wide positive spreads reflect strong historical upward momentum as well as greater statistical extension from the long-term mean.",
+    },
+    tone: "emerald",
+    staticFaqs: {
+      "zh-hk": [
+        {
+          q: "股價高於 200 天線百分比越高，風險會否同時增加？",
+          a: "正乖離率極高反映近期升幅大幅拋離 200 日均線，短期波動或均值回歸幅度亦可能擴大。建議同時對照 1 年年化波幅與 2 年回歸 Z-Score。",
+        },
+        {
+          q: "為何部分上市不足一年的股票不會出現在本榜單？",
+          a: "因計算 200 日簡單移動平均線必須具備至少 200 個完整交易日的歷史收市數據，不足 200 日的標的會自動略過以確保統計準確性。",
+        },
+      ],
+      en: [
+        {
+          q: "Can a very large positive distance above the 200D MA signal higher stretch?",
+          a: "Yes. While trading above the 200-day SMA indicates positive long-term momentum, unusually wide positive spreads can coincide with elevated volatility and wider mean-reversion swings. Review 1Y volatility and 2Y Z-Score alongside it.",
+        },
+        {
+          q: "Why are tickers with fewer than 200 trading days excluded?",
+          a: "A valid 200-day SMA requires at least 200 daily closing observations; tickers with shorter histories are excluded rather than estimated.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "golden-cross-ma50-ma200",
+    query: { market: "ALL", sortBy: "ma50VsMa200Pct", direction: "desc" },
+    primaryMetric: "ma50VsMa200Pct",
+    badge: { "zh-hk": "50/200天線 · 黃金交叉乖離", en: "50D vs 200D MA · Cross Spread" },
+    shortTitle: {
+      "zh-hk": "50 天線 vs 200 天線黃金交叉強勢榜",
+      en: "50-Day vs 200-Day MA Golden Cross Spread",
+    },
+    h1: {
+      "zh-hk": "每日港美股 50 天線 vs 200 天線黃金交叉強勢排行榜",
+      en: "Daily 50-Day vs 200-Day MA Golden Cross Spread Ranking (HK & US)",
+    },
+    seoTitlePrefix: {
+      "zh-hk": "每日 50 天線 vs 200 天線黃金交叉強勢榜",
+      en: "Daily 50D vs 200D MA Golden Cross Spread Ranking",
+    },
+    summary: {
+      "zh-hk":
+        "每日計算 50 日均線（MA50）相對 200 日均線（MA200）的百分比乖離率，由正差距最大至最小排序，客觀量化「黃金交叉」多頭排列強度與「死亡交叉」空頭排列幅度。",
+      en: "Calculates the daily percentage spread between the 50-day SMA and 200-day SMA across HK & US stocks, sorted descending to objectively quantify Golden Cross (positive spread) vs. Death Cross (negative spread) alignment.",
+    },
+    metricLabel: { "zh-hk": "MA50/200差", en: "MA50 vs MA200" },
+    methodologyTitle: {
+      "zh-hk": "50 天線 vs 200 天線黃金／死亡交叉乖離公式",
+      en: "50-Day vs. 200-Day MA Cross Spread Methodology",
+    },
+    methodologyBody: {
+      "zh-hk":
+        "本指標公式為：（50 日簡單移動平均線 MA50 − 200 日簡單移動平均線 MA200）÷ MA200 × 100%。當數值大於 0% 時，代表中期 50 天均線位於長期 200 天均線之上（黃金交叉多頭排列）；當數值小於 0% 時，代表 MA50 低於 MA200（死亡交叉空頭排列）。均線屬滯後統計指標，僅作客觀趨勢結構參考。",
+      en: "Computed as ((MA50 − MA200) / MA200) × 100% using daily closing simple moving averages. Positive readings indicate the 50-day SMA sits above the 200-day SMA (Golden Cross alignment), while negative readings indicate MA50 sits below MA200 (Death Cross alignment). Moving averages are lagging descriptive statistics, not predictive signals.",
+    },
+    tone: "indigo",
+    staticFaqs: {
+      "zh-hk": [
+        {
+          q: "MA50 高於 MA200（正乖離）是否屬於買入訊號？",
+          a: "不是。50 天線與 200 天線均由過往收市價平均得出，屬於滯後指標，只客觀描述中長期均線排列狀態，並不保證未來上升，亦不構成投資建議。",
+        },
+        {
+          q: "為什麼用百分比差距而非直接相減來排序？",
+          a: "不同港美股的每股股價由數港元至數百美元不等；以（MA50 − MA200）÷ MA200 的百分比標準化後，才可公平比較跨市場與不同股價水平的均線擴張幅度。",
+        },
+      ],
+      en: [
+        {
+          q: "Is a positive MA50 vs. MA200 Golden Cross spread a buy signal?",
+          a: "No. Both the 50-day and 200-day SMAs are lagging averages of historical closing prices. A positive spread simply describes upward moving-average alignment and is not a recommendation to buy or sell.",
+        },
+        {
+          q: "Why rank by percentage spread instead of raw price difference?",
+          a: "Share prices vary widely across HKD and USD listings. Normalizing by MA200—((MA50 − MA200) / MA200) × 100%—allows apples-to-apples comparison across every market and price level.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "top-1-year-performers",
+    query: { market: "ALL", sortBy: "return1yPct", direction: "desc" },
+    primaryMetric: "return1yPct",
+    badge: { "zh-hk": "近1年回報 · 強勢表現", en: "1-Year Return · Top Performers" },
+    shortTitle: {
+      "zh-hk": "近 1 年升幅最強港美股排行榜",
+      en: "Top 1-Year Price Performers",
+    },
+    h1: {
+      "zh-hk": "每日港美股近 1 年升幅最強排行榜（252 日價格回報）",
+      en: "Daily Top 1-Year Price Performers (HK & US Stocks)",
+    },
+    seoTitlePrefix: {
+      "zh-hk": "每日近 1 年升幅最強港美股排行榜",
+      en: "Daily Top 1-Year Stock Price Performers (HK & US)",
+    },
+    summary: {
+      "zh-hk":
+        "統計全部港美股過去 1 年（252 個交易日）收市價累計升跌幅，由升幅最強至最弱排列，並同步列出 2 年 Z-Score、R² 與 1 年年化波幅作風險回報對照。",
+      en: "Ranks HK & US tickers by trailing 1-year (252 trading day) closing-price percentage return from strongest gains downward, paired with 2Y Z-Score, R², and 1Y volatility for risk-context analysis.",
+    },
+    metricLabel: { "zh-hk": "1年回報", en: "1Y Return" },
+    methodologyTitle: {
+      "zh-hk": "近 1 年（252 個交易日）價格回報計算方式",
+      en: "1-Year (252-Trading-Day) Price Return Methodology",
+    },
+    methodologyBody: {
+      "zh-hk":
+        "1 年價格回報公式為：（最新收市價 − 252 個交易日前收市價）÷ 252 個交易日前收市價 × 100%。數據以各股原有計價貨幣（港元 HK$ 或美元 USD $）收市價計算，未計入交易費用及額外稅項，且過往 1 年升幅不代表未來表現。",
+      en: "1-year price return is computed as ((Latest Close − Close 252 Trading Days Ago) / Close 252 Trading Days Ago) × 100% in each security's native listing currency (HKD or USD), excluding transaction costs and taxes. Trailing performance does not indicate future returns.",
+    },
+    tone: "emerald",
+    staticFaqs: {
+      "zh-hk": [
+        {
+          q: "1 年回報是用 365 個曆日還是 252 個交易日計算？",
+          a: "本系統採用金融量化標準的 252 個交易日作為 1 年回溯視窗，能自然處理港美股市不同的公眾假期與週末休市日。",
+        },
+        {
+          q: "過往 1 年升幅領先的股票，分析時應同時看哪些欄位？",
+          a: "建議一併查閱同列的「1 年年化波幅」、「R² 擬合度」及「2 年 Z-Score」，以分辨平穩上升與高波幅急升的統計差異。",
+        },
+      ],
+      en: [
+        {
+          q: "Why use 252 trading days instead of 365 calendar days?",
+          a: "252 trading sessions is the standard quantitative convention for one market year, keeping lookback windows consistent across Hong Kong and US market holiday calendars.",
+        },
+        {
+          q: "What other metrics help contextualize top 1-year gainers?",
+          a: "Check 1-year volatility, R² trend consistency, and 2-year Z-Score in the table to see whether trailing gains occurred along a steady trend or with wide swings.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "worst-1-year-performers",
+    query: { market: "ALL", sortBy: "return1yPct", direction: "asc" },
+    primaryMetric: "return1yPct",
+    badge: { "zh-hk": "近1年回報 · 最大跌幅", en: "1-Year Return · Biggest Decliners" },
+    shortTitle: {
+      "zh-hk": "近 1 年跌幅最大港美股排行榜",
+      en: "Biggest 1-Year Decliners",
+    },
+    h1: {
+      "zh-hk": "每日港美股近 1 年跌幅最大排行榜（252 日價格回報）",
+      en: "Daily Biggest 1-Year Decliners (HK & US Stocks)",
+    },
+    seoTitlePrefix: {
+      "zh-hk": "每日近 1 年跌幅最大港美股排行榜",
+      en: "Daily Biggest 1-Year Stock Decliners (HK & US)",
+    },
+    summary: {
+      "zh-hk":
+        "每日收市統計全部港美股過去 1 年（252 個交易日）收市價變動，由跌幅最大至最小排序，客觀檢視過去一年跑輸大市或出現深幅調整的標的。",
+      en: "Tracks trailing 1-year (252 trading day) closing-price returns across HK & US tickers sorted ascending from steepest declines upward, objectively highlighting lagging equities.",
+    },
+    metricLabel: { "zh-hk": "1年回報", en: "1Y Return" },
+    methodologyTitle: {
+      "zh-hk": "近 1 年最大跌幅統計說明",
+      en: "How Trailing 1-Year Decliners Are Ranked",
+    },
+    methodologyBody: {
+      "zh-hk":
+        "系統按（最新收市價 − 252 個交易日前收市價）÷ 252 個交易日前收市價 × 100% 由低至高排序。與「52 週高位回撤」不同，本榜單固定比較一年前與今日的點對點價格變化，適合從年度維度客觀檢視弱勢標的。",
+      en: "Tickers are ranked ascending by ((Latest Close − Close 252 Trading Days Ago) / Close 252 Trading Days Ago) × 100%. Unlike 52-week drawdown (which measures from the highest point inside the year), this screen compares point-to-point price change across a full 252-session window.",
+    },
+    tone: "rose",
+    staticFaqs: {
+      "zh-hk": [
+        {
+          q: "「近 1 年跌幅最大」與「52 週高位回撤最大」有何不同？",
+          a: "若某股票年中曾大升再回落，其 52 週高位回撤可能很深，但 1 年點對點回報仍可能為正；反之亦然。兩個榜單分別從高點回撤與年度點對點兩個角度提供客觀統計。",
+        },
+        {
+          q: "近 1 年大跌的股票是否代表具反彈價值？",
+          a: "不一定。深幅下跌常伴隨盈利下調或行業結構性變化，歷史跌幅本身不構成估值便宜或買入理由，研究時必須獨立審視基本面與財務狀況。",
+        },
+      ],
+      en: [
+        {
+          q: "How does biggest 1-year decliners differ from largest 52-week drawdown?",
+          a: "A stock that rallied sharply mid-year and later pulled back can show a steep 52-week drawdown while still posting a positive 1-year return. Viewing both rankings separates peak-to-trough pullbacks from full-year point-to-point declines.",
+        },
+        {
+          q: "Does a steep 1-year decline mean a stock is due for a rebound?",
+          a: "No. Prolonged declines often reflect deteriorating earnings or structural headwinds. Historical price change alone is never a valuation or buy signal.",
+        },
+      ],
+    },
+  },
 ];
 
 export function getRankingBySlug(slug: string): RankingDefinition | undefined {
   return stockRankings.find((r) => r.slug === slug);
 }
 
-export function formatPrimaryMetricValue(
-  row: ScreenerRow,
+export function formatMetricValue(
+  val: number | null,
   metric: RankingMetricKey
 ): string {
-  const val = row[metric];
   if (val === null || !Number.isFinite(val)) return "—";
   switch (metric) {
     case "zScore":
@@ -492,10 +939,14 @@ export function formatPrimaryMetricValue(
     case "rsi14":
       return val.toFixed(1);
     case "drawdown52wPct":
+    case "distFrom52wLowPct":
     case "distFromMa200Pct":
+    case "ma50VsMa200Pct":
     case "annualizedSlopePct":
     case "return1yPct":
       return `${val > 0 ? "+" : ""}${val.toFixed(1)}%`;
+    case "ma50":
+      return val.toFixed(2);
     case "rSquared":
       return val.toFixed(3);
     case "volatility1yPct":
@@ -503,4 +954,11 @@ export function formatPrimaryMetricValue(
     default:
       return String(val);
   }
+}
+
+export function formatPrimaryMetricValue(
+  row: ScreenerRow,
+  metric: RankingMetricKey
+): string {
+  return formatMetricValue(row[metric], metric);
 }

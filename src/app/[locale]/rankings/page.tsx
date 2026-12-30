@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BarChart2, TrendingDown, Shield, Activity } from "lucide-react";
+import {
+  ArrowRight,
+  BarChart2,
+  TrendingDown,
+  TrendingUp,
+  Shield,
+  Activity,
+} from "lucide-react";
 import { Locale, siteConfig } from "@/config/site";
 import ratesData from "@/data/rates.json";
 import { formatPrimaryMetricValue, stockRankings } from "@/data/rankings";
@@ -37,8 +44,8 @@ export async function generateMetadata({
     ? `每日港美股量化排行榜（${snapshot.rows.length} 隻恒指與美股自動更新）| ${siteConfig.name}`
     : `Daily Quantitative Stock Rankings (${snapshot.rows.length} HK & US Tickers) | ${siteConfig.name}`;
   const description = isZh
-    ? `數據截至 ${snapshot.latestDate}：收錄 8 大每日自動更新港美股量化榜單，涵蓋 2 年回歸 Z-Score 超賣榜、恒指成份股超賣榜、14 日 Wilder RSI、52 週高位回撤、200 天均線乖離、最高 R² 上升趨勢及最低波幅股。`
-    : `Updated ${snapshot.latestDate}: 8 daily quantitative rankings across ${snapshot.rows.length} HK & US stocks—covering 2Y Z-Score, HSI & US oversold screens, 14-day Wilder RSI, 52-week drawdown, 200-day SMA distance, R² uptrend consistency, and lowest volatility.`;
+    ? `數據截至 ${snapshot.latestDate}：收錄 ${stockRankings.length} 大每日自動更新港美股量化榜單，涵蓋 2 年回歸 Z-Score 超賣榜、恒指與美股超賣榜、14 日 Wilder RSI 超賣／超買榜、52 週新高／新低／回撤、200 天均線正負乖離、50/200 天線黃金交叉乖離、R² 上升趨勢、近 1 年升跌幅及最高／最低年化波幅。`
+    : `Updated ${snapshot.latestDate}: ${stockRankings.length} daily quantitative rankings across ${snapshot.rows.length} HK & US stocks—covering 2Y Z-Score, HSI & US oversold screens, 14-day Wilder RSI oversold & overbought, 52-week high/low & drawdown, 200-day SMA, MA50/MA200 Golden Cross spread, R² uptrend, 1-year returns, and volatility.`;
 
   const canonicalUrl = `${siteConfig.url}/${typedLocale}/rankings/`;
 
@@ -62,7 +69,9 @@ export async function generateMetadata({
   };
 }
 
-function getToneClasses(tone: "emerald" | "blue" | "amber" | "indigo") {
+function getToneClasses(
+  tone: "emerald" | "blue" | "amber" | "indigo" | "rose"
+) {
   switch (tone) {
     case "emerald":
       return {
@@ -84,6 +93,13 @@ function getToneClasses(tone: "emerald" | "blue" | "amber" | "indigo") {
           "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-900/60",
         pill: "bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300",
         Icon: BarChart2,
+      };
+    case "rose":
+      return {
+        badge:
+          "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-900/60",
+        pill: "bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-300",
+        Icon: TrendingUp,
       };
     default:
       return {
@@ -168,8 +184,8 @@ export default async function StockRankingsHubPage({
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
             {isZh
-              ? `基於全部 ${hkCount} 隻恒指／港股與 ${usCount} 隻熱門美股及 ETF 的 10 年真實日線數據，每日收市後自動重算 8 大客觀量化榜單：涵蓋 2 年對數回歸 Z-Score、14 日 Wilder RSI、52 週高位回撤、200 天均線乖離、R² 穩定上升趨勢及 1 年年化波幅。`
-              : `Powered by 10-year daily price history across ${hkCount} HK/HSI and ${usCount} US stocks & ETFs. Auto-updated after market close across 8 objective statistical screens: 2Y Regression Z-Score, 14-day Wilder RSI, 52-week drawdown, 200-day SMA distance, R² trend consistency, and 1-year volatility.`}
+              ? `基於全部 ${hkCount} 隻恒指／港股與 ${usCount} 隻熱門美股及 ETF 的 10 年真實日線數據，每日收市後自動重算 ${stockRankings.length} 大客觀量化榜單：涵蓋 2 年對數回歸 Z-Score、14 日 Wilder RSI 超賣與超買、52 週新高／新低／回撤、200 天均線正負乖離、50/200 天線黃金交叉乖離、R² 穩定上升趨勢、近 1 年回報及年化波幅。`
+              : `Powered by 10-year daily price history across ${hkCount} HK/HSI and ${usCount} US stocks & ETFs. Auto-updated after market close across ${stockRankings.length} objective statistical screens: 2Y Regression Z-Score, 14-day Wilder RSI oversold & overbought, 52-week high/low & drawdown, 200-day SMA, MA50/MA200 Golden Cross spread, R² trend consistency, 1-year returns, and 1-year volatility.`}
           </p>
         </div>
         <Link
@@ -181,7 +197,7 @@ export default async function StockRankingsHubPage({
         </Link>
       </div>
 
-      {/* 8 Specialized Ranking Cards with Live Top-3 Previews */}
+      {/* Specialized Ranking Cards with Live Top-3 Previews */}
       <div className="grid gap-6 md:grid-cols-2">
         {stockRankings.map((ranking) => {
           const ranked = getRankedRows(snapshot.rows, ranking.query);
@@ -281,8 +297,8 @@ export default async function StockRankingsHubPage({
       {/* SFC Compliance Disclaimer */}
       <div className="mt-10 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-500 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400">
         {isZh
-          ? `免責聲明：本頁所有榜單與指標（Z-Score、14 日 RSI、52 週回撤、200 天均線乖離、R² 及歷史波幅）均根據公開歷史收市價自動運算，美元參考換算率為 1 USD ≈ ${USD_TO_HKD} HKD。內容純屬客觀統計及教育研究用途，不構成任何證券買賣建議、招攬或未來回報保證。InvestLab 並非香港證監會（SFC）持牌機構。`
-          : `Disclaimer: All rankings and statistical indicators (Z-Score, 14D RSI, 52W drawdown, 200D SMA distance, R², and historical volatility) are computed objectively from historical closing prices (reference FX: 1 USD ≈ ${USD_TO_HKD} HKD). For educational and quantitative research purposes only; nothing on this page constitutes investment advice or a solicitation. InvestLab is not licensed by the Hong Kong SFC.`}
+          ? `免責聲明：本頁所有榜單與指標（Z-Score、14 日 RSI、52 週新高／新低／回撤、200 天均線乖離、50/200 天均線差、R²、近 1 年回報及歷史波幅）均根據公開歷史收市價自動運算，美元參考換算率為 1 USD ≈ ${USD_TO_HKD} HKD。內容純屬客觀統計及教育研究用途，不構成任何證券買賣建議、招攬或未來回報保證。InvestLab 並非香港證監會（SFC）持牌機構。`
+          : `Disclaimer: All rankings and statistical indicators (Z-Score, 14D RSI, 52W high/low/drawdown, 200D SMA distance, MA50/MA200 spread, R², 1Y return, and historical volatility) are computed objectively from historical closing prices (reference FX: 1 USD ≈ ${USD_TO_HKD} HKD). For educational and quantitative research purposes only; nothing on this page constitutes investment advice or a solicitation. InvestLab is not licensed by the Hong Kong SFC.`}
       </div>
     </div>
   );

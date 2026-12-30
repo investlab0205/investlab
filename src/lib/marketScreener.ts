@@ -9,7 +9,9 @@ import {
 import {
   compute52WeekMetrics,
   computeAnnualizedVolatilityPct,
+  computeMaCrossSpread,
   computeReturnPct,
+  computeSma,
   computeSmaDistance,
   computeTechnicalIndicators,
   computeWilderRsi,
@@ -18,7 +20,9 @@ import {
 export {
   compute52WeekMetrics,
   computeAnnualizedVolatilityPct,
+  computeMaCrossSpread,
   computeReturnPct,
+  computeSma,
   computeSmaDistance,
   computeTechnicalIndicators,
   computeWilderRsi,
@@ -43,7 +47,10 @@ export interface ScreenerRow {
   high52w: number;
   low52w: number;
   drawdown52wPct: number;
+  distFrom52wLowPct: number;
+  ma50: number | null;
   ma200: number | null;
+  ma50VsMa200Pct: number | null;
   distFromMa200Pct: number | null;
   volatility1yPct: number | null;
   return1yPct: number | null;
@@ -62,6 +69,9 @@ export type RankingMetricKey =
   | "zScore"
   | "rsi14"
   | "drawdown52wPct"
+  | "distFrom52wLowPct"
+  | "ma50"
+  | "ma50VsMa200Pct"
   | "distFromMa200Pct"
   | "rSquared"
   | "annualizedSlopePct"
@@ -127,7 +137,10 @@ export function getMarketScreenerSnapshot(
         high52w: indicators.high52w,
         low52w: indicators.low52w,
         drawdown52wPct: indicators.drawdown52wPct,
+        distFrom52wLowPct: indicators.distFrom52wLowPct,
+        ma50: indicators.ma50,
         ma200: indicators.ma200,
+        ma50VsMa200Pct: indicators.ma50VsMa200Pct,
         distFromMa200Pct: indicators.distFromMa200Pct,
         volatility1yPct: indicators.volatility1yPct,
         return1yPct: indicators.return1yPct,

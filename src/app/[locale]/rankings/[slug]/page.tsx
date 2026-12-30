@@ -5,11 +5,16 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Locale, siteConfig } from "@/config/site";
 import ratesData from "@/data/rates.json";
 import {
+  formatMetricValue,
   formatPrimaryMetricValue,
   getRankingBySlug,
   stockRankings,
 } from "@/data/rankings";
-import { getSpecializedRanking } from "@/lib/marketScreener";
+import {
+  getSpecializedRanking,
+  RankingMetricKey,
+  ScreenerRow,
+} from "@/lib/marketScreener";
 
 const USD_TO_HKD = ratesData.usdToHkd || 7.8;
 
@@ -36,6 +41,152 @@ function formatPriceInline(value: number, currency: "USD" | "HKD"): string {
 function formatSigned(value: number | null, suffix = "", digits = 1): string {
   if (value === null || !Number.isFinite(value)) return "—";
   return `${value > 0 ? "+" : ""}${value.toFixed(digits)}${suffix}`;
+}
+
+function getPrimaryPillClasses(
+  tone: "emerald" | "blue" | "amber" | "indigo" | "rose"
+): string {
+  switch (tone) {
+    case "emerald":
+      return "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300";
+    case "amber":
+      return "bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300";
+    case "indigo":
+      return "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300";
+    case "rose":
+      return "bg-rose-50 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300";
+    default:
+      return "bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300";
+  }
+}
+
+function formatPrimarySublabel(
+  row: ScreenerRow,
+  metric: RankingMetricKey,
+  isZh: boolean
+): string | null {
+  if (metric === "ma50VsMa200Pct" && row.ma50 !== null && row.ma200 !== null) {
+    return `50D ${row.ma50.toFixed(1)} / 200D ${row.ma200.toFixed(1)}`;
+  }
+  if (metric === "distFrom52wLowPct") {
+    return `${isZh ? "低點" : "Low"} ${row.low52w.toFixed(2)}`;
+  }
+  if (metric === "drawdown52wPct") {
+    return `${isZh ? "高點" : "High"} ${row.high52w.toFixed(2)}`;
+  }
+  return null;
+}
+
+interface SecondaryColumn {
+  key: RankingMetricKey;
+  label: { "zh-hk": string; en: string };
+}
+
+const ALL_SECONDARY_COLUMNS: SecondaryColumn[] = [
+  { key: "zScore", label: { "zh-hk": "2年 Z-Score", en: "2Y Z-Score" } },
+  { key: "rsi14", label: { "zh-hk": "14日 RSI", en: "14D RSI" } },
+  { key: "drawdown52wPct", label: { "zh-hk": "52週回撤", en: "52W DD" } },
+  { key: "distFrom52wLowPct", label: { "zh-hk": "距 52週低", en: "vs 52W Low" } },
+  { key: "distFromMa200Pct", label: { "zh-hk": "距 200天線", en: "vs 200D MA" } },
+  { key: "ma50VsMa200Pct", label: { "zh-hk": "MA50/200", en: "MA50/200" } },
+  { key: "return1yPct", label: { "zh-hk": "1年回報", en: "1Y Ret" } },
+  { key: "rSquared", label: { "zh-hk": "R²", en: "R²" } },
+  { key: "volatility1yPct", label: { "zh-hk": "1年波幅", en: "1Y Vol" } },
+];
+
+function renderSecondaryCell(row: ScreenerRow, key: RankingMetricKey) {
+  switch (key) {
+    case "zScore":
+      return (
+        <span
+          className={`text-xs font-semibold ${
+            row.zScore <= -1
+              ? "text-emerald-600 dark:text-emerald-400"
+              : row.zScore >= 1
+              ? "text-rose-600 dark:text-rose-400"
+              : "text-slate-600 dark:text-slate-300"
+          }`}
+        >
+          {formatSigned(row.zScore, "σ", 2)}
+        </span>
+      );
+    case "rsi14":
+      return (
+        <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
+          {row.rsi14 !== null ? row.rsi14.toFixed(1) : "—"}
+        </span>
+      );
+    case "drawdown52wPct":
+      return (
+        <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
+          {row.drawdown52wPct.toFixed(1)}%
+        </span>
+      );
+    case "distFrom52wLowPct":
+      return (
+        <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
+          {formatMetricValue(row.distFrom52wLowPct, "distFrom52wLowPct")}
+        </span>
+      );
+    case "distFromMa200Pct":
+      return (
+        <span
+          className={`text-xs font-medium ${
+            row.distFromMa200Pct !== null && row.distFromMa200Pct < 0
+              ? "text-rose-600 dark:text-rose-400"
+              : "text-emerald-600 dark:text-emerald-400"
+          }`}
+        >
+          {formatSigned(row.distFromMa200Pct, "%", 1)}
+        </span>
+      );
+    case "ma50VsMa200Pct":
+      return (
+        <span
+          className={`text-xs font-medium ${
+            row.ma50VsMa200Pct === null
+              ? "text-slate-400"
+              : row.ma50VsMa200Pct < 0
+              ? "text-rose-600 dark:text-rose-400"
+              : "text-emerald-600 dark:text-emerald-400"
+          }`}
+        >
+          {formatSigned(row.ma50VsMa200Pct, "%", 1)}
+        </span>
+      );
+    case "return1yPct":
+      return (
+        <span
+          className={`text-xs font-medium ${
+            row.return1yPct === null
+              ? "text-slate-400"
+              : row.return1yPct < 0
+              ? "text-rose-600 dark:text-rose-400"
+              : "text-emerald-600 dark:text-emerald-400"
+          }`}
+        >
+          {formatSigned(row.return1yPct, "%", 1)}
+        </span>
+      );
+    case "rSquared":
+      return (
+        <span className="text-xs text-slate-700 dark:text-slate-300">
+          {row.rSquared.toFixed(2)}
+        </span>
+      );
+    case "volatility1yPct":
+      return (
+        <span className="text-xs text-slate-700 dark:text-slate-300">
+          {row.volatility1yPct !== null ? `${row.volatility1yPct.toFixed(1)}%` : "—"}
+        </span>
+      );
+    default:
+      return (
+        <span className="text-xs text-slate-700 dark:text-slate-300">
+          {formatPrimaryMetricValue(row, key)}
+        </span>
+      );
+  }
 }
 
 export function generateStaticParams() {
@@ -125,16 +276,13 @@ export default async function SpecializedRankingPage({
       ? top10Vals.reduce((acc, v) => acc + v, 0) / top10Vals.length
       : null;
 
-  const formatMetricNumber = (val: number | null) => {
-    if (val === null) return "—";
-    if (ranking.primaryMetric === "zScore" || ranking.primaryMetric === "zScore5y") {
-      return `${val > 0 ? "+" : ""}${val.toFixed(2)}σ`;
-    }
-    if (ranking.primaryMetric === "rsi14") return val.toFixed(1);
-    if (ranking.primaryMetric === "rSquared") return val.toFixed(3);
-    if (ranking.primaryMetric === "volatility1yPct") return `${val.toFixed(1)}%`;
-    return `${val > 0 ? "+" : ""}${val.toFixed(1)}%`;
-  };
+  const secondaryColumns = ALL_SECONDARY_COLUMNS.filter(
+    (col) => col.key !== ranking.primaryMetric
+  );
+  const primaryPillClass = getPrimaryPillClasses(ranking.tone);
+
+  const formatMetricNumber = (val: number | null) =>
+    formatMetricValue(val, ranking.primaryMetric);
 
   // Build dynamic lead FAQ referencing real latest date & top-ranked tickers
   const liveFaq = top1
@@ -335,115 +483,100 @@ export default async function SpecializedRankingPage({
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[920px] text-left text-sm">
+          <table className="w-full min-w-[1060px] text-left text-sm">
             <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
               <tr>
-                <th className="px-4 py-3.5 text-center">#</th>
-                <th className="px-4 py-3.5">{isZh ? "標的" : "Ticker"}</th>
-                <th className="px-3 py-3.5 text-right">{isZh ? "最新收市" : "Close"}</th>
-                <th className="px-3 py-3.5 text-right text-blue-700 dark:text-blue-300">
+                <th className="px-3 py-3.5 text-center">#</th>
+                <th className="px-3 py-3.5">{isZh ? "標的" : "Ticker"}</th>
+                <th className="px-2.5 py-3.5 text-right">{isZh ? "最新收市" : "Close"}</th>
+                <th className="px-2.5 py-3.5 text-right text-blue-700 dark:text-blue-300">
                   {ranking.metricLabel[typedLocale]}
                 </th>
-                <th className="px-3 py-3.5 text-right">{isZh ? "2年 Z-Score" : "2Y Z-Score"}</th>
-                <th className="px-3 py-3.5 text-right">{isZh ? "14日 RSI" : "14D RSI"}</th>
-                <th className="px-3 py-3.5 text-right">{isZh ? "52週回撤" : "52W DD"}</th>
-                <th className="px-3 py-3.5 text-right">{isZh ? "距 200天線" : "vs 200D MA"}</th>
-                <th className="px-3 py-3.5 text-right">R²</th>
-                <th className="px-3 py-3.5 text-right">{isZh ? "1年波幅" : "1Y Vol"}</th>
-                <th className="px-4 py-3.5 text-right">{isZh ? "通道分析" : "Chart"}</th>
+                {secondaryColumns.map((col) => (
+                  <th key={col.key} className="px-2.5 py-3.5 text-right">
+                    {col.label[typedLocale]}
+                  </th>
+                ))}
+                <th className="px-3 py-3.5 text-right">{isZh ? "通道分析" : "Chart"}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-              {rows.map((r, index) => (
-                <tr
-                  key={r.symbol}
-                  className="transition hover:bg-slate-50/80 dark:hover:bg-slate-800/40"
-                >
-                  <td className="px-4 py-3 text-center text-xs font-bold tabular-nums text-slate-400">
-                    {index + 1}
-                  </td>
-                  <td className="px-4 py-3">
-                    <div className="flex items-center gap-2">
+              {rows.map((r, index) => {
+                const sublabel = formatPrimarySublabel(
+                  r,
+                  ranking.primaryMetric,
+                  isZh
+                );
+                return (
+                  <tr
+                    key={r.symbol}
+                    className="transition hover:bg-slate-50/80 dark:hover:bg-slate-800/40"
+                  >
+                    <td className="px-3 py-3 text-center text-xs font-bold tabular-nums text-slate-400">
+                      {index + 1}
+                    </td>
+                    <td className="px-3 py-3">
+                      <div className="flex items-center gap-2">
+                        <Link
+                          href={`/${typedLocale}/regression/${r.slug}/`}
+                          className="font-bold text-slate-900 hover:text-blue-600 dark:text-white dark:hover:text-blue-400"
+                        >
+                          {r.symbol}
+                        </Link>
+                        <span
+                          className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                            r.market === "HK"
+                              ? "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300"
+                              : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                          }`}
+                        >
+                          {r.market}
+                        </span>
+                      </div>
+                      <div className="text-xs text-slate-500 dark:text-slate-400">
+                        {r.name[typedLocale].replace(` (${r.symbol})`, "")}
+                      </div>
+                    </td>
+                    <td className="px-2.5 py-3 text-right font-semibold tabular-nums text-slate-900 dark:text-white">
+                      <div>{formatPrice(r.currentPrice, r.currency)}</div>
+                      {r.currency === "USD" && (
+                        <div className="text-[10px] font-normal text-slate-400">
+                          {formatHkdApprox(r.currentPrice)}
+                        </div>
+                      )}
+                    </td>
+                    <td className="px-2.5 py-3 text-right tabular-nums">
+                      <span
+                        className={`inline-block rounded-md px-2 py-0.5 text-xs font-extrabold ${primaryPillClass}`}
+                      >
+                        {formatPrimaryMetricValue(r, ranking.primaryMetric)}
+                      </span>
+                      {sublabel && (
+                        <div className="mt-0.5 text-[10px] text-slate-400">
+                          {sublabel}
+                        </div>
+                      )}
+                    </td>
+                    {secondaryColumns.map((col) => (
+                      <td
+                        key={col.key}
+                        className="px-2.5 py-3 text-right tabular-nums"
+                      >
+                        {renderSecondaryCell(r, col.key)}
+                      </td>
+                    ))}
+                    <td className="px-3 py-3 text-right">
                       <Link
                         href={`/${typedLocale}/regression/${r.slug}/`}
-                        className="font-bold text-slate-900 hover:text-blue-600 dark:text-white dark:hover:text-blue-400"
+                        className="inline-flex items-center gap-1 rounded-lg bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-100 dark:bg-blue-950/60 dark:text-blue-300"
                       >
-                        {r.symbol}
+                        {isZh ? "詳情" : "Analyze"}
+                        <ArrowRight className="h-3 w-3" />
                       </Link>
-                      <span
-                        className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
-                          r.market === "HK"
-                            ? "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300"
-                            : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
-                        }`}
-                      >
-                        {r.market}
-                      </span>
-                    </div>
-                    <div className="text-xs text-slate-500 dark:text-slate-400">
-                      {r.name[typedLocale].replace(` (${r.symbol})`, "")}
-                    </div>
-                  </td>
-                  <td className="px-3 py-3 text-right font-semibold tabular-nums text-slate-900 dark:text-white">
-                    <div>{formatPrice(r.currentPrice, r.currency)}</div>
-                    {r.currency === "USD" && (
-                      <div className="text-[10px] font-normal text-slate-400">
-                        {formatHkdApprox(r.currentPrice)}
-                      </div>
-                    )}
-                  </td>
-                  <td className="px-3 py-3 text-right tabular-nums">
-                    <span className="inline-block rounded-md bg-blue-50 px-2 py-0.5 text-xs font-extrabold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
-                      {formatPrimaryMetricValue(r, ranking.primaryMetric)}
-                    </span>
-                  </td>
-                  <td className="px-3 py-3 text-right tabular-nums">
-                    <span
-                      className={`text-xs font-semibold ${
-                        r.zScore <= -1
-                          ? "text-emerald-600 dark:text-emerald-400"
-                          : r.zScore >= 1
-                          ? "text-rose-600 dark:text-rose-400"
-                          : "text-slate-600 dark:text-slate-300"
-                      }`}
-                    >
-                      {formatSigned(r.zScore, "σ", 2)}
-                    </span>
-                  </td>
-                  <td className="px-3 py-3 text-right text-xs font-medium tabular-nums text-slate-700 dark:text-slate-300">
-                    {r.rsi14 !== null ? r.rsi14.toFixed(1) : "—"}
-                  </td>
-                  <td className="px-3 py-3 text-right text-xs font-medium tabular-nums text-slate-700 dark:text-slate-300">
-                    {r.drawdown52wPct.toFixed(1)}%
-                  </td>
-                  <td
-                    className={`px-3 py-3 text-right text-xs font-medium tabular-nums ${
-                      r.distFromMa200Pct !== null && r.distFromMa200Pct < 0
-                        ? "text-rose-600 dark:text-rose-400"
-                        : "text-emerald-600 dark:text-emerald-400"
-                    }`}
-                  >
-                    {formatSigned(r.distFromMa200Pct, "%", 1)}
-                  </td>
-                  <td className="px-3 py-3 text-right text-xs tabular-nums text-slate-700 dark:text-slate-300">
-                    {r.rSquared.toFixed(2)}
-                  </td>
-                  <td className="px-3 py-3 text-right text-xs tabular-nums text-slate-700 dark:text-slate-300">
-                    {r.volatility1yPct !== null
-                      ? `${r.volatility1yPct.toFixed(1)}%`
-                      : "—"}
-                  </td>
-                  <td className="px-4 py-3 text-right">
-                    <Link
-                      href={`/${typedLocale}/regression/${r.slug}/`}
-                      className="inline-flex items-center gap-1 rounded-lg bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-100 dark:bg-blue-950/60 dark:text-blue-300"
-                    >
-                      {isZh ? "詳情" : "Analyze"}
-                      <ArrowRight className="h-3 w-3" />
-                    </Link>
-                  </td>
-                </tr>
-              ))}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
