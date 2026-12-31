@@ -880,10 +880,12 @@ export function RelatedResources({
               </div>
 
               <ul className="space-y-2.5">
-                {col.items.map((item) => (
-                  <li key={item.href}>
+                {col.items.map((item) => {
+                  const fullHref = `/${locale}${item.href}`;
+                  return (
+                  <li key={fullHref}>
                     <Link
-                      href={`/${locale}${item.href}`}
+                      href={fullHref}
                       className="group flex items-start justify-between gap-2 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 transition hover:border-blue-400 hover:bg-blue-50/50 dark:border-slate-800 dark:bg-slate-800/40 dark:hover:border-blue-500 dark:hover:bg-blue-950/30"
                     >
                       <div className="min-w-0">
@@ -897,7 +899,8 @@ export function RelatedResources({
                       <ArrowRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-blue-600 dark:group-hover:text-blue-400" />
                     </Link>
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             </div>
           );

@@ -1,0 +1,11 @@
+/screener /zh-hk/screener/ 301
+/screener/ /zh-hk/screener/ 301
+/rankings /zh-hk/rankings/ 301
+/rankings/ /zh-hk/rankings/ 301
+/rankings/* /zh-hk/rankings/:splat 301
+/guides /zh-hk/guides/ 301
+/guides/ /zh-hk/guides/ 301
+/guides/* /zh-hk/guides/:splat 301
+/compare/* /zh-hk/compare/:splat 301
+/tools/* /zh-hk/tools/:splat 301
+/regression/* /zh-hk/regression/:splat 301
