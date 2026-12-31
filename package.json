@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/verify-seo-integrity.mjs",
     "start": "next start",
     "lint": "next lint",
     "test:options": "node --experimental-strip-types src/lib/optionsCalculator.test.ts",
@@ -16,7 +16,8 @@
     "test:expected-move": "node --experimental-strip-types src/lib/expectedMove.test.ts",
     "test:screener": "node --experimental-strip-types src/lib/marketScreener.test.ts",
     "fetch:prices": "node scripts/fetch-prices.mjs",
-    "sync:trahk": "node scripts/sync-trahk-csv.mjs"
+    "sync:trahk": "node scripts/sync-trahk-csv.mjs",
+    "verify:seo": "node scripts/verify-seo-integrity.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.475.0",
