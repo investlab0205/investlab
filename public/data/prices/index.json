@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30",
+  "lastUpdated": "2026-12-31",
   "tickers": [
     {
       "symbol": "SPY",
@@ -9,9 +9,9 @@
       "market": "US",
       "currency": "USD",
       "file": "SPY.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 729.61,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 723.41,
+      "count": 2513
     },
     {
       "symbol": "QQQ",
@@ -21,9 +21,9 @@
       "market": "US",
       "currency": "USD",
       "file": "QQQ.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 669.63,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 662.52,
+      "count": 2513
     },
     {
       "symbol": "VOO",
@@ -33,9 +33,9 @@
       "market": "US",
       "currency": "USD",
       "file": "VOO.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 670.86,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 665.01,
+      "count": 2513
     },
     {
       "symbol": "IWM",
@@ -45,9 +45,9 @@
       "market": "US",
       "currency": "USD",
       "file": "IWM.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 262.45,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 259.94,
+      "count": 2513
     },
     {
       "symbol": "GLD",
@@ -57,9 +57,9 @@
       "market": "US",
       "currency": "USD",
       "file": "GLD.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 322.23,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 326.88,
+      "count": 2513
     },
     {
       "symbol": "TLT",
@@ -69,9 +69,9 @@
       "market": "US",
       "currency": "USD",
       "file": "TLT.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 79.17,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 77.79,
+      "count": 2513
     },
     {
       "symbol": "NVDA",
@@ -81,9 +81,9 @@
       "market": "US",
       "currency": "USD",
       "file": "NVDA.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 136.67,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 134.85,
+      "count": 2513
     },
     {
       "symbol": "AAPL",
@@ -93,9 +93,9 @@
       "market": "US",
       "currency": "USD",
       "file": "AAPL.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 339.98,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 337.33,
+      "count": 2513
     },
     {
       "symbol": "MSFT",
@@ -105,9 +105,9 @@
       "market": "US",
       "currency": "USD",
       "file": "MSFT.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 462.17,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 457.31,
+      "count": 2513
     },
     {
       "symbol": "TSLA",
@@ -117,9 +117,9 @@
       "market": "US",
       "currency": "USD",
       "file": "TSLA.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 387.54,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 389.99,
+      "count": 2513
     },
     {
       "symbol": "AMZN",
@@ -129,9 +129,9 @@
       "market": "US",
       "currency": "USD",
       "file": "AMZN.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 271.84,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 270.02,
+      "count": 2513
     },
     {
       "symbol": "META",
@@ -141,9 +141,9 @@
       "market": "US",
       "currency": "USD",
       "file": "META.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 705.19,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 703.13,
+      "count": 2513
     },
     {
       "symbol": "GOOGL",
@@ -153,9 +153,9 @@
       "market": "US",
       "currency": "USD",
       "file": "GOOGL.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 282.05,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 281.25,
+      "count": 2513
     },
     {
       "symbol": "TSM",
@@ -165,9 +165,9 @@
       "market": "US",
       "currency": "USD",
       "file": "TSM.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 341.38,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 339.09,
+      "count": 2513
     },
     {
       "symbol": "AMD",
@@ -177,9 +177,9 @@
       "market": "US",
       "currency": "USD",
       "file": "AMD.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 473.05,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 466.37,
+      "count": 2513
     },
     {
       "symbol": "PLTR",
@@ -189,9 +189,9 @@
       "market": "US",
       "currency": "USD",
       "file": "PLTR.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 212.92,
-      "count": 1570
+      "lastDate": "2026-12-31",
+      "lastClose": 210.54,
+      "count": 1571
     },
     {
       "symbol": "AVGO",
@@ -201,9 +201,9 @@
       "market": "US",
       "currency": "USD",
       "file": "AVGO.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 393.69,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 386.85,
+      "count": 2513
     },
     {
       "symbol": "NFLX",
@@ -213,9 +213,9 @@
       "market": "US",
       "currency": "USD",
       "file": "NFLX.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 62.28,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 62.34,
+      "count": 2513
     },
     {
       "symbol": "COST",
@@ -225,9 +225,9 @@
       "market": "US",
       "currency": "USD",
       "file": "COST.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 1053.83,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 1051.37,
+      "count": 2513
     },
     {
       "symbol": "BRK-B",
@@ -237,9 +237,9 @@
       "market": "US",
       "currency": "USD",
       "file": "BRK-B.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 591.36,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 587.01,
+      "count": 2513
     },
     {
       "symbol": "COIN",
@@ -249,9 +249,9 @@
       "market": "US",
       "currency": "USD",
       "file": "COIN.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 93.3,
-      "count": 1436
+      "lastDate": "2026-12-31",
+      "lastClose": 94.46,
+      "count": 1437
     },
     {
       "symbol": "VTI",
@@ -261,9 +261,9 @@
       "market": "US",
       "currency": "USD",
       "file": "VTI.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 359.52,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 356.39,
+      "count": 2513
     },
     {
       "symbol": "SCHD",
@@ -273,9 +273,9 @@
       "market": "US",
       "currency": "USD",
       "file": "SCHD.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 34.71,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 34.52,
+      "count": 2513
     },
     {
       "symbol": "JEPI",
@@ -285,9 +285,9 @@
       "market": "US",
       "currency": "USD",
       "file": "JEPI.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 56.71,
-      "count": 1661
+      "lastDate": "2026-12-31",
+      "lastClose": 55.87,
+      "count": 1662
     },
     {
       "symbol": "JEPQ",
@@ -297,9 +297,9 @@
       "market": "US",
       "currency": "USD",
       "file": "JEPQ.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 55.15,
-      "count": 1169
+      "lastDate": "2026-12-31",
+      "lastClose": 54.04,
+      "count": 1170
     },
     {
       "symbol": "VGT",
@@ -309,9 +309,9 @@
       "market": "US",
       "currency": "USD",
       "file": "VGT.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 107.5,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 106.07,
+      "count": 2513
     },
     {
       "symbol": "SMH",
@@ -321,9 +321,9 @@
       "market": "US",
       "currency": "USD",
       "file": "SMH.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 437.14,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 431.04,
+      "count": 2513
     },
     {
       "symbol": "SOXX",
@@ -333,9 +333,9 @@
       "market": "US",
       "currency": "USD",
       "file": "SOXX.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 137.82,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 135.67,
+      "count": 2513
     },
     {
       "symbol": "ARKK",
@@ -345,9 +345,9 @@
       "market": "US",
       "currency": "USD",
       "file": "ARKK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 74.67,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 74.07,
+      "count": 2513
     },
     {
       "symbol": "DIA",
@@ -357,9 +357,9 @@
       "market": "US",
       "currency": "USD",
       "file": "DIA.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 498.8,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 494.26,
+      "count": 2513
     },
     {
       "symbol": "XLF",
@@ -369,9 +369,9 @@
       "market": "US",
       "currency": "USD",
       "file": "XLF.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 55.43,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 54.9,
+      "count": 2513
     },
     {
       "symbol": "XLE",
@@ -381,9 +381,9 @@
       "market": "US",
       "currency": "USD",
       "file": "XLE.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 62.67,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 62.74,
+      "count": 2513
     },
     {
       "symbol": "VNQ",
@@ -393,9 +393,9 @@
       "market": "US",
       "currency": "USD",
       "file": "VNQ.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 96.1,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 94.81,
+      "count": 2513
     },
     {
       "symbol": "JPM",
@@ -405,9 +405,9 @@
       "market": "US",
       "currency": "USD",
       "file": "JPM.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 308.22,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 305.29,
+      "count": 2513
     },
     {
       "symbol": "BAC",
@@ -417,9 +417,9 @@
       "market": "US",
       "currency": "USD",
       "file": "BAC.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 46.7,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 46.49,
+      "count": 2513
     },
     {
       "symbol": "V",
@@ -429,9 +429,9 @@
       "market": "US",
       "currency": "USD",
       "file": "V.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 443.11,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 434.24,
+      "count": 2513
     },
     {
       "symbol": "MA",
@@ -441,9 +441,9 @@
       "market": "US",
       "currency": "USD",
       "file": "MA.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 676.52,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 663.6,
+      "count": 2513
     },
     {
       "symbol": "UNH",
@@ -453,9 +453,9 @@
       "market": "US",
       "currency": "USD",
       "file": "UNH.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 349.5,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 350.1,
+      "count": 2513
     },
     {
       "symbol": "LLY",
@@ -465,9 +465,9 @@
       "market": "US",
       "currency": "USD",
       "file": "LLY.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 1339.25,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 1326.73,
+      "count": 2513
     },
     {
       "symbol": "JNJ",
@@ -477,9 +477,9 @@
       "market": "US",
       "currency": "USD",
       "file": "JNJ.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 257.93,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 257.09,
+      "count": 2513
     },
     {
       "symbol": "PG",
@@ -489,9 +489,9 @@
       "market": "US",
       "currency": "USD",
       "file": "PG.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 173.85,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 172.63,
+      "count": 2513
     },
     {
       "symbol": "KO",
@@ -501,9 +501,9 @@
       "market": "US",
       "currency": "USD",
       "file": "KO.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 94.11,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 93.24,
+      "count": 2513
     },
     {
       "symbol": "PEP",
@@ -513,9 +513,9 @@
       "market": "US",
       "currency": "USD",
       "file": "PEP.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 138.78,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 139.26,
+      "count": 2513
     },
     {
       "symbol": "WMT",
@@ -525,9 +525,9 @@
       "market": "US",
       "currency": "USD",
       "file": "WMT.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 123.3,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 123.21,
+      "count": 2513
     },
     {
       "symbol": "HD",
@@ -537,9 +537,9 @@
       "market": "US",
       "currency": "USD",
       "file": "HD.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 324.49,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 319.86,
+      "count": 2513
     },
     {
       "symbol": "MCD",
@@ -549,9 +549,9 @@
       "market": "US",
       "currency": "USD",
       "file": "MCD.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 288.72,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 288.55,
+      "count": 2513
     },
     {
       "symbol": "DIS",
@@ -561,9 +561,9 @@
       "market": "US",
       "currency": "USD",
       "file": "DIS.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 134.86,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 133.12,
+      "count": 2513
     },
     {
       "symbol": "INTC",
@@ -573,9 +573,9 @@
       "market": "US",
       "currency": "USD",
       "file": "INTC.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 56.57,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 55.52,
+      "count": 2513
     },
     {
       "symbol": "MU",
@@ -585,9 +585,9 @@
       "market": "US",
       "currency": "USD",
       "file": "MU.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 698.22,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 680.03,
+      "count": 2513
     },
     {
       "symbol": "ARM",
@@ -597,9 +597,9 @@
       "market": "US",
       "currency": "USD",
       "file": "ARM.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 175.4,
-      "count": 827
+      "lastDate": "2026-12-31",
+      "lastClose": 171.56,
+      "count": 828
     },
     {
       "symbol": "QCOM",
@@ -609,9 +609,9 @@
       "market": "US",
       "currency": "USD",
       "file": "QCOM.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 160.38,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 158.28,
+      "count": 2513
     },
     {
       "symbol": "ORCL",
@@ -621,9 +621,9 @@
       "market": "US",
       "currency": "USD",
       "file": "ORCL.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 113.42,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 111.04,
+      "count": 2513
     },
     {
       "symbol": "CRM",
@@ -633,9 +633,9 @@
       "market": "US",
       "currency": "USD",
       "file": "CRM.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 152.95,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 152.53,
+      "count": 2513
     },
     {
       "symbol": "ADBE",
@@ -645,9 +645,9 @@
       "market": "US",
       "currency": "USD",
       "file": "ADBE.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 201.79,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 202.2,
+      "count": 2513
     },
     {
       "symbol": "UBER",
@@ -657,9 +657,9 @@
       "market": "US",
       "currency": "USD",
       "file": "UBER.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 58.27,
-      "count": 1921
+      "lastDate": "2026-12-31",
+      "lastClose": 58.37,
+      "count": 1922
     },
     {
       "symbol": "SHOP",
@@ -669,9 +669,9 @@
       "market": "US",
       "currency": "USD",
       "file": "SHOP.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 176.06,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 172.11,
+      "count": 2513
     },
     {
       "symbol": "MSTR",
@@ -681,9 +681,9 @@
       "market": "US",
       "currency": "USD",
       "file": "MSTR.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 62.42,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 64.1,
+      "count": 2513
     },
     {
       "symbol": "BABA",
@@ -693,9 +693,9 @@
       "market": "US",
       "currency": "USD",
       "file": "BABA.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 81.58,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 82.19,
+      "count": 2513
     },
     {
       "symbol": "PDD",
@@ -705,9 +705,9 @@
       "market": "US",
       "currency": "USD",
       "file": "PDD.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 86.02,
-      "count": 2119
+      "lastDate": "2026-12-31",
+      "lastClose": 86.48,
+      "count": 2120
     },
     {
       "symbol": "NIO",
@@ -717,9 +717,9 @@
       "market": "US",
       "currency": "USD",
       "file": "NIO.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 2.5,
-      "count": 2086
+      "lastDate": "2026-12-31",
+      "lastClose": 2.53,
+      "count": 2087
     },
     {
       "symbol": "XOM",
@@ -729,9 +729,9 @@
       "market": "US",
       "currency": "USD",
       "file": "XOM.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 161.81,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 163.73,
+      "count": 2513
     },
     {
       "symbol": "GDX",
@@ -741,9 +741,9 @@
       "market": "US",
       "currency": "USD",
       "file": "GDX.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 74.08,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 75.06,
+      "count": 2513
     },
     {
       "symbol": "GDXJ",
@@ -753,9 +753,9 @@
       "market": "US",
       "currency": "USD",
       "file": "GDXJ.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 88.91,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 90.48,
+      "count": 2513
     },
     {
       "symbol": "SLV",
@@ -765,9 +765,9 @@
       "market": "US",
       "currency": "USD",
       "file": "SLV.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 36.42,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 38.03,
+      "count": 2513
     },
     {
       "symbol": "IBIT",
@@ -777,9 +777,9 @@
       "market": "US",
       "currency": "USD",
       "file": "IBIT.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 27.3,
-      "count": 745
+      "lastDate": "2026-12-31",
+      "lastClose": 27.86,
+      "count": 746
     },
     {
       "symbol": "QQQM",
@@ -789,9 +789,9 @@
       "market": "US",
       "currency": "USD",
       "file": "QQQM.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 275.75,
-      "count": 1561
+      "lastDate": "2026-12-31",
+      "lastClose": 272.84,
+      "count": 1562
     },
     {
       "symbol": "VT",
@@ -801,9 +801,9 @@
       "market": "US",
       "currency": "USD",
       "file": "VT.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 148.98,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 148.18,
+      "count": 2513
     },
     {
       "symbol": "VXUS",
@@ -813,9 +813,9 @@
       "market": "US",
       "currency": "USD",
       "file": "VXUS.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 77.57,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 77.28,
+      "count": 2513
     },
     {
       "symbol": "VIG",
@@ -825,9 +825,9 @@
       "market": "US",
       "currency": "USD",
       "file": "VIG.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 243.25,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 240.95,
+      "count": 2513
     },
     {
       "symbol": "VYM",
@@ -837,9 +837,9 @@
       "market": "US",
       "currency": "USD",
       "file": "VYM.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 160,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 158.82,
+      "count": 2513
     },
     {
       "symbol": "DGRO",
@@ -849,9 +849,9 @@
       "market": "US",
       "currency": "USD",
       "file": "DGRO.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 78.83,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 78.27,
+      "count": 2513
     },
     {
       "symbol": "XLK",
@@ -861,9 +861,9 @@
       "market": "US",
       "currency": "USD",
       "file": "XLK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 165.25,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 162.99,
+      "count": 2513
     },
     {
       "symbol": "XLV",
@@ -873,9 +873,9 @@
       "market": "US",
       "currency": "USD",
       "file": "XLV.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 180.7,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 179.66,
+      "count": 2513
     },
     {
       "symbol": "XLI",
@@ -885,9 +885,9 @@
       "market": "US",
       "currency": "USD",
       "file": "XLI.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 167.89,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 165.39,
+      "count": 2513
     },
     {
       "symbol": "XLU",
@@ -897,9 +897,9 @@
       "market": "US",
       "currency": "USD",
       "file": "XLU.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 43,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 42.62,
+      "count": 2513
     },
     {
       "symbol": "SGOV",
@@ -909,9 +909,9 @@
       "market": "US",
       "currency": "USD",
       "file": "SGOV.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 100.4,
-      "count": 1655
+      "lastDate": "2026-12-31",
+      "lastClose": 100.46,
+      "count": 1656
     },
     {
       "symbol": "USO",
@@ -921,9 +921,9 @@
       "market": "US",
       "currency": "USD",
       "file": "USO.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 130.31,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 136.25,
+      "count": 2513
     },
     {
       "symbol": "HOOD",
@@ -933,9 +933,9 @@
       "market": "US",
       "currency": "USD",
       "file": "HOOD.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 70.28,
-      "count": 1362
+      "lastDate": "2026-12-31",
+      "lastClose": 69.96,
+      "count": 1363
     },
     {
       "symbol": "SOFI",
@@ -945,9 +945,9 @@
       "market": "US",
       "currency": "USD",
       "file": "SOFI.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 12.7,
-      "count": 1505
+      "lastDate": "2026-12-31",
+      "lastClose": 12.65,
+      "count": 1506
     },
     {
       "symbol": "CRWD",
@@ -957,9 +957,9 @@
       "market": "US",
       "currency": "USD",
       "file": "CRWD.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 272.1,
-      "count": 1899
+      "lastDate": "2026-12-31",
+      "lastClose": 269.57,
+      "count": 1900
     },
     {
       "symbol": "PANW",
@@ -969,9 +969,9 @@
       "market": "US",
       "currency": "USD",
       "file": "PANW.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 522.92,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 514.17,
+      "count": 2513
     },
     {
       "symbol": "ABNB",
@@ -981,9 +981,9 @@
       "market": "US",
       "currency": "USD",
       "file": "ABNB.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 181.71,
-      "count": 1520
+      "lastDate": "2026-12-31",
+      "lastClose": 178.1,
+      "count": 1521
     },
     {
       "symbol": "SNOW",
@@ -993,9 +993,9 @@
       "market": "US",
       "currency": "USD",
       "file": "SNOW.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 306.89,
-      "count": 1580
+      "lastDate": "2026-12-31",
+      "lastClose": 312.8,
+      "count": 1581
     },
     {
       "symbol": "NOW",
@@ -1005,9 +1005,9 @@
       "market": "US",
       "currency": "USD",
       "file": "NOW.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 81.02,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 81.63,
+      "count": 2513
     },
     {
       "symbol": "APP",
@@ -1017,9 +1017,9 @@
       "market": "US",
       "currency": "USD",
       "file": "APP.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 495.14,
-      "count": 1435
+      "lastDate": "2026-12-31",
+      "lastClose": 493.24,
+      "count": 1436
     },
     {
       "symbol": "RDDT",
@@ -1029,9 +1029,9 @@
       "market": "US",
       "currency": "USD",
       "file": "RDDT.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 107.59,
-      "count": 697
+      "lastDate": "2026-12-31",
+      "lastClose": 104.87,
+      "count": 698
     },
     {
       "symbol": "CEG",
@@ -1041,9 +1041,9 @@
       "market": "US",
       "currency": "USD",
       "file": "CEG.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 270.99,
-      "count": 1242
+      "lastDate": "2026-12-31",
+      "lastClose": 267.2,
+      "count": 1243
     },
     {
       "symbol": "VST",
@@ -1053,9 +1053,9 @@
       "market": "US",
       "currency": "USD",
       "file": "VST.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 142.48,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 138.68,
+      "count": 2513
     },
     {
       "symbol": "O",
@@ -1065,9 +1065,9 @@
       "market": "US",
       "currency": "USD",
       "file": "O.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 58.91,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 57.68,
+      "count": 2513
     },
     {
       "symbol": "SMCI",
@@ -1077,9 +1077,9 @@
       "market": "US",
       "currency": "USD",
       "file": "SMCI.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 26.07,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 25.65,
+      "count": 2513
     },
     {
       "symbol": "ASML",
@@ -1089,9 +1089,9 @@
       "market": "US",
       "currency": "USD",
       "file": "ASML.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 1367.67,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 1354.29,
+      "count": 2513
     },
     {
       "symbol": "LRCX",
@@ -1101,9 +1101,9 @@
       "market": "US",
       "currency": "USD",
       "file": "LRCX.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 175.84,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 172.29,
+      "count": 2513
     },
     {
       "symbol": "AMAT",
@@ -1113,9 +1113,9 @@
       "market": "US",
       "currency": "USD",
       "file": "AMAT.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 291.13,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 286.24,
+      "count": 2513
     },
     {
       "symbol": "KLAC",
@@ -1125,9 +1125,9 @@
       "market": "US",
       "currency": "USD",
       "file": "KLAC.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 137.29,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 134.24,
+      "count": 2513
     },
     {
       "symbol": "TXN",
@@ -1137,9 +1137,9 @@
       "market": "US",
       "currency": "USD",
       "file": "TXN.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 287.08,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 283.62,
+      "count": 2513
     },
     {
       "symbol": "IBM",
@@ -1149,9 +1149,9 @@
       "market": "US",
       "currency": "USD",
       "file": "IBM.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 285.59,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 279.22,
+      "count": 2513
     },
     {
       "symbol": "CSCO",
@@ -1161,9 +1161,9 @@
       "market": "US",
       "currency": "USD",
       "file": "CSCO.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 137.38,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 134.31,
+      "count": 2513
     },
     {
       "symbol": "PYPL",
@@ -1173,9 +1173,9 @@
       "market": "US",
       "currency": "USD",
       "file": "PYPL.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 55.84,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 54.48,
+      "count": 2513
     },
     {
       "symbol": "NET",
@@ -1185,9 +1185,9 @@
       "market": "US",
       "currency": "USD",
       "file": "NET.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 417.01,
-      "count": 1834
+      "lastDate": "2026-12-31",
+      "lastClose": 410.41,
+      "count": 1835
     },
     {
       "symbol": "DDOG",
@@ -1197,9 +1197,9 @@
       "market": "US",
       "currency": "USD",
       "file": "DDOG.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 202.44,
-      "count": 1830
+      "lastDate": "2026-12-31",
+      "lastClose": 200.73,
+      "count": 1831
     },
     {
       "symbol": "SPOT",
@@ -1209,9 +1209,9 @@
       "market": "US",
       "currency": "USD",
       "file": "SPOT.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 622.88,
-      "count": 2199
+      "lastDate": "2026-12-31",
+      "lastClose": 624.02,
+      "count": 2200
     },
     {
       "symbol": "RBLX",
@@ -1221,9 +1221,9 @@
       "market": "US",
       "currency": "USD",
       "file": "RBLX.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 79.05,
-      "count": 1460
+      "lastDate": "2026-12-31",
+      "lastClose": 78.7,
+      "count": 1461
     },
     {
       "symbol": "DKNG",
@@ -1233,9 +1233,9 @@
       "market": "US",
       "currency": "USD",
       "file": "DKNG.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 17.35,
-      "count": 1869
+      "lastDate": "2026-12-31",
+      "lastClose": 17.42,
+      "count": 1870
     },
     {
       "symbol": "MARA",
@@ -1245,9 +1245,9 @@
       "market": "US",
       "currency": "USD",
       "file": "MARA.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 4.47,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 4.46,
+      "count": 2513
     },
     {
       "symbol": "BA",
@@ -1257,9 +1257,9 @@
       "market": "US",
       "currency": "USD",
       "file": "BA.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 160.59,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 158.98,
+      "count": 2513
     },
     {
       "symbol": "CAT",
@@ -1269,9 +1269,9 @@
       "market": "US",
       "currency": "USD",
       "file": "CAT.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 574.12,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 567.74,
+      "count": 2513
     },
     {
       "symbol": "GE",
@@ -1281,9 +1281,9 @@
       "market": "US",
       "currency": "USD",
       "file": "GE.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 351.43,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 340.96,
+      "count": 2513
     },
     {
       "symbol": "LMT",
@@ -1293,9 +1293,9 @@
       "market": "US",
       "currency": "USD",
       "file": "LMT.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 634.31,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 628.87,
+      "count": 2513
     },
     {
       "symbol": "RTX",
@@ -1305,9 +1305,9 @@
       "market": "US",
       "currency": "USD",
       "file": "RTX.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 209.3,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 207.66,
+      "count": 2513
     },
     {
       "symbol": "GS",
@@ -1317,9 +1317,9 @@
       "market": "US",
       "currency": "USD",
       "file": "GS.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 803.22,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 797.02,
+      "count": 2513
     },
     {
       "symbol": "MS",
@@ -1329,9 +1329,9 @@
       "market": "US",
       "currency": "USD",
       "file": "MS.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 164.37,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 163.47,
+      "count": 2513
     },
     {
       "symbol": "C",
@@ -1341,9 +1341,9 @@
       "market": "US",
       "currency": "USD",
       "file": "C.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 110.65,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 109.7,
+      "count": 2513
     },
     {
       "symbol": "WFC",
@@ -1353,9 +1353,9 @@
       "market": "US",
       "currency": "USD",
       "file": "WFC.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 78.48,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 78.06,
+      "count": 2513
     },
     {
       "symbol": "CVX",
@@ -1365,9 +1365,9 @@
       "market": "US",
       "currency": "USD",
       "file": "CVX.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 213.12,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 215.87,
+      "count": 2513
     },
     {
       "symbol": "NKE",
@@ -1377,9 +1377,9 @@
       "market": "US",
       "currency": "USD",
       "file": "NKE.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 32.47,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 32.44,
+      "count": 2513
     },
     {
       "symbol": "SBUX",
@@ -1389,9 +1389,9 @@
       "market": "US",
       "currency": "USD",
       "file": "SBUX.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 107.37,
-      "count": 2512
+      "lastDate": "2026-12-31",
+      "lastClose": 105.71,
+      "count": 2513
     },
     {
       "symbol": "2800.HK",
@@ -1401,8 +1401,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "2800.HK.json",
-      "lastDate": "2026-12-29",
-      "lastClose": 22.66,
+      "lastDate": "2026-12-30",
+      "lastClose": 22.92,
       "count": 2460
     },
     {
@@ -1413,8 +1413,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0001.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 64.85,
+      "lastDate": "2026-12-31",
+      "lastClose": 64.45,
       "count": 2462
     },
     {
@@ -1425,8 +1425,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0002.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 77.75,
+      "lastDate": "2026-12-31",
+      "lastClose": 77.45,
       "count": 2462
     },
     {
@@ -1437,8 +1437,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0003.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 7.39,
+      "lastDate": "2026-12-31",
+      "lastClose": 7.38,
       "count": 2462
     },
     {
@@ -1449,8 +1449,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0005.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 123.2,
+      "lastDate": "2026-12-31",
+      "lastClose": 122.2,
       "count": 2462
     },
     {
@@ -1461,8 +1461,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0006.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 65,
+      "lastDate": "2026-12-31",
+      "lastClose": 65.15,
       "count": 2462
     },
     {
@@ -1473,8 +1473,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0012.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 29,
+      "lastDate": "2026-12-31",
+      "lastClose": 28.84,
       "count": 2462
     },
     {
@@ -1485,8 +1485,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0016.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 107.5,
+      "lastDate": "2026-12-31",
+      "lastClose": 106,
       "count": 2462
     },
     {
@@ -1497,8 +1497,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0017.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 2.87,
+      "lastDate": "2026-12-31",
+      "lastClose": 2.52,
       "count": 2462
     },
     {
@@ -1509,7 +1509,7 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0027.HK.json",
-      "lastDate": "2026-12-30",
+      "lastDate": "2026-12-31",
       "lastClose": 31.14,
       "count": 2462
     },
@@ -1521,8 +1521,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0066.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 31.38,
+      "lastDate": "2026-12-31",
+      "lastClose": 31.3,
       "count": 2462
     },
     {
@@ -1533,8 +1533,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0101.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 6.16,
+      "lastDate": "2026-12-31",
+      "lastClose": 6.15,
       "count": 2462
     },
     {
@@ -1545,8 +1545,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0175.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 14.36,
+      "lastDate": "2026-12-31",
+      "lastClose": 14.64,
       "count": 2462
     },
     {
@@ -1557,8 +1557,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0241.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 2.7,
+      "lastDate": "2026-12-31",
+      "lastClose": 2.69,
       "count": 2462
     },
     {
@@ -1569,8 +1569,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0267.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 13.67,
+      "lastDate": "2026-12-31",
+      "lastClose": 13.76,
       "count": 2462
     },
     {
@@ -1581,8 +1581,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0285.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 17.8,
+      "lastDate": "2026-12-31",
+      "lastClose": 17.93,
       "count": 2462
     },
     {
@@ -1593,8 +1593,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0288.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 7.18,
+      "lastDate": "2026-12-31",
+      "lastClose": 7.07,
       "count": 2462
     },
     {
@@ -1605,8 +1605,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0291.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 24.5,
+      "lastDate": "2026-12-31",
+      "lastClose": 24.38,
       "count": 2462
     },
     {
@@ -1617,8 +1617,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0316.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 159.2,
+      "lastDate": "2026-12-31",
+      "lastClose": 159.4,
       "count": 2462
     },
     {
@@ -1629,8 +1629,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0322.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 14.08,
+      "lastDate": "2026-12-31",
+      "lastClose": 14.05,
       "count": 2462
     },
     {
@@ -1641,8 +1641,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0386.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 4.76,
+      "lastDate": "2026-12-31",
+      "lastClose": 4.74,
       "count": 2462
     },
     {
@@ -1653,8 +1653,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0388.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 358.6,
+      "lastDate": "2026-12-31",
+      "lastClose": 359.6,
       "count": 2462
     },
     {
@@ -1665,8 +1665,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0669.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 138.2,
+      "lastDate": "2026-12-31",
+      "lastClose": 139.9,
       "count": 2462
     },
     {
@@ -1677,8 +1677,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0688.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 11.17,
+      "lastDate": "2026-12-31",
+      "lastClose": 11.18,
       "count": 2462
     },
     {
@@ -1689,8 +1689,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0700.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 352.8,
+      "lastDate": "2026-12-31",
+      "lastClose": 349,
       "count": 2462
     },
     {
@@ -1701,8 +1701,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0762.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 5.39,
+      "lastDate": "2026-12-31",
+      "lastClose": 5.38,
       "count": 2462
     },
     {
@@ -1713,8 +1713,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0823.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 39.92,
+      "lastDate": "2026-12-31",
+      "lastClose": 39.78,
       "count": 2462
     },
     {
@@ -1725,8 +1725,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0836.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 20.74,
+      "lastDate": "2026-12-31",
+      "lastClose": 21,
       "count": 2462
     },
     {
@@ -1737,8 +1737,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0857.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 10.04,
+      "lastDate": "2026-12-31",
+      "lastClose": 10.05,
       "count": 2462
     },
     {
@@ -1749,8 +1749,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0868.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 7.61,
+      "lastDate": "2026-12-31",
+      "lastClose": 7.74,
       "count": 2462
     },
     {
@@ -1761,8 +1761,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0881.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 1.41,
+      "lastDate": "2026-12-31",
+      "lastClose": 1.38,
       "count": 2462
     },
     {
@@ -1773,8 +1773,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0883.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 22.44,
+      "lastDate": "2026-12-31",
+      "lastClose": 22.3,
       "count": 2462
     },
     {
@@ -1785,8 +1785,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0939.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 10.67,
+      "lastDate": "2026-12-31",
+      "lastClose": 10.7,
       "count": 2462
     },
     {
@@ -1797,8 +1797,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0941.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 80.6,
+      "lastDate": "2026-12-31",
+      "lastClose": 80.25,
       "count": 2462
     },
     {
@@ -1809,8 +1809,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0960.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 3.37,
+      "lastDate": "2026-12-31",
+      "lastClose": 3.32,
       "count": 2462
     },
     {
@@ -1821,8 +1821,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0968.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 1.72,
+      "lastDate": "2026-12-31",
+      "lastClose": 1.74,
       "count": 2462
     },
     {
@@ -1833,8 +1833,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0981.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 42.56,
+      "lastDate": "2026-12-31",
+      "lastClose": 42.6,
       "count": 2462
     },
     {
@@ -1845,8 +1845,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "0992.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 19.47,
+      "lastDate": "2026-12-31",
+      "lastClose": 19.43,
       "count": 2462
     },
     {
@@ -1857,9 +1857,9 @@
       "market": "HK",
       "currency": "HKD",
       "file": "1024.HK.json",
-      "lastDate": "2026-12-30",
+      "lastDate": "2026-12-31",
       "lastClose": 22.12,
-      "count": 1450
+      "count": 1451
     },
     {
       "symbol": "1038.HK",
@@ -1869,8 +1869,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "1038.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 71.4,
+      "lastDate": "2026-12-31",
+      "lastClose": 71.3,
       "count": 2462
     },
     {
@@ -1881,8 +1881,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "1044.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 22.02,
+      "lastDate": "2026-12-31",
+      "lastClose": 21.68,
       "count": 2462
     },
     {
@@ -1893,8 +1893,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "1088.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 42.86,
+      "lastDate": "2026-12-31",
+      "lastClose": 42.9,
       "count": 2462
     },
     {
@@ -1905,8 +1905,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "1093.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 7.94,
+      "lastDate": "2026-12-31",
+      "lastClose": 8.12,
       "count": 2462
     },
     {
@@ -1917,8 +1917,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "1099.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 17.97,
+      "lastDate": "2026-12-31",
+      "lastClose": 17.91,
       "count": 2462
     },
     {
@@ -1929,8 +1929,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "1109.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 26.76,
+      "lastDate": "2026-12-31",
+      "lastClose": 26.46,
       "count": 2462
     },
     {
@@ -1941,8 +1941,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "1113.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 51.35,
+      "lastDate": "2026-12-31",
+      "lastClose": 50.65,
       "count": 2462
     },
     {
@@ -1953,8 +1953,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "1177.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 6.15,
+      "lastDate": "2026-12-31",
+      "lastClose": 6.22,
       "count": 2462
     },
     {
@@ -1965,9 +1965,9 @@
       "market": "HK",
       "currency": "HKD",
       "file": "1209.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 40.56,
-      "count": 1490
+      "lastDate": "2026-12-31",
+      "lastClose": 40.9,
+      "count": 1491
     },
     {
       "symbol": "1211.HK",
@@ -1977,8 +1977,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "1211.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 59.25,
+      "lastDate": "2026-12-31",
+      "lastClose": 59.85,
       "count": 2462
     },
     {
@@ -1989,8 +1989,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "1299.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 73.75,
+      "lastDate": "2026-12-31",
+      "lastClose": 73.5,
       "count": 2462
     },
     {
@@ -2001,8 +2001,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "1378.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 16.71,
+      "lastDate": "2026-12-31",
+      "lastClose": 16.77,
       "count": 2462
     },
     {
@@ -2013,8 +2013,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "1398.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 8.12,
+      "lastDate": "2026-12-31",
+      "lastClose": 8.11,
       "count": 2462
     },
     {
@@ -2025,9 +2025,9 @@
       "market": "HK",
       "currency": "HKD",
       "file": "1810.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 24.12,
-      "count": 2089
+      "lastDate": "2026-12-31",
+      "lastClose": 24.46,
+      "count": 2090
     },
     {
       "symbol": "1876.HK",
@@ -2037,9 +2037,9 @@
       "market": "HK",
       "currency": "HKD",
       "file": "1876.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 6.25,
-      "count": 1785
+      "lastDate": "2026-12-31",
+      "lastClose": 6.24,
+      "count": 1786
     },
     {
       "symbol": "1928.HK",
@@ -2049,8 +2049,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "1928.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 9.59,
+      "lastDate": "2026-12-31",
+      "lastClose": 9.4,
       "count": 2462
     },
     {
@@ -2061,8 +2061,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "1929.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 11.96,
+      "lastDate": "2026-12-31",
+      "lastClose": 12.02,
       "count": 2462
     },
     {
@@ -2073,9 +2073,9 @@
       "market": "HK",
       "currency": "HKD",
       "file": "1997.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 34.02,
-      "count": 2245
+      "lastDate": "2026-12-31",
+      "lastClose": 33.7,
+      "count": 2246
     },
     {
       "symbol": "2015.HK",
@@ -2085,9 +2085,9 @@
       "market": "HK",
       "currency": "HKD",
       "file": "2015.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 48.62,
-      "count": 1324
+      "lastDate": "2026-12-31",
+      "lastClose": 48.44,
+      "count": 1325
     },
     {
       "symbol": "2020.HK",
@@ -2097,7 +2097,7 @@
       "market": "HK",
       "currency": "HKD",
       "file": "2020.HK.json",
-      "lastDate": "2026-12-30",
+      "lastDate": "2026-12-31",
       "lastClose": 79.15,
       "count": 2462
     },
@@ -2109,9 +2109,9 @@
       "market": "HK",
       "currency": "HKD",
       "file": "2269.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 52.55,
-      "count": 2354
+      "lastDate": "2026-12-31",
+      "lastClose": 54.4,
+      "count": 2355
     },
     {
       "symbol": "2313.HK",
@@ -2121,8 +2121,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "2313.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 44.66,
+      "lastDate": "2026-12-31",
+      "lastClose": 44.7,
       "count": 2462
     },
     {
@@ -2133,8 +2133,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "2318.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 52.6,
+      "lastDate": "2026-12-31",
+      "lastClose": 52.55,
       "count": 2462
     },
     {
@@ -2145,8 +2145,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "2319.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 22.12,
+      "lastDate": "2026-12-31",
+      "lastClose": 21.86,
       "count": 2462
     },
     {
@@ -2157,8 +2157,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "2331.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 13.04,
+      "lastDate": "2026-12-31",
+      "lastClose": 13.02,
       "count": 2462
     },
     {
@@ -2169,9 +2169,9 @@
       "market": "HK",
       "currency": "HKD",
       "file": "2359.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 203.4,
-      "count": 1979
+      "lastDate": "2026-12-31",
+      "lastClose": 209,
+      "count": 1980
     },
     {
       "symbol": "2382.HK",
@@ -2181,8 +2181,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "2382.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 66.5,
+      "lastDate": "2026-12-31",
+      "lastClose": 68.9,
       "count": 2462
     },
     {
@@ -2193,8 +2193,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "2388.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 45.28,
+      "lastDate": "2026-12-31",
+      "lastClose": 45.26,
       "count": 2462
     },
     {
@@ -2205,8 +2205,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "2628.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 23.44,
+      "lastDate": "2026-12-31",
+      "lastClose": 23.4,
       "count": 2462
     },
     {
@@ -2217,8 +2217,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "2688.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 52.95,
+      "lastDate": "2026-12-31",
+      "lastClose": 53.65,
       "count": 2462
     },
     {
@@ -2229,8 +2229,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "2899.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 24.76,
+      "lastDate": "2026-12-31",
+      "lastClose": 26.38,
       "count": 2462
     },
     {
@@ -2241,9 +2241,9 @@
       "market": "HK",
       "currency": "HKD",
       "file": "3690.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 69.75,
-      "count": 2036
+      "lastDate": "2026-12-31",
+      "lastClose": 69.9,
+      "count": 2037
     },
     {
       "symbol": "3692.HK",
@@ -2253,9 +2253,9 @@
       "market": "HK",
       "currency": "HKD",
       "file": "3692.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 32.46,
-      "count": 1860
+      "lastDate": "2026-12-31",
+      "lastClose": 32.96,
+      "count": 1861
     },
     {
       "symbol": "3968.HK",
@@ -2265,8 +2265,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "3968.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 55.05,
+      "lastDate": "2026-12-31",
+      "lastClose": 55.25,
       "count": 2462
     },
     {
@@ -2277,8 +2277,8 @@
       "market": "HK",
       "currency": "HKD",
       "file": "3988.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 6.17,
+      "lastDate": "2026-12-31",
+      "lastClose": 6.12,
       "count": 2462
     },
     {
@@ -2289,9 +2289,9 @@
       "market": "HK",
       "currency": "HKD",
       "file": "6618.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 37,
-      "count": 1491
+      "lastDate": "2026-12-31",
+      "lastClose": 37.1,
+      "count": 1492
     },
     {
       "symbol": "6690.HK",
@@ -2301,9 +2301,9 @@
       "market": "HK",
       "currency": "HKD",
       "file": "6690.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 22.42,
-      "count": 1480
+      "lastDate": "2026-12-31",
+      "lastClose": 22.3,
+      "count": 1481
     },
     {
       "symbol": "6862.HK",
@@ -2313,9 +2313,9 @@
       "market": "HK",
       "currency": "HKD",
       "file": "6862.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 11.09,
-      "count": 2033
+      "lastDate": "2026-12-31",
+      "lastClose": 11.16,
+      "count": 2034
     },
     {
       "symbol": "9618.HK",
@@ -2325,9 +2325,9 @@
       "market": "HK",
       "currency": "HKD",
       "file": "9618.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 106.1,
-      "count": 1608
+      "lastDate": "2026-12-31",
+      "lastClose": 104.6,
+      "count": 1609
     },
     {
       "symbol": "9633.HK",
@@ -2337,9 +2337,9 @@
       "market": "HK",
       "currency": "HKD",
       "file": "9633.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 49.2,
-      "count": 1552
+      "lastDate": "2026-12-31",
+      "lastClose": 49.38,
+      "count": 1553
     },
     {
       "symbol": "9888.HK",
@@ -2349,9 +2349,9 @@
       "market": "HK",
       "currency": "HKD",
       "file": "9888.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 58.25,
-      "count": 1420
+      "lastDate": "2026-12-31",
+      "lastClose": 56.6,
+      "count": 1421
     },
     {
       "symbol": "9961.HK",
@@ -2361,9 +2361,9 @@
       "market": "HK",
       "currency": "HKD",
       "file": "9961.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 333.6,
-      "count": 1404
+      "lastDate": "2026-12-31",
+      "lastClose": 327,
+      "count": 1405
     },
     {
       "symbol": "9988.HK",
@@ -2373,9 +2373,9 @@
       "market": "HK",
       "currency": "HKD",
       "file": "9988.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 81.6,
-      "count": 1746
+      "lastDate": "2026-12-31",
+      "lastClose": 81.05,
+      "count": 1747
     },
     {
       "symbol": "9999.HK",
@@ -2385,9 +2385,9 @@
       "market": "HK",
       "currency": "HKD",
       "file": "9999.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 175.2,
-      "count": 1613
+      "lastDate": "2026-12-31",
+      "lastClose": 173.3,
+      "count": 1614
     }
   ]
 }
