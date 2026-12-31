@@ -28,11 +28,11 @@ export async function generateMetadata({
   const typedLocale = locale as Locale;
   const isZh = typedLocale === "zh-hk";
   const title = isZh
-    ? `美股期權預期波幅計算機 (${SEO_YEAR} 免費)｜業績前 IV 1σ/2σ 與 ATM 跨式對比 | ${siteConfig.name}`
-    : `Expected Move Calculator (Free, ${SEO_YEAR}) | Options IV 1σ/2σ & Straddle | ${siteConfig.name}`;
+    ? `期權預期波幅計算機 (${SEO_YEAR}免費)｜IV 1σ/2σ與跨式 | ${siteConfig.name}`
+    : `Expected Move Calculator (${SEO_YEAR} Free) | IV & Straddle | ${siteConfig.name}`;
   const description = isZh
-    ? "免登入免費期權預期波幅計算機：輸入 IV 與到期日數即時算出 1σ (68.3%) 與 2σ (95.4%) 股價區間，對比 0.85× ATM 跨式期權法則與打和價，業績前部署必備。"
-    : "Free options expected move calculator (no login): compute 1σ (68.3%) and 2σ (95.4%) implied price ranges and cross-check the 0.85× ATM Straddle rule for earnings & weeklys.";
+    ? "免登入免費期權預期波幅計算機：輸入 IV 與到期日數即算 1σ (68.3%)、2σ (95.4%) 股價區間，對比 0.85× ATM 跨式法則。"
+    : "Free options expected move calculator: compute 1σ (68.3%) & 2σ (95.4%) IV price ranges and cross-check the 0.85× ATM Straddle rule instantly.";
   const canonicalUrl = `${siteConfig.url}/${typedLocale}/tools/expected-move-calculator/`;
 
   return {

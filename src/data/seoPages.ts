@@ -20,6 +20,12 @@ export interface SeoLandingPage {
     "zh-hk": { q: string; a: string }[];
     en: { q: string; a: string }[];
   };
+  quickTable?: {
+    caption: { "zh-hk": string; en: string };
+    headers: { "zh-hk": string[]; en: string[] };
+    rows: { "zh-hk": string[][]; en: string[][] };
+    note?: { "zh-hk": string; en: string };
+  };
 }
 
 export const seoLandingPages: SeoLandingPage[] = [
@@ -129,13 +135,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "us-dividend-withholding-tax-calculator",
     toolType: "dividend",
     title: {
-      "zh-hk": `美股 30% 股息預扣稅 vs 愛爾蘭 ETF 15% 計算機 (${SEO_YEAR} 免費)｜實收股息對比`,
-      en: "US Dividend Withholding Tax Calculator (30% vs 15% UCITS) | Free",
+      "zh-hk": `美股股息預扣稅計算機 (${SEO_YEAR}免費)｜0%/15%/30%試算`,
+      en: `US Dividend Withholding Tax Calculator (${SEO_YEAR})`,
     },
     description: {
       "zh-hk":
-        "香港人買美股扣 30% 稅好蝕？免費試算美股 ETF（30% 稅）vs 愛爾蘭 UCITS ETF（15% 稅）10–30 年實收股息與累計少交稅款，支援 DRIP 複利與 HKD 換算。",
-      en: "Compare 30% US dividend withholding tax vs 15% Irish UCITS ETFs (CSPX/VWRA) over 10–30 years. Free calculator with DRIP compounding, net income & tax drag.",
+        "免登入免費試算 0% 港股、10% H股、15% 愛爾蘭 ETF 與 30% 美股股息預扣稅，一鍵開關 DRIP 對比 10–30 年稅後月收息（USD $ / HK$）。",
+      en: "Free calculator: compare 0%, 10%, 15% & 30% US dividend withholding tax over 10–30 years with DRIP compounding, tax drag & monthly net income.",
     },
     h1: {
       "zh-hk": "美股股息預扣稅（30% vs 15%）長線收息與複利計算機",
@@ -157,6 +163,34 @@ export const seoLandingPages: SeoLandingPage[] = [
         "Toggle DRIP (Dividend Reinvestment) ON/OFF to see how lower tax drag accelerates compounding.",
         "Displays both USD $ and approximate HK$ equivalents automatically.",
       ],
+    },
+    quickTable: {
+      caption: {
+        "zh-hk": "速查對照表：USD $100,000 滾存 20 年（股息率 4%、年增 5%、股價年升 5%、開啟 DRIP）",
+        en: "Quick Comparison: USD $100,000 Over 20 Years (4% Yield, 5% Div Growth, 5% Price Growth, DRIP ON)",
+      },
+      headers: {
+        "zh-hk": ["稅率情境", "20 年後總資產", "第 20 年稅後月收息", "20 年累計被扣稅款"],
+        en: ["Withholding Tax Tier", "20Y Final Balance", "Year-20 Monthly Net Div", "20Y Total Tax Paid"],
+      },
+      rows: {
+        "zh-hk": [
+          ["0%（香港本地股 / ETF）", "USD $589,717", "USD $1,874 / 月", "USD $0"],
+          ["10%（中資 H 股）", "USD $544,515", "USD $1,561 / 月", "USD $20,909"],
+          ["15%（愛爾蘭 UCITS ETF）", "USD $523,225", "USD $1,418 / 月", "USD $30,584"],
+          ["30%（美國本土股 / ETF）", "USD $464,203", "USD $1,039 / 月", "USD $56,756"],
+        ],
+        en: [
+          ["0% (HK Local Blue Chips)", "USD $589,717", "USD $1,874 / mo", "USD $0"],
+          ["10% (China H-Shares)", "USD $544,515", "USD $1,561 / mo", "USD $20,909"],
+          ["15% (Irish UCITS ETFs)", "USD $523,225", "USD $1,418 / mo", "USD $30,584"],
+          ["30% (US-Domiciled ETFs)", "USD $464,203", "USD $1,039 / mo", "USD $56,756"],
+        ],
+      },
+      note: {
+        "zh-hk": "註：以上數值由本頁股息複利計算引擎直接算出，僅作客觀稅務數學示範，不構成任何投資或稅務建議。",
+        en: "Note: Exact figures computed by InvestLab's dividend compounding engine for educational illustration only; not financial or tax advice.",
+      },
     },
   },
   {
@@ -333,13 +367,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "option-theta-decay-calculator",
     toolType: "greeks",
     title: {
-      "zh-hk": "期權 Theta 時間值損耗計算機 (免費)｜每日時間值衰減曲線圖",
-      en: `Option Theta Decay Calculator (Free, ${SEO_YEAR}) | Daily Erosion Curve`,
+      "zh-hk": `期權 Theta 時間值損耗計算機 (${SEO_YEAR})｜每日衰減曲線`,
+      en: `Option Theta Decay Calculator (${SEO_YEAR} Free)`,
     },
     description: {
       "zh-hk":
         "免費視覺化美股 Call / Put 期權 Theta 衰減曲線：即時算出每日時間值損耗（USD & HKD）、內在與時間價值佔比，看清最後 30 天加速衰減斜率。",
-      en: "Free Option Theta Decay calculator (no login): visualize daily Call & Put time value erosion down to expiry and compute exact daily Theta in USD & HKD.",
+      en: "Free Option Theta Decay calculator: visualize daily Call & Put time-value erosion to expiry and compute daily Theta in USD $ & HK$.",
     },
     h1: {
       "zh-hk": "期權時間值損耗（Theta Decay）與每日衰減曲線計算機",
@@ -362,18 +396,48 @@ export const seoLandingPages: SeoLandingPage[] = [
         "Plots the complete non-linear decay curve from current DTE to expiration day.",
       ],
     },
+    quickTable: {
+      caption: {
+        "zh-hk": "速查表：平價 Call（現價＝行使價 USD $100、IV 30%、無風險利率 4.32%）每日 Theta 衰減",
+        en: "Quick Reference: ATM Call Daily Theta Decay (Spot = Strike USD $100, IV 30%, r = 4.32%)",
+      },
+      headers: {
+        "zh-hk": ["剩餘天數 (DTE)", "Call 理論價 (每股)", "每日 Theta (每股)", "每張合約每日衰減 (100股)"],
+        en: ["Days to Expiry (DTE)", "Call Fair Value", "Daily Theta / Share", "Daily Theta / Contract"],
+      },
+      rows: {
+        "zh-hk": [
+          ["90 天", "USD $6.45", "-USD $0.0385", "-USD $3.85"],
+          ["60 天", "USD $5.19", "-USD $0.0460", "-USD $4.60"],
+          ["30 天", "USD $3.60", "-USD $0.0629", "-USD $6.29"],
+          ["14 天", "USD $2.43", "-USD $0.0895", "-USD $8.95"],
+          ["7 天", "USD $1.70", "-USD $0.1242", "-USD $12.42"],
+        ],
+        en: [
+          ["90 DTE", "USD $6.45", "-USD $0.0385", "-USD $3.85"],
+          ["60 DTE", "USD $5.19", "-USD $0.0460", "-USD $4.60"],
+          ["30 DTE", "USD $3.60", "-USD $0.0629", "-USD $6.29"],
+          ["14 DTE", "USD $2.43", "-USD $0.0895", "-USD $8.95"],
+          ["7 DTE", "USD $1.70", "-USD $0.1242", "-USD $12.42"],
+        ],
+      },
+      note: {
+        "zh-hk": "註：假設正股價格、引伸波幅（IV）及利率維持不變；數值由 Black-Scholes 模型精確算出。",
+        en: "Note: Assumes constant spot price, IV, and risk-free rate; exact values generated by Black-Scholes.",
+      },
+    },
   },
   {
     slug: "leaps-option-pricing-calculator",
     toolType: "greeks",
     title: {
-      "zh-hk": "美股 LEAPS 長天期期權定價計算機 (免費)｜Delta、Vega 與利率 Rho",
-      en: "LEAPS Option Pricing Calculator (Free) | Delta, Vega & Rho",
+      "zh-hk": `美股 LEAPS 期權定價計算機 (${SEO_YEAR})｜Delta 與利率 Rho`,
+      en: `LEAPS Option Pricing Calculator (${SEO_YEAR} Free)`,
     },
     description: {
       "zh-hk":
         "免費長天期美股期權（180–730 天 LEAPS）Black-Scholes 計算機：支援手動股息率與無風險利率，精算合理理論價、Delta、Vega 與 Rho 利率影響。",
-      en: "Free LEAPS option calculator (180–730 DTE): price long-dated US Calls & Puts with custom dividend yield and risk-free rate to inspect Delta, Vega & Rho.",
+      en: "Free LEAPS calculator (180–730 DTE): price long-dated US Calls & Puts with custom dividend yield and risk-free rate to inspect Delta & Rho.",
     },
     h1: {
       "zh-hk": "美股長天期期權（LEAPS）理論定價與希臘字母計算機",
@@ -401,13 +465,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "stock-average-down-calculator",
     toolType: "position_avg",
     title: {
-      "zh-hk": `股票溝貨計算機 (${SEO_YEAR} 免費)｜拉低平均價試算＋反推目標均價需補幾多股`,
-      en: `Stock Average Down Calculator (Free, ${SEO_YEAR}) | Target Price Solver`,
+      "zh-hk": `股票溝貨計算機 (${SEO_YEAR}免費)｜反推目標均價需補幾多股`,
+      en: `Stock Average Down Calculator (${SEO_YEAR} Free)`,
     },
     description: {
       "zh-hk":
-        "港美股免登入免費溝貨計算機：輸入多批買入價即時算出新平均成本與回本升幅 %，內建「反推目標均價」一秒計出要補買幾多股與資金（USD / HKD）。",
-      en: "Free stock average down calculator (no login): compute multi-tranche cost basis, breakeven %, and exact additional shares needed to hit any target average price.",
+        "免登入免費港美股溝貨計算機：輸入多批買入價即時算新均價與回本升幅 %，內建反推目標均價需補買幾多股與資金（USD $ / HK$）。",
+      en: "Free stock average down calculator: compute multi-tranche cost basis, breakeven gain %, and exact extra shares needed for any target average price.",
     },
     h1: {
       "zh-hk": "股票溝貨與平均買入價計算機（支援反推目標均價）",
@@ -429,6 +493,34 @@ export const seoLandingPages: SeoLandingPage[] = [
         "Built-in Reverse Solver tells you the exact additional shares and capital required.",
         "100% browser-local and login-free.",
       ],
+    },
+    quickTable: {
+      caption: {
+        "zh-hk": "溝貨實例速查表（假設現價跌至 USD $70）",
+        en: "Average Down Worked Example (Assuming Current Price USD $70)",
+      },
+      headers: {
+        "zh-hk": ["操作階段", "總持股數", "累計總成本", "新平均買入價", "由 USD $70 回本需升"],
+        en: ["Tranche Scenario", "Total Shares", "Total Cost", "New Avg Price", "Gain Needed from USD $70"],
+      },
+      rows: {
+        "zh-hk": [
+          ["初始買入：100 股 @ USD $100", "100 股", "USD $10,000", "USD $100.00", "+42.86%"],
+          ["補買 50 股 @ USD $80", "150 股", "USD $14,000", "USD $93.33", "+33.33%"],
+          ["再補 50 股 @ USD $70", "200 股", "USD $17,500", "USD $87.50", "+25.00%"],
+          ["目標均價 USD $80（直接補 200 股 @ USD $70）", "300 股", "USD $24,000", "USD $80.00", "+14.29%"],
+        ],
+        en: [
+          ["Initial: 100 sh @ USD $100", "100", "USD $10,000", "USD $100.00", "+42.86%"],
+          ["Add 50 sh @ USD $80", "150", "USD $14,000", "USD $93.33", "+33.33%"],
+          ["Add 50 sh @ USD $70", "200", "USD $17,500", "USD $87.50", "+25.00%"],
+          ["Target USD $80 (add 200 sh @ USD $70)", "300", "USD $24,000", "USD $80.00", "+14.29%"],
+        ],
+      },
+      note: {
+        "zh-hk": "註：未計交易費用；純屬平均成本數學試算，不構成補倉或投資建議。",
+        en: "Note: Excludes trading commissions; mathematical cost-basis illustration only, not investment advice.",
+      },
     },
   },
   {
@@ -469,13 +561,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "sp500-dca-compound-calculator",
     toolType: "compound",
     title: {
-      "zh-hk": `DCA 複利計算機｜S&P 500 (VOO/SPY) 月供 20–30年資產與實質購買力 (${SEO_YEAR} 免費)`,
-      en: "S&P 500 DCA & Compound Interest Calculator (Free) | Real Value",
+      "zh-hk": `S&P 500 月供複利試算 (${SEO_YEAR})｜VOO/SPY 20年實質回報`,
+      en: `S&P 500 (VOO/SPY) DCA Calculator (${SEO_YEAR} Free)`,
     },
     description: {
       "zh-hk":
-        "每月定投 S&P 500（VOO / SPY）20–30 年有幾多錢？免費免登入模擬複利雪球與扣除通脹後的今日實質購買力，支援每週／每月定投與 USD / HKD。",
-      en: "Free S&P 500 (VOO/SPY) DCA calculator: project 10–40 year monthly or weekly compounding wealth and real inflation-adjusted purchasing power—no login required.",
+        "每月定投 S&P 500（VOO / SPY）20–30 年有幾多錢？免費模擬複利終值與扣除通脹後的今日實質購買力（支援 USD $ / HK$）。",
+      en: "Free S&P 500 (VOO/SPY) DCA calculator: model 10–30 year monthly compounding wealth and inflation-adjusted real purchasing power—no login.",
     },
     h1: {
       "zh-hk": "DCA 複利計算機：S&P 500 定期定額與實質購買力試算",
@@ -497,6 +589,34 @@ export const seoLandingPages: SeoLandingPage[] = [
         "Displays both nominal future value and inflation-adjusted purchasing power in today's dollars.",
         "Instant dual-currency display in USD $ and HK$.",
       ],
+    },
+    quickTable: {
+      caption: {
+        "zh-hk": "速查表：月供 S&P 500 20 年複利試算（假設年化 8%、每月複利、年通脹 3%）",
+        en: "Quick Reference: 20-Year Monthly S&P 500 DCA (8% Nominal Return, 3% Inflation)",
+      },
+      headers: {
+        "zh-hk": ["每月定投金額", "20 年總投入本金", "帳面名義終值", "扣除通脹今日實質購買力"],
+        en: ["Monthly DCA", "Total Contributed", "Nominal 20Y Balance", "Today's Real Purchasing Power"],
+      },
+      rows: {
+        "zh-hk": [
+          ["USD $500 / 月", "USD $120,000", "USD $294,510", "USD $163,063"],
+          ["USD $1,000 / 月", "USD $240,000", "USD $589,020", "USD $326,126"],
+          ["USD $2,000 / 月", "USD $480,000", "USD $1,178,041", "USD $652,253"],
+          ["USD $3,000 / 月", "USD $720,000", "USD $1,767,061", "USD $978,379"],
+        ],
+        en: [
+          ["USD $500 / mo", "USD $120,000", "USD $294,510", "USD $163,063"],
+          ["USD $1,000 / mo", "USD $240,000", "USD $589,020", "USD $326,126"],
+          ["USD $2,000 / mo", "USD $480,000", "USD $1,178,041", "USD $652,253"],
+          ["USD $3,000 / mo", "USD $720,000", "USD $1,767,061", "USD $978,379"],
+        ],
+      },
+      note: {
+        "zh-hk": "註：假設固定回報與通脹率，未扣除股息預扣稅及費用；實際市場回報會波動，僅供複利規劃參考。",
+        en: "Note: Illustrative fixed-rate compounding before taxes and fees; actual market returns fluctuate.",
+      },
     },
   },
   {
@@ -537,13 +657,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "ireland-ucits-etf-vs-us-etf-tax",
     toolType: "dividend",
     title: {
-      "zh-hk": `愛爾蘭 UCITS ETF (15%) vs 美股 ETF (30%) 股息稅計算機 (${SEO_YEAR} 免費・免登入)`,
-      en: `Irish UCITS ETF (15%) vs US ETF (30%) Tax Calculator (Free, ${SEO_YEAR}, No Login)`,
+      "zh-hk": `愛爾蘭ETF 15% vs 美股 30% 股息稅對比 (${SEO_YEAR}免費)`,
+      en: `CSPX/VWRA (15%) vs VOO (30%) Tax Calculator ${SEO_YEAR}`,
     },
     description: {
       "zh-hk":
-        `${SEO_YEAR} 免費免登入股息稅對比計算機：精算愛爾蘭註冊 UCITS ETF（如 CSPX、VWRA 15% 預扣稅）與美股 ETF（VOO、SPY 30% 稅）20 年累計稅務拖累與實收複利差距（USD $ / ≈ HK$）。`,
-      en: `Free ${SEO_YEAR} no-login dividend tax calculator: compare 15% Irish-domiciled UCITS ETFs (CSPX, VWRA) vs 30% US-domiciled ETFs (VOO, SPY) over 10–30 years with DRIP compounding in USD $ & ≈ HK$.`,
+        "專為香港及非美投資者：對比愛爾蘭 UCITS ETF（CSPX、VWRA 15% 稅）vs 美股 ETF（VOO、SPY 30% 稅）20 年實收股息與累計省稅（USD $ / HK$）。",
+      en: "Compare 15% Irish UCITS ETFs (CSPX, VWRA) vs 30% US ETFs (VOO, SPY) over 20 years. Model exact after-tax compounding & tax savings free.",
     },
     h1: {
       "zh-hk": "愛爾蘭 UCITS ETF（15% 稅）vs 美股 ETF（30% 稅）長線稅務拖累計算機",
@@ -565,6 +685,36 @@ export const seoLandingPages: SeoLandingPage[] = [
         "Switch between 15% Irish UCITS and 30% US ETF tax presets in one click to compare cumulative withholding tax and net portfolio value.",
         "100% browser-local educational calculator with no login required and dual USD $ / ≈ HK$ output.",
       ],
+    },
+    quickTable: {
+      caption: {
+        "zh-hk": "愛爾蘭註冊 UCITS ETF vs 美國本土 ETF 核心稅務對照表",
+        en: "Irish-Domiciled UCITS ETF vs. US-Domiciled ETF Tax Comparison",
+      },
+      headers: {
+        "zh-hk": ["比較項目", "美股 ETF（VOO / SPY / VT）", "愛爾蘭 UCITS ETF（CSPX / VWRA）"],
+        en: ["Feature", "US ETF (VOO / SPY / VT)", "Irish UCITS (CSPX / VWRA)"],
+      },
+      rows: {
+        "zh-hk": [
+          ["美股股息預扣稅（香港／非美居民）", "30%", "15%（美愛稅務協定）"],
+          ["美國遺產稅風險（逾 USD $60,000）", "可能適用（最高約 40%）", "一般不屬美國遺產"],
+          ["S&P 500 代表代號", "VOO / SPY / IVV", "CSPX / VUAA / VUSD"],
+          ["全球股市代表代號", "VT", "VWRA / IWDA"],
+          ["USD $100k 滾存 20 年累計稅款（2% 息）", "USD $23,666（終值 USD $413,879）", "USD $12,237（終值 USD $437,111）"],
+        ],
+        en: [
+          ["US Dividend Withholding Tax (Non-US)", "30%", "15% (US-Ireland Treaty)"],
+          ["US Estate Tax Exposure (> USD $60k)", "Potentially applies (up to ~40%)", "Non-US situs (generally exempt)"],
+          ["Popular S&P 500 Tickers", "VOO / SPY / IVV", "CSPX / VUAA / VUSD"],
+          ["Popular Global Equity Tickers", "VT", "VWRA / IWDA"],
+          ["20Y Tax Drag on USD $100k @ 2% Yield", "USD $23,666 (End: USD $413,879)", "USD $12,237 (End: USD $437,111)"],
+        ],
+      },
+      note: {
+        "zh-hk": "註：20 年累計稅款按 2% 起始股息率、5% 股息年增、6% 股價年升及 DRIP 開啟由本頁計算引擎算出；未計個別 ETF 費用率差異，不構成稅務或投資建議。",
+        en: "Note: 20Y tax drag modeled at 2% starting yield, 5% div growth, 6% price growth, DRIP ON (excluding ETF TER differences). Educational reference only, not tax advice.",
+      },
     },
     faqs: {
       "zh-hk": [
@@ -757,6 +907,38 @@ export const seoLandingPages: SeoLandingPage[] = [
         "Compare your current breakeven % against simulated averaging-down scenarios and check exact capital required with the Reverse Target Solver.",
         "Supports USD $ (with ≈ HK$ equivalent) and HK$ with zero login required.",
       ],
+    },
+    quickTable: {
+      caption: {
+        "zh-hk": "速查表：股票跌幅 vs 回到原價所需反彈升幅 (%)",
+        en: "Quick Reference: Stock Drawdown % vs. Gain Required to Break Even",
+      },
+      headers: {
+        "zh-hk": ["帳面跌幅 (%)", "剩餘市值比例", "回本所需升幅 (%)", "USD $100 例子"],
+        en: ["Drawdown (%)", "Remaining Value", "Gain to Break Even", "USD $100 Example"],
+      },
+      rows: {
+        "zh-hk": [
+          ["-10%", "90%", "+11.1%", "USD $90 → $100"],
+          ["-20%", "80%", "+25.0%", "USD $80 → $100"],
+          ["-30%", "70%", "+42.9%", "USD $70 → $100"],
+          ["-50%", "50%", "+100.0%", "USD $50 → $100"],
+          ["-75%", "25%", "+300.0%", "USD $25 → $100"],
+          ["-90%", "10%", "+900.0%", "USD $10 → $100"],
+        ],
+        en: [
+          ["-10%", "90%", "+11.1%", "USD $90 → $100"],
+          ["-20%", "80%", "+25.0%", "USD $80 → $100"],
+          ["-30%", "70%", "+42.9%", "USD $70 → $100"],
+          ["-50%", "50%", "+100.0%", "USD $50 → $100"],
+          ["-75%", "25%", "+300.0%", "USD $25 → $100"],
+          ["-90%", "10%", "+900.0%", "USD $10 → $100"],
+        ],
+      },
+      note: {
+        "zh-hk": "註：公式為 跌幅 ÷ (1 − 跌幅)；未計交易費用與股息，僅作風險數學參考。",
+        en: "Note: Formula is Loss ÷ (1 − Loss); excludes dividends and trading fees.",
+      },
     },
     faqs: {
       "zh-hk": [

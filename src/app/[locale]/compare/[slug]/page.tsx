@@ -83,7 +83,7 @@ export default async function SeoCompareLandingPage({
       {
         "@type": "ListItem",
         position: 2,
-        name: page.h1[typedLocale],
+        name: page.title[typedLocale].split(/\s*[｜|]\s*/)[0],
         item: canonicalUrl,
       },
     ],
@@ -170,6 +170,53 @@ export default async function SeoCompareLandingPage({
       )}
       {page.toolType === "expected_move" && (
         <ExpectedMoveCalculator locale={typedLocale} />
+      )}
+
+      {page.quickTable && (
+        <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+            {page.quickTable.caption[typedLocale]}
+          </h2>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full min-w-[480px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:border-slate-700 dark:text-slate-400">
+                  {page.quickTable.headers[typedLocale].map((header, idx) => (
+                    <th key={idx} className="px-3 py-2.5">
+                      {header}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-700 dark:divide-slate-800 dark:text-slate-300">
+                {page.quickTable.rows[typedLocale].map((row, rIdx) => (
+                  <tr
+                    key={rIdx}
+                    className="transition hover:bg-slate-50/80 dark:hover:bg-slate-800/40"
+                  >
+                    {row.map((cell, cIdx) => (
+                      <td
+                        key={cIdx}
+                        className={`px-3 py-2.5 tabular-nums ${
+                          cIdx === 0
+                            ? "font-semibold text-slate-900 dark:text-white"
+                            : ""
+                        }`}
+                      >
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {page.quickTable.note && (
+            <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+              {page.quickTable.note[typedLocale]}
+            </p>
+          )}
+        </section>
       )}
 
       {pageFaqs && pageFaqs.length > 0 && (

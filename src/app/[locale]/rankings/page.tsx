@@ -8,7 +8,7 @@ import {
   Shield,
   Activity,
 } from "lucide-react";
-import { Locale, siteConfig } from "@/config/site";
+import { Locale, SEO_YEAR, siteConfig } from "@/config/site";
 import ratesData from "@/data/rates.json";
 import { formatPrimaryMetricValue, stockRankings } from "@/data/rankings";
 import { getMarketScreenerSnapshot, getRankedRows } from "@/lib/marketScreener";
@@ -41,11 +41,11 @@ export async function generateMetadata({
   const snapshot = getMarketScreenerSnapshot(504);
 
   const title = isZh
-    ? `每日港美股量化排行榜（${snapshot.rows.length} 隻恒指與美股自動更新）| ${siteConfig.name}`
-    : `Daily Quantitative Stock Rankings (${snapshot.rows.length} HK & US Tickers) | ${siteConfig.name}`;
+    ? `每日港美股排行榜 (${SEO_YEAR})｜超賣、RSI、低波幅${snapshot.rows.length}股 | ${siteConfig.name}`
+    : `Daily Stock Rankings: Oversold, RSI & Low Vol (${SEO_YEAR}) | ${siteConfig.name}`;
   const description = isZh
-    ? `數據截至 ${snapshot.latestDate}：收錄 ${stockRankings.length} 大每日自動更新港美股量化榜單，涵蓋 2 年回歸 Z-Score 超賣榜、恒指與美股超賣榜、14 日 Wilder RSI 超賣／超買榜、52 週新高／新低／回撤、200 天均線正負乖離、50/200 天線黃金交叉乖離、R² 上升趨勢、近 1 年升跌幅及最高／最低年化波幅。`
-    : `Updated ${snapshot.latestDate}: ${stockRankings.length} daily quantitative rankings across ${snapshot.rows.length} HK & US stocks—covering 2Y Z-Score, HSI & US oversold screens, 14-day Wilder RSI oversold & overbought, 52-week high/low & drawdown, 200-day SMA, MA50/MA200 Golden Cross spread, R² uptrend, 1-year returns, and volatility.`;
+    ? `截至 ${snapshot.latestDate}：每日自動更新 ${stockRankings.length} 大港美股量化排行榜，涵蓋 ${snapshot.rows.length} 隻恒指與美股 Z-Score 超賣、14日 RSI、低波幅、52週回撤與 200天線。`
+    : `Updated ${snapshot.latestDate}: ${stockRankings.length} daily stock rankings across ${snapshot.rows.length} HK & US tickers—oversold Z-Score, 14D RSI, low volatility, 52W highs & 200D MA.`;
 
   const canonicalUrl = `${siteConfig.url}/${typedLocale}/rankings/`;
 

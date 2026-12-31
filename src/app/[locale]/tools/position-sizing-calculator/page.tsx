@@ -14,11 +14,11 @@ export async function generateMetadata({
   const typedLocale = locale as Locale;
   const isZh = typedLocale === "zh-hk";
   const title = isZh
-    ? `股票溝貨、止蝕倉位 (2%法則) & 凱利公式計算機 (${SEO_YEAR} 免費) | ${siteConfig.name}`
-    : `Stock Average Down, Position Size (2% Rule) & Kelly Calculator | Free | ${siteConfig.name}`;
+    ? `止蝕倉位 (2%法則) & 凱利公式計算機 (${SEO_YEAR}) | ${siteConfig.name}`
+    : `Position Size (2% Rule) & Kelly Calculator (${SEO_YEAR}) | ${siteConfig.name}`;
   const description = isZh
-    ? "免登入免費港美股風控計算機：三合一支援「溝貨反推目標均價所需股數」、「2% 止蝕法則最大買入股數」與「凱利公式 Half-Kelly 注碼」，同步顯示 USD & HKD。"
-    : "Free 3-in-1 stock sizing calculator (no login): reverse target-price average down solver, 2% stop-loss max share count, and Full/Half-Kelly Criterion in USD & HKD.";
+    ? "免登入免費倉位風控計算機：依 2% 止蝕法則精算最大買入股數與風險回報比，另內建凱利公式 Half-Kelly 與股票溝貨反推（USD / HKD）。"
+    : "Free stock position size calculator (no login): compute max shares using the 2% stop-loss rule, R:R ratio, Half-Kelly sizing & average-down cost basis.";
   const canonicalUrl = `${siteConfig.url}/${typedLocale}/tools/position-sizing-calculator/`;
 
   return {
