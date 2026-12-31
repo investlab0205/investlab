@@ -1,3 +1,5 @@
+import { SEO_YEAR } from "@/config/site";
+
 export interface SeoLandingPage {
   slug: string;
   toolType:
@@ -25,8 +27,8 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "covered-call-calculator",
     toolType: "options",
     title: {
-      "zh-hk": "Covered Call 計算機 (2026 免費)｜美股收租年化回報、打和點與被 Call 走機率",
-      en: "Covered Call Calculator (Free, 2026) | Yield, Payoff & Prob. ITM",
+      "zh-hk": `Covered Call 計算機 (${SEO_YEAR} 免費)｜美股收租年化回報、打和點與被 Call 走機率`,
+      en: `Covered Call Calculator (Free, ${SEO_YEAR}) | Yield, Payoff & Prob. ITM`,
     },
     description: {
       "zh-hk":
@@ -127,7 +129,7 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "us-dividend-withholding-tax-calculator",
     toolType: "dividend",
     title: {
-      "zh-hk": "美股 30% 股息預扣稅 vs 愛爾蘭 ETF 15% 計算機 (2026 免費)｜實收股息對比",
+      "zh-hk": `美股 30% 股息預扣稅 vs 愛爾蘭 ETF 15% 計算機 (${SEO_YEAR} 免費)｜實收股息對比`,
       en: "US Dividend Withholding Tax Calculator (30% vs 15% UCITS) | Free",
     },
     description: {
@@ -332,7 +334,7 @@ export const seoLandingPages: SeoLandingPage[] = [
     toolType: "greeks",
     title: {
       "zh-hk": "期權 Theta 時間值損耗計算機 (免費)｜每日時間值衰減曲線圖",
-      en: "Option Theta Decay Calculator (Free, 2026) | Daily Erosion Curve",
+      en: `Option Theta Decay Calculator (Free, ${SEO_YEAR}) | Daily Erosion Curve`,
     },
     description: {
       "zh-hk":
@@ -399,8 +401,8 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "stock-average-down-calculator",
     toolType: "position_avg",
     title: {
-      "zh-hk": "股票溝貨計算機 (2026 免費)｜拉低平均價試算＋反推目標均價需補幾多股",
-      en: "Stock Average Down Calculator (Free, 2026) | Target Price Solver",
+      "zh-hk": `股票溝貨計算機 (${SEO_YEAR} 免費)｜拉低平均價試算＋反推目標均價需補幾多股`,
+      en: `Stock Average Down Calculator (Free, ${SEO_YEAR}) | Target Price Solver`,
     },
     description: {
       "zh-hk":
@@ -467,7 +469,7 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "sp500-dca-compound-calculator",
     toolType: "compound",
     title: {
-      "zh-hk": "DCA 複利計算機｜S&P 500 (VOO/SPY) 月供 20–30年資產與實質購買力 (2026 免費)",
+      "zh-hk": `DCA 複利計算機｜S&P 500 (VOO/SPY) 月供 20–30年資產與實質購買力 (${SEO_YEAR} 免費)`,
       en: "S&P 500 DCA & Compound Interest Calculator (Free) | Real Value",
     },
     description: {
@@ -535,13 +537,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "ireland-ucits-etf-vs-us-etf-tax",
     toolType: "dividend",
     title: {
-      "zh-hk": "愛爾蘭 UCITS ETF (15%) vs 美股 ETF (30%) 股息稅計算機 (2026 免費・免登入)",
-      en: "Irish UCITS ETF (15%) vs US ETF (30%) Tax Calculator (Free, 2026, No Login)",
+      "zh-hk": `愛爾蘭 UCITS ETF (15%) vs 美股 ETF (30%) 股息稅計算機 (${SEO_YEAR} 免費・免登入)`,
+      en: `Irish UCITS ETF (15%) vs US ETF (30%) Tax Calculator (Free, ${SEO_YEAR}, No Login)`,
     },
     description: {
       "zh-hk":
-        "2026 免費免登入股息稅對比計算機：精算愛爾蘭註冊 UCITS ETF（如 CSPX、VWRA 15% 預扣稅）與美股 ETF（VOO、SPY 30% 稅）20 年累計稅務拖累與實收複利差距（USD $ / ≈ HK$）。",
-      en: "Free 2026 no-login dividend tax calculator: compare 15% Irish-domiciled UCITS ETFs (CSPX, VWRA) vs 30% US-domiciled ETFs (VOO, SPY) over 10–30 years with DRIP compounding in USD $ & ≈ HK$.",
+        `${SEO_YEAR} 免費免登入股息稅對比計算機：精算愛爾蘭註冊 UCITS ETF（如 CSPX、VWRA 15% 預扣稅）與美股 ETF（VOO、SPY 30% 稅）20 年累計稅務拖累與實收複利差距（USD $ / ≈ HK$）。`,
+      en: `Free ${SEO_YEAR} no-login dividend tax calculator: compare 15% Irish-domiciled UCITS ETFs (CSPX, VWRA) vs 30% US-domiciled ETFs (VOO, SPY) over 10–30 years with DRIP compounding in USD $ & ≈ HK$.`,
     },
     h1: {
       "zh-hk": "愛爾蘭 UCITS ETF（15% 稅）vs 美股 ETF（30% 稅）長線稅務拖累計算機",
@@ -599,13 +601,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "schd-dividend-tax-calculator",
     toolType: "dividend",
     title: {
-      "zh-hk": "SCHD 美股高息 ETF 30% 股息稅計算機 (2026 免費・免登入)｜稅後實收股息試算",
-      en: "SCHD Dividend Tax Calculator (30% Non-US Tax) | Free, 2026, No Login",
+      "zh-hk": `SCHD 美股高息 ETF 30% 股息稅計算機 (${SEO_YEAR} 免費・免登入)｜稅後實收股息試算`,
+      en: `SCHD Dividend Tax Calculator (30% Non-US Tax) | Free, ${SEO_YEAR}, No Login`,
     },
     description: {
       "zh-hk":
-        "2026 免費免登入 SCHD 與美股高息 ETF 試算器：精算香港及非美國投資者扣除 30% 股息預扣稅後的實際股息率、每月稅後現金流與 20 年 DRIP 複利雪球（USD $ / ≈ HK$）。",
-      en: "Free 2026 no-login SCHD dividend tax calculator for HK & non-US investors: compute after-tax yield after 30% US withholding tax, monthly net cashflow & 20-year DRIP growth in USD $ & ≈ HK$.",
+        `${SEO_YEAR} 免費免登入 SCHD 與美股高息 ETF 試算器：精算香港及非美國投資者扣除 30% 股息預扣稅後的實際股息率、每月稅後現金流與 20 年 DRIP 複利雪球（USD $ / ≈ HK$）。`,
+      en: `Free ${SEO_YEAR} no-login SCHD dividend tax calculator for HK & non-US investors: compute after-tax yield after 30% US withholding tax, monthly net cashflow & 20-year DRIP growth in USD $ & ≈ HK$.`,
     },
     h1: {
       "zh-hk": "SCHD 及美股高息 ETF 30% 股息稅後實收現金流計算機",
@@ -663,13 +665,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "hsi-high-dividend-fire-calculator",
     toolType: "dividend",
     title: {
-      "zh-hk": "恒指高息藍籌 0% 股息稅 FIRE 退休現金流計算機 (2026 免費・免登入)",
-      en: "Hang Seng High-Dividend 0% Tax FIRE Calculator (Free, 2026, No Login)",
+      "zh-hk": `恒指高息藍籌 0% 股息稅 FIRE 退休現金流計算機 (${SEO_YEAR} 免費・免登入)`,
+      en: `Hang Seng High-Dividend 0% Tax FIRE Calculator (Free, ${SEO_YEAR}, No Login)`,
     },
     description: {
       "zh-hk":
-        "2026 免費免登入港股退休收息計算機：模擬恒生指數本地高息藍籌（0% 股息稅）與中資 H 股（10% 稅）月供＋DRIP 複利，精算每月 HK$20,000–HK$50,000 退休被動現金流所需本金與年期。",
-      en: "Free 2026 no-login Hang Seng high-dividend FIRE calculator: model 0% tax HK blue chips vs 10% tax China H-shares with monthly DCA and DRIP to project retirement cashflow in USD $ & ≈ HK$.",
+        `${SEO_YEAR} 免費免登入港股退休收息計算機：模擬恒生指數本地高息藍籌（0% 股息稅）與中資 H 股（10% 稅）月供＋DRIP 複利，精算每月 HK$20,000–HK$50,000 退休被動現金流所需本金與年期。`,
+      en: `Free ${SEO_YEAR} no-login Hang Seng high-dividend FIRE calculator: model 0% tax HK blue chips vs 10% tax China H-shares with monthly DCA and DRIP to project retirement cashflow in USD $ & ≈ HK$.`,
     },
     h1: {
       "zh-hk": "恒指高息藍籌（0% 稅）退休現金流與 FIRE 財務自由計算機",
@@ -727,13 +729,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "stock-loss-recovery-calculator",
     toolType: "position_avg",
     title: {
-      "zh-hk": "股票回本升幅計算機 (2026 免費・免登入)｜跌幅回本 % 與溝貨拉低均價試算",
-      en: "Stock Loss Recovery & Breakeven Gain Calculator (Free, 2026, No Login)",
+      "zh-hk": `股票回本升幅計算機 (${SEO_YEAR} 免費・免登入)｜跌幅回本 % 與溝貨拉低均價試算`,
+      en: `Stock Loss Recovery & Breakeven Gain Calculator (Free, ${SEO_YEAR}, No Login)`,
     },
     description: {
       "zh-hk":
-        "2026 免費免登入股票跌幅回本計算機：即時算出下跌 20%–80% 後需要反彈幾多 % 才回本，並模擬分批溝貨拉低平均成本後的新回本升幅與所需資金（USD $ / HK$）。",
-      en: "Free 2026 no-login stock loss recovery calculator: see the exact % gain required to break even after a drawdown and model how averaging down lowers your breakeven price in USD $ or HK$.",
+        `${SEO_YEAR} 免費免登入股票跌幅回本計算機：即時算出下跌 20%–80% 後需要反彈幾多 % 才回本，並模擬分批溝貨拉低平均成本後的新回本升幅與所需資金（USD $ / HK$）。`,
+      en: `Free ${SEO_YEAR} no-login stock loss recovery calculator: see the exact % gain required to break even after a drawdown and model how averaging down lowers your breakeven price in USD $ or HK$.`,
     },
     h1: {
       "zh-hk": "股票跌幅回本升幅（%）與溝貨拉低成本計算機",
@@ -791,13 +793,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "hk-stock-average-down-calculator",
     toolType: "position_avg",
     title: {
-      "zh-hk": "港股溝貨計算機 (2026 免費・免登入)｜每手股數、平均成本價與反推補倉手數",
-      en: "HK Stock Average Down Calculator (Lot Size & Cost Basis) | Free, 2026, No Login",
+      "zh-hk": `港股溝貨計算機 (${SEO_YEAR} 免費・免登入)｜每手股數、平均成本價與反推補倉手數`,
+      en: `HK Stock Average Down Calculator (Lot Size & Cost Basis) | Free, ${SEO_YEAR}, No Login`,
     },
     description: {
       "zh-hk":
-        "專為香港股市設計的 2026 免費免登入港股溝貨計算機：支援 HK$ 計價，輸入多批買入股數（如每手 100／500／1,000 股）即時精算新平均價、浮動盈虧與反推目標均價所需補倉股數及資金。",
-      en: "Free 2026 no-login Hong Kong stock average down calculator in HK$: enter multi-tranche lot quantities (100/500/1,000 shares per lot) to compute blended cost basis, breakeven % & target average price.",
+        `專為香港股市設計的 ${SEO_YEAR} 免費免登入港股溝貨計算機：支援 HK$ 計價，輸入多批買入股數（如每手 100／500／1,000 股）即時精算新平均價、浮動盈虧與反推目標均價所需補倉股數及資金。`,
+      en: `Free ${SEO_YEAR} no-login Hong Kong stock average down calculator in HK$: enter multi-tranche lot quantities (100/500/1,000 shares per lot) to compute blended cost basis, breakeven % & target average price.`,
     },
     h1: {
       "zh-hk": "港股溝貨與每手平均成本計算機（支援 HK$ 與反推目標均價）",
@@ -855,13 +857,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "earnings-expected-move-calculator",
     toolType: "expected_move",
     title: {
-      "zh-hk": "美股業績預期波動計算機 (2026 免費・免登入)｜IV 1σ / 2σ 波幅區間",
-      en: "US Earnings Expected Move Calculator (Free, 2026, No Login) | IV 1σ & 2σ",
+      "zh-hk": `美股業績預期波動計算機 (${SEO_YEAR} 免費・免登入)｜IV 1σ / 2σ 波幅區間`,
+      en: `US Earnings Expected Move Calculator (Free, ${SEO_YEAR}, No Login) | IV 1σ & 2σ`,
     },
     description: {
       "zh-hk":
-        "2026 免費免登入美股業績期預期波動計算機：輸入現價、引伸波幅（IV）與到期天數，即時算出 NVDA、AAPL、TSLA 業績前後 1σ（68.3%）與 2σ（95.4%）統計價格區間（USD $ / ≈ HK$）。",
-      en: "Free 2026 no-login earnings expected move calculator: enter spot price, IV & DTE to compute 1σ (68.3%) and 2σ (95.4%) implied price ranges for US earnings events in USD $ & ≈ HK$.",
+        `${SEO_YEAR} 免費免登入美股業績期預期波動計算機：輸入現價、引伸波幅（IV）與到期天數，即時算出 NVDA、AAPL、TSLA 業績前後 1σ（68.3%）與 2σ（95.4%）統計價格區間（USD $ / ≈ HK$）。`,
+      en: `Free ${SEO_YEAR} no-login earnings expected move calculator: enter spot price, IV & DTE to compute 1σ (68.3%) and 2σ (95.4%) implied price ranges for US earnings events in USD $ & ≈ HK$.`,
     },
     h1: {
       "zh-hk": "美股業績期預期波動（Earnings Expected Move）1σ / 2σ 計算機",
@@ -919,13 +921,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "atm-straddle-implied-move-calculator",
     toolType: "expected_move",
     title: {
-      "zh-hk": "ATM 跨式期權預期波幅計算機 (2026 免費・免登入)｜0.85× 造市商法則 vs 1.0× 打和點",
-      en: "ATM Straddle Implied Move Calculator (0.85× Rule vs 1.0×) | Free, 2026, No Login",
+      "zh-hk": `ATM 跨式期權預期波幅計算機 (${SEO_YEAR} 免費・免登入)｜0.85× 造市商法則 vs 1.0× 打和點`,
+      en: `ATM Straddle Implied Move Calculator (0.85× Rule vs 1.0×) | Free, ${SEO_YEAR}, No Login`,
     },
     description: {
       "zh-hk":
-        "2026 免費免登入 ATM Straddle 預期波幅計算機：輸入價平 Call 與 Put 權利金，即時對比造市商 0.85× 預期波幅、1.0× 跨式盈虧平衡區間及 IV 公式差異（USD $ / ≈ HK$）。",
-      en: "Free 2026 no-login ATM Straddle implied move calculator: enter ATM Call & Put premiums to compare the 0.85× Market-Maker Rule, 1.0× straddle breakeven & IV formula in USD $ & ≈ HK$.",
+        `${SEO_YEAR} 免費免登入 ATM Straddle 預期波幅計算機：輸入價平 Call 與 Put 權利金，即時對比造市商 0.85× 預期波幅、1.0× 跨式盈虧平衡區間及 IV 公式差異（USD $ / ≈ HK$）。`,
+      en: `Free ${SEO_YEAR} no-login ATM Straddle implied move calculator: enter ATM Call & Put premiums to compare the 0.85× Market-Maker Rule, 1.0× straddle breakeven & IV formula in USD $ & ≈ HK$.`,
     },
     h1: {
       "zh-hk": "ATM 跨式期權（Straddle）0.85× 造市商法則 vs 1.0× 打和點計算機",
@@ -983,13 +985,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "weekly-options-expected-move",
     toolType: "expected_move",
     title: {
-      "zh-hk": "每週期權 / 0DTE 預期波動計算機 (2026 免費・免登入)｜1天・5天・7天 1σ/2σ 區間",
-      en: "Weekly Options (0DTE / 5DTE / 7DTE) Expected Move Calculator | Free, 2026, No Login",
+      "zh-hk": `每週期權 / 0DTE 預期波動計算機 (${SEO_YEAR} 免費・免登入)｜1天・5天・7天 1σ/2σ 區間`,
+      en: `Weekly Options (0DTE / 5DTE / 7DTE) Expected Move Calculator | Free, ${SEO_YEAR}, No Login`,
     },
     description: {
       "zh-hk":
-        "2026 免費免登入每週期權與短天期（1DTE / 5DTE / 7DTE）預期波動計算機：即時算出 SPY、QQQ 與熱門美股每週 ±1σ 與 ±2σ 統計價格區間及每日 1D 預期波幅（USD $ / ≈ HK$）。",
-      en: "Free 2026 no-login weekly options (1DTE / 5DTE / 7DTE) expected move calculator: compute SPY, QQQ & US stock weekly ±1σ / ±2σ implied ranges and daily 1D expected move in USD $ & ≈ HK$.",
+        `${SEO_YEAR} 免費免登入每週期權與短天期（1DTE / 5DTE / 7DTE）預期波動計算機：即時算出 SPY、QQQ 與熱門美股每週 ±1σ 與 ±2σ 統計價格區間及每日 1D 預期波幅（USD $ / ≈ HK$）。`,
+      en: `Free ${SEO_YEAR} no-login weekly options (1DTE / 5DTE / 7DTE) expected move calculator: compute SPY, QQQ & US stock weekly ±1σ / ±2σ implied ranges and daily 1D expected move in USD $ & ≈ HK$.`,
     },
     h1: {
       "zh-hk": "每週期權（0DTE / 5DTE / 7DTE）預期波動與 1σ / 2σ 統計區間計算機",
@@ -1047,13 +1049,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "monthly-dca-millionaire-calculator",
     toolType: "compound",
     title: {
-      "zh-hk": "月供儲蓄百萬美元／千萬港元計算機 (2026 免費・免登入)｜通脹調整複利試算",
-      en: "Monthly DCA Millionaire Calculator (USD $1M / HK$10M) | Free, 2026, No Login",
+      "zh-hk": `月供儲蓄百萬美元／千萬港元計算機 (${SEO_YEAR} 免費・免登入)｜通脹調整複利試算`,
+      en: `Monthly DCA Millionaire Calculator (USD $1M / HK$10M) | Free, ${SEO_YEAR}, No Login`,
     },
     description: {
       "zh-hk":
-        "2026 免費免登入月供百萬富翁計算機：試算每月定投 USD $1,000（≈ HK$7,800）或 HK$10,000 需要幾多年達致 USD $1,000,000 或 HK$10,000,000，同步顯示扣除通脹後的今日實質購買力。",
-      en: "Free 2026 no-login Monthly DCA Millionaire Calculator: see how many years it takes to reach USD $1,000,000 (≈ HK$7.8M) or HK$10M with monthly compounding and inflation-adjusted real value.",
+        `${SEO_YEAR} 免費免登入月供百萬富翁計算機：試算每月定投 USD $1,000（≈ HK$7,800）或 HK$10,000 需要幾多年達致 USD $1,000,000 或 HK$10,000,000，同步顯示扣除通脹後的今日實質購買力。`,
+      en: `Free ${SEO_YEAR} no-login Monthly DCA Millionaire Calculator: see how many years it takes to reach USD $1,000,000 (≈ HK$7.8M) or HK$10M with monthly compounding and inflation-adjusted real value.`,
     },
     h1: {
       "zh-hk": "月供定期定額（DCA）達致 USD $1,000,000 / HK$10,000,000 複利計算機",
@@ -1111,13 +1113,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "fire-4-percent-rule-calculator",
     toolType: "dividend",
     title: {
-      "zh-hk": "FIRE 4% 安全提款率與股息現金流計算機 (2026 免費・免登入)｜財務自由數字試算",
-      en: "4% FIRE Rule & Dividend Cashflow Calculator (Free, 2026, No Login)",
+      "zh-hk": `FIRE 4% 安全提款率與股息現金流計算機 (${SEO_YEAR} 免費・免登入)｜財務自由數字試算`,
+      en: `4% FIRE Rule & Dividend Cashflow Calculator (Free, ${SEO_YEAR}, No Login)`,
     },
     description: {
       "zh-hk":
-        "2026 免費免登入 FIRE 4% 法則與股息現金流計算機：換算退休所需 25 倍年開支目標本金，對比 4% 提款率與稅後股息被動收入（0% / 15% / 30% 稅），支援 USD $ 與 ≈ HK$。",
-      en: "Free 2026 no-login 4% FIRE Rule & dividend cashflow calculator: estimate your 25× annual expense FIRE number and compare 4% withdrawal cashflow vs. after-tax dividends (0% / 15% / 30%) in USD $ & ≈ HK$.",
+        `${SEO_YEAR} 免費免登入 FIRE 4% 法則與股息現金流計算機：換算退休所需 25 倍年開支目標本金，對比 4% 提款率與稅後股息被動收入（0% / 15% / 30% 稅），支援 USD $ 與 ≈ HK$。`,
+      en: `Free ${SEO_YEAR} no-login 4% FIRE Rule & dividend cashflow calculator: estimate your 25× annual expense FIRE number and compare 4% withdrawal cashflow vs. after-tax dividends (0% / 15% / 30%) in USD $ & ≈ HK$.`,
     },
     h1: {
       "zh-hk": "4% FIRE 安全提款法則與退休股息現金流計算機",
@@ -1175,13 +1177,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "implied-volatility-calculator",
     toolType: "greeks",
     title: {
-      "zh-hk": "期權引伸波幅 (IV) 反推計算機 (2026 免費)｜輸入期權價即算 IV",
-      en: "Implied Volatility Calculator (Free, 2026) | Black-Scholes IV Solver",
+      "zh-hk": `期權引伸波幅 (IV) 反推計算機 (${SEO_YEAR} 免費)｜輸入期權價即算 IV`,
+      en: `Implied Volatility Calculator (Free, ${SEO_YEAR}) | Black-Scholes IV Solver`,
     },
     description: {
       "zh-hk":
-        "2026 免費免登入美股期權引伸波幅（IV）反推計算機：輸入 Call / Put 市場期權價（USD $）、現價、行使價與到期日數，以 Black-Scholes 混合數值法一秒算出年化 IV %、1天／1週預期波幅及完整希臘字母（USD $ / ≈ HK$）。",
-      en: "Free 2026 no-login Black-Scholes Implied Volatility (IV) solver: enter Call or Put market price (USD $), spot, strike & DTE to compute annualized IV %, 1-day/1-week expected move & full Greeks in USD $ & ≈ HK$.",
+        `${SEO_YEAR} 免費免登入美股期權引伸波幅（IV）反推計算機：輸入 Call / Put 市場期權價（USD $）、現價、行使價與到期日數，以 Black-Scholes 混合數值法一秒算出年化 IV %、1天／1週預期波幅及完整希臘字母（USD $ / ≈ HK$）。`,
+      en: `Free ${SEO_YEAR} no-login Black-Scholes Implied Volatility (IV) solver: enter Call or Put market price (USD $), spot, strike & DTE to compute annualized IV %, 1-day/1-week expected move & full Greeks in USD $ & ≈ HK$.`,
     },
     h1: {
       "zh-hk": "美股期權引伸波幅（Implied Volatility, IV）反推計算機",
@@ -1239,13 +1241,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "cspx-vs-voo-dividend-tax",
     toolType: "dividend",
     title: {
-      "zh-hk": "CSPX (15% 稅) vs VOO (30% 稅) 標普 500 股息稅計算機 (2026 免費・免登入)",
-      en: "CSPX vs VOO Dividend Tax Calculator (15% vs 30%) | Free, 2026",
+      "zh-hk": `CSPX (15% 稅) vs VOO (30% 稅) 標普 500 股息稅計算機 (${SEO_YEAR} 免費・免登入)`,
+      en: `CSPX vs VOO Dividend Tax Calculator (15% vs 30%) | Free, ${SEO_YEAR}`,
     },
     description: {
       "zh-hk":
-        "2026 免費免登入 CSPX vs VOO 標普 500 ETF 股息預扣稅對比計算機：精算香港及非美國投資者 15% 愛爾蘭 UCITS 與 30% 美股股息稅在 10–30 年 DRIP 複利下的累計稅額與實收資產差距（USD $ / ≈ HK$）。",
-      en: "Free 2026 no-login CSPX vs VOO dividend withholding tax calculator: compare 15% Irish UCITS (CSPX) vs 30% US ETF (VOO) S&P 500 tax drag, net yield & 10–30 year DRIP compounding in USD $ & ≈ HK$.",
+        `${SEO_YEAR} 免費免登入 CSPX vs VOO 標普 500 ETF 股息預扣稅對比計算機：精算香港及非美國投資者 15% 愛爾蘭 UCITS 與 30% 美股股息稅在 10–30 年 DRIP 複利下的累計稅額與實收資產差距（USD $ / ≈ HK$）。`,
+      en: `Free ${SEO_YEAR} no-login CSPX vs VOO dividend withholding tax calculator: compare 15% Irish UCITS (CSPX) vs 30% US ETF (VOO) S&P 500 tax drag, net yield & 10–30 year DRIP compounding in USD $ & ≈ HK$.`,
     },
     h1: {
       "zh-hk": "CSPX（15% 愛爾蘭 UCITS）vs VOO（30% 美股）標普 500 股息稅對比計算機",
@@ -1303,13 +1305,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "vwra-vs-vt-dividend-tax",
     toolType: "dividend",
     title: {
-      "zh-hk": "VWRA (15% 稅) vs VT (30% 稅) 全球股票 ETF 股息稅計算機 (2026 免費)",
-      en: "VWRA vs VT Dividend Tax Calculator (15% UCITS vs 30% US) | Free, 2026",
+      "zh-hk": `VWRA (15% 稅) vs VT (30% 稅) 全球股票 ETF 股息稅計算機 (${SEO_YEAR} 免費)`,
+      en: `VWRA vs VT Dividend Tax Calculator (15% UCITS vs 30% US) | Free, ${SEO_YEAR}`,
     },
     description: {
       "zh-hk":
-        "2026 免費免登入 VWRA vs VT 全球股市 ETF 股息預扣稅對比試算：量化愛爾蘭 UCITS（VWRA 15% 美股稅）與美股 ETF（VT 30% 全數預扣）20–30 年稅務拖累與複利淨值差距（USD $ / ≈ HK$）。",
-      en: "Free 2026 no-login VWRA vs VT global ETF dividend tax calculator: compare Irish UCITS VWRA (15% US treaty rate) vs US-domiciled VT (30% flat withholding) over 10–30 years in USD $ & ≈ HK$.",
+        `${SEO_YEAR} 免費免登入 VWRA vs VT 全球股市 ETF 股息預扣稅對比試算：量化愛爾蘭 UCITS（VWRA 15% 美股稅）與美股 ETF（VT 30% 全數預扣）20–30 年稅務拖累與複利淨值差距（USD $ / ≈ HK$）。`,
+      en: `Free ${SEO_YEAR} no-login VWRA vs VT global ETF dividend tax calculator: compare Irish UCITS VWRA (15% US treaty rate) vs US-domiciled VT (30% flat withholding) over 10–30 years in USD $ & ≈ HK$.`,
     },
     h1: {
       "zh-hk": "VWRA（愛爾蘭 UCITS）vs VT（美國註冊）全球股市 ETF 股息稅計算機",
@@ -1367,13 +1369,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "qqqm-vs-eqqq-ucits-tax",
     toolType: "dividend",
     title: {
-      "zh-hk": "QQQ / QQQM (30%) vs EQQQ / CNDX (15%) 納指 100 稅務與費用率計算機 (2026 免費)",
-      en: "QQQ / QQQM vs EQQQ / CNDX Dividend Tax & TER Calculator (Free, 2026)",
+      "zh-hk": `QQQ / QQQM (30%) vs EQQQ / CNDX (15%) 納指 100 稅務與費用率計算機 (${SEO_YEAR} 免費)`,
+      en: `QQQ / QQQM vs EQQQ / CNDX Dividend Tax & TER Calculator (Free, ${SEO_YEAR})`,
     },
     description: {
       "zh-hk":
-        "2026 免費免登入納斯達克 100 ETF 試算器：對比 QQQ / QQQM（30% 稅、0.15%–0.20% 費用率）與愛爾蘭 UCITS EQQQ / CNDX（15% 稅、0.30%–0.33% 費用率）在低股息率下的真實年度總拖累（USD $ / ≈ HK$）。",
-      en: "Free 2026 no-login Nasdaq-100 ETF tax calculator: compare QQQ / QQQM (30% US tax, 0.15%–0.20% TER) vs Irish UCITS EQQQ / CNDX (15% tax, 0.30%–0.33% TER) at low ~0.6% dividend yields in USD $ & ≈ HK$.",
+        `${SEO_YEAR} 免費免登入納斯達克 100 ETF 試算器：對比 QQQ / QQQM（30% 稅、0.15%–0.20% 費用率）與愛爾蘭 UCITS EQQQ / CNDX（15% 稅、0.30%–0.33% 費用率）在低股息率下的真實年度總拖累（USD $ / ≈ HK$）。`,
+      en: `Free ${SEO_YEAR} no-login Nasdaq-100 ETF tax calculator: compare QQQ / QQQM (30% US tax, 0.15%–0.20% TER) vs Irish UCITS EQQQ / CNDX (15% tax, 0.30%–0.33% TER) at low ~0.6% dividend yields in USD $ & ≈ HK$.`,
     },
     h1: {
       "zh-hk": "QQQ / QQQM（30% 稅）vs EQQQ / CNDX（15% UCITS）納指 100 稅務拖累計算機",
@@ -1431,13 +1433,13 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "taiwan-singapore-us-dividend-tax",
     toolType: "dividend",
     title: {
-      "zh-hk": "香港・台灣・新加坡投資者美股 30% 股息預扣稅 vs 15% UCITS 計算機 (2026 免費)",
-      en: "HK, Taiwan & Singapore US 30% Dividend Withholding Tax Calculator (Free, 2026)",
+      "zh-hk": `香港・台灣・新加坡投資者美股 30% 股息預扣稅 vs 15% UCITS 計算機 (${SEO_YEAR} 免費)`,
+      en: `HK, Taiwan & Singapore US 30% Dividend Withholding Tax Calculator (Free, ${SEO_YEAR})`,
     },
     description: {
       "zh-hk":
-        "2026 免費免登入亞太區（香港、台灣、新加坡）美股股息預扣稅計算機：精算 30% 非美國稅務居民股息預扣稅與 15% 愛爾蘭 UCITS 協定稅率在 10–30 年複利下的實收股息與稅務拖累（USD $ / ≈ HK$）。",
-      en: "Free 2026 no-login US dividend withholding tax calculator for Hong Kong, Taiwan & Singapore investors: quantify 30% non-treaty US tax vs 15% Irish UCITS ETFs over 10–30 years in USD $ & ≈ HK$.",
+        `${SEO_YEAR} 免費免登入亞太區（香港、台灣、新加坡）美股股息預扣稅計算機：精算 30% 非美國稅務居民股息預扣稅與 15% 愛爾蘭 UCITS 協定稅率在 10–30 年複利下的實收股息與稅務拖累（USD $ / ≈ HK$）。`,
+      en: `Free ${SEO_YEAR} no-login US dividend withholding tax calculator for Hong Kong, Taiwan & Singapore investors: quantify 30% non-treaty US tax vs 15% Irish UCITS ETFs over 10–30 years in USD $ & ≈ HK$.`,
     },
     h1: {
       "zh-hk": "香港、台灣及新加坡投資者：美股 30% 股息預扣稅 vs 15% UCITS 試算器",

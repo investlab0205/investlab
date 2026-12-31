@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { DividendFireCalculator } from "@/components/DividendFireCalculator";
 import { RelatedResources } from "@/components/RelatedResources";
 import { WebAppSchema } from "@/components/WebAppSchema";
-import { Locale, siteConfig } from "@/config/site";
+import { Locale, SEO_YEAR, siteConfig } from "@/config/site";
 import { getDict } from "@/lib/i18n";
 
 export async function generateMetadata({
@@ -14,7 +14,7 @@ export async function generateMetadata({
   const typedLocale = locale as Locale;
   const isZh = typedLocale === "zh-hk";
   const title = isZh
-    ? `股息 FIRE 被動收入計算機 (2026 免費)｜30% 美股稅 vs 15% 愛爾蘭 ETF | ${siteConfig.name}`
+    ? `股息 FIRE 被動收入計算機 (${SEO_YEAR} 免費)｜30% 美股稅 vs 15% 愛爾蘭 ETF | ${siteConfig.name}`
     : `Dividend FIRE & Withholding Tax Calculator (0%/10%/15%/30%) | Free | ${siteConfig.name}`;
   const description = isZh
     ? "免費免登入收息與 FIRE 計算機：一鍵切換港股 0%、H 股 10%、愛爾蘭 ETF 15% 及美股 30% 股息稅，開關 DRIP 股息再投資對比未來每月現金流與成本殖利率（YoC）。"

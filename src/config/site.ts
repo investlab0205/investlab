@@ -8,6 +8,9 @@ export const siteConfig = {
   locales: ["zh-hk", "en"] as const,
 };
 
+/** Auto-advances every Jan 1 on build; floored at 2027 for New Year's Eve rollout */
+export const SEO_YEAR = Math.max(2027, new Date().getFullYear());
+
 export type Locale = (typeof siteConfig.locales)[number];
 
 export interface ToolItem {

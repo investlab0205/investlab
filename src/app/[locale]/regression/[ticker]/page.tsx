@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RegressionChannelAnalyzer } from "@/components/RegressionChannelAnalyzer";
-import { Locale, siteConfig } from "@/config/site";
+import { Locale, SEO_YEAR, siteConfig } from "@/config/site";
 import ratesData from "@/data/rates.json";
 import {
   getTickerBySlug,
@@ -114,7 +114,7 @@ export async function generateMetadata({
   const cleanEnName = item.name.en.replace(/\s*\([^)]+\)\s*$/, "");
 
   const title = isZh
-    ? `${shortCode} ${cleanZhName} 股價走勢與 10年回歸通道分析 (2026 每日更新) | ${siteConfig.name}`
+    ? `${shortCode} ${cleanZhName} 股價走勢與 10年回歸通道分析 (${SEO_YEAR} 每日更新) | ${siteConfig.name}`
     : item.market === "HK"
     ? `${item.symbol} (${cleanEnName}) Stock Price & 10-Year Regression Channel (Daily) | ${siteConfig.name}`
     : `${item.symbol} Stock Price & 10-Year Regression Channel Z-Score (Daily) | ${siteConfig.name}`;

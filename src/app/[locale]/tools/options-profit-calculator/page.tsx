@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { OptionsProfitCalculator } from "@/components/OptionsProfitCalculator";
 import { RelatedResources } from "@/components/RelatedResources";
 import { WebAppSchema } from "@/components/WebAppSchema";
-import { Locale, siteConfig } from "@/config/site";
+import { Locale, SEO_YEAR, siteConfig } from "@/config/site";
 import { getDict } from "@/lib/i18n";
 
 export async function generateMetadata({
@@ -14,7 +14,7 @@ export async function generateMetadata({
   const typedLocale = locale as Locale;
   const isZh = typedLocale === "zh-hk";
   const title = isZh
-    ? `美股期權損益計算機 (2026 免費)｜盈虧曲線、打和點與價內機率 | ${siteConfig.name}`
+    ? `美股期權損益計算機 (${SEO_YEAR} 免費)｜盈虧曲線、打和點與價內機率 | ${siteConfig.name}`
     : `Options Profit Calculator (Free, No Login) | Payoff, Breakeven & Prob. ITM | ${siteConfig.name}`;
   const description = isZh
     ? "免登入免費美股期權計算機：支援 Long Call/Put、Covered Call、CSP 及 Bull Call Spread 5 大策略，即時繪製到期盈虧圖、打和價與 Black-Scholes N(d2) 價內機率（USD & HKD）。"

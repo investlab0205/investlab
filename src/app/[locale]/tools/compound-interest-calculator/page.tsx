@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CompoundInterestCalculator } from "@/components/CompoundInterestCalculator";
 import { RelatedResources } from "@/components/RelatedResources";
 import { WebAppSchema } from "@/components/WebAppSchema";
-import { Locale, siteConfig } from "@/config/site";
+import { Locale, SEO_YEAR, siteConfig } from "@/config/site";
 import { getDict } from "@/lib/i18n";
 
 export async function generateMetadata({
@@ -14,8 +14,8 @@ export async function generateMetadata({
   const typedLocale = locale as Locale;
   const isZh = typedLocale === "zh-hk";
   const title = isZh
-    ? `DCA 複利計算機 (2026 免費)｜月供定期定額與通脹購買力試算 | ${siteConfig.name}`
-    : `Compound Interest & DCA Calculator with Inflation (Free, 2026) | ${siteConfig.name}`;
+    ? `DCA 複利計算機 (${SEO_YEAR} 免費)｜月供定期定額與通脹購買力試算 | ${siteConfig.name}`
+    : `Compound Interest & DCA Calculator with Inflation (Free, ${SEO_YEAR}) | ${siteConfig.name}`;
   const description = isZh
     ? "免費免登入 DCA 複利計算機：輸入本金與每週／每月／每年定期定額（DCA）供款，雙曲線對比未來帳面總資產與扣除通脹後的今日實質購買力，支援 USD & HKD。"
     : "Free compound interest & DCA calculator (no login): model lump sum plus weekly, monthly, or annual deposits alongside inflation-adjusted real purchasing power.";

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, CheckCircle2, Clock, ShieldCheck, Zap } from "lucide-react";
 import { TopMoversWidget } from "@/components/MarketScreenerWidget";
-import { Locale, siteConfig, toolsRoadmap } from "@/config/site";
+import { Locale, SEO_YEAR, siteConfig, toolsRoadmap } from "@/config/site";
 import { regressionTickers } from "@/data/regressionTickers";
 import { seoLandingPages } from "@/data/seoPages";
 import { getDict } from "@/lib/i18n";
@@ -17,7 +17,7 @@ export async function generateMetadata({
   const typedLocale = locale as Locale;
   const isZh = typedLocale === "zh-hk";
   const title = isZh
-    ? `${siteConfig.name} 免費美股港股定量工具箱 (2026)｜期權、股息稅、溝貨、10年回歸通道`
+    ? `${siteConfig.name} 免費美股港股定量工具箱 (${SEO_YEAR})｜期權、股息稅、溝貨、10年回歸通道`
     : `${siteConfig.name} (Free, No Login) | Options, Dividend Tax, Regression & Stock Calculators`;
   const description = isZh
     ? "免登入免費投資計算機：美股期權盈虧與價內機率、30% vs 15% 股息稅 FIRE、股票溝貨與止蝕倉位、每日更新 199 隻恒指及美股 10 年回歸通道與排行榜。"

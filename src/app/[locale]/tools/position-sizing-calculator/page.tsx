@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PositionSizingCalculator } from "@/components/PositionSizingCalculator";
 import { RelatedResources } from "@/components/RelatedResources";
 import { WebAppSchema } from "@/components/WebAppSchema";
-import { Locale, siteConfig } from "@/config/site";
+import { Locale, SEO_YEAR, siteConfig } from "@/config/site";
 import { getDict } from "@/lib/i18n";
 
 export async function generateMetadata({
@@ -14,7 +14,7 @@ export async function generateMetadata({
   const typedLocale = locale as Locale;
   const isZh = typedLocale === "zh-hk";
   const title = isZh
-    ? `股票溝貨、止蝕倉位 (2%法則) & 凱利公式計算機 (2026 免費) | ${siteConfig.name}`
+    ? `股票溝貨、止蝕倉位 (2%法則) & 凱利公式計算機 (${SEO_YEAR} 免費) | ${siteConfig.name}`
     : `Stock Average Down, Position Size (2% Rule) & Kelly Calculator | Free | ${siteConfig.name}`;
   const description = isZh
     ? "免登入免費港美股風控計算機：三合一支援「溝貨反推目標均價所需股數」、「2% 止蝕法則最大買入股數」與「凱利公式 Half-Kelly 注碼」，同步顯示 USD & HKD。"
