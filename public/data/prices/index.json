@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-31",
+  "lastUpdated": "2027-01-01",
   "tickers": [
     {
       "symbol": "SPY",
@@ -1401,9 +1401,9 @@
       "market": "HK",
       "currency": "HKD",
       "file": "2800.HK.json",
-      "lastDate": "2026-12-30",
-      "lastClose": 22.92,
-      "count": 2460
+      "lastDate": "2026-12-31",
+      "lastClose": 22.9,
+      "count": 2461
     },
     {
       "symbol": "0001.HK",
